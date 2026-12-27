@@ -21,7 +21,7 @@ export const getPublicRestaurantMenu = cache(async (slug: string, tableNumber: s
     .maybeSingle()
   if (!restaurant) return null
 
-  const [{ data: table }, { data: rawCategories }, { data: rawProducts }] = await Promise.all([
+  const [{ data: table }, { data: rawCategories }, { data: rawProducts }, { error: noCalls }] = await Promise.all([
     supabase
       .from('dining_tables')
       .select('id, table_number')
@@ -43,6 +43,7 @@ export const getPublicRestaurantMenu = cache(async (slug: string, tableNumber: s
       .eq('available', true)
       .is('deleted_at', null)
       .order('sort_order'),
+    supabase.from('restaurant_service_requests').select('id').limit(1),
   ])
   if (!table) return null
 
@@ -52,7 +53,7 @@ export const getPublicRestaurantMenu = cache(async (slug: string, tableNumber: s
     ...category,
     menu_products: products.filter((product) => product.category_id === category.id),
   }))
-  return { restaurant: { ...restaurant, currency: 'UZS' }, table, categories }
+  return { restaurant: { ...restaurant, currency: 'UZS' }, table, calls: !noCalls, categories }
 })
 
 /** Keeps the choices the kitchen can serve today: the database refuses an order with any other. */

@@ -18,6 +18,7 @@ export type TrackedOrder = {
   created_at: string
   has_review?: boolean
   review_rating?: number | null
+  calls?: boolean
   restaurants: { name: string; slug: string } | null
   dining_tables: { table_number: string } | null
   restaurant_order_items: {
@@ -54,7 +55,7 @@ export function useOrderTracking(token: string, initialLanguage: MenuLanguage = 
   const [attempt, setAttempt] = useState(0)
   const [cancelState, setCancelState] = useState<'idle' | 'busy' | 'failed'>('idle')
   const [reviewState, setReviewState] = useState<'idle' | 'busy' | 'failed' | 'done'>('idle')
-  const call = useWaiterCall(order?.restaurants?.slug, order?.dining_tables?.table_number)
+  const call = useWaiterCall(order?.restaurants?.slug, order?.dining_tables?.table_number, order?.calls ?? false)
 
   useEffect(() => {
     let active = true

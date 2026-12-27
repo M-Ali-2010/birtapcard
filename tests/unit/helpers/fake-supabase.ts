@@ -13,6 +13,9 @@ export class FakeSupabase {
   /** Tables whose writes must fail, to check error handling. */
   failWrites = new Set<string>()
 
+  /** Tables this database does not have yet, because their migration was not run. */
+  missing = new Set<string>()
+
   from(table: string) {
     this.tables[table] ??= []
     return new FakeQuery(this, table)
@@ -78,6 +81,9 @@ class FakeQuery implements PromiseLike<Result> {
   }
 
   private run(): Result {
+    if (this.db.missing.has(this.table)) {
+      return { data: null, error: { message: `Could not find the table 'public.${this.table}' in the schema cache`, code: 'PGRST205' }, count: null }
+    }
     const rows = this.db.tables[this.table]
     if (this.action !== 'select' && this.db.failWrites.has(this.table)) {
       return { data: null, error: { message: `write to ${this.table} failed` }, count: null }

@@ -15,9 +15,10 @@ import { NextRequest } from 'next/server'
 import { GET as staffCalls, PATCH as answerCall } from '@/app/api/restaurant/admin/[restaurantId]/calls/route'
 import { GET as followCall, PATCH as changeCall } from '@/app/api/restaurant/public/calls/[id]/route'
 import { POST as call } from '@/app/api/restaurant/public/calls/route'
+import { GET as followOrder } from '@/app/api/restaurant/public/orders/[token]/route'
 import StaffCalls from '@/components/restaurant/staff-calls'
 import type { WaiterCall } from '@/components/restaurant/use-waiter-call'
-import { CallCard, CallTrigger } from '@/components/restaurant/waiter-call'
+import { CallCard, CallTrigger, FloatingCall } from '@/components/restaurant/waiter-call'
 import { MENU_COPY, type MenuLanguage } from '@/lib/restaurant/menu-language'
 import { CALL_LATE_MS, CALL_LIVES_MS, callPhase, findNewCalls, type StaffCall } from '@/lib/restaurant/waiter-calls'
 
@@ -222,9 +223,19 @@ describe('what the guest reads', () => {
   })
 })
 
+describe('the order page', () => {
+  it('offers to call the waiter only where the database can take the call', async () => {
+    db.tables.restaurant_orders = [{ id: 'o1', tracking_token: ID, status: 'new' }]
+    const open = async () => (await followOrder(new NextRequest('https://site.test'), { params: Promise.resolve({ token: ID }) })).json()
+    expect(await open()).toMatchObject({ id: 'o1', calls: true })
+    db.missing.add(CALLS)
+    expect(await open()).toMatchObject({ id: 'o1', calls: false })
+  })
+})
+
 describe('the button and the card on the guest menu', () => {
   const guestCall = (over: Partial<WaiterCall> = {}): WaiterCall => ({
-    phase: 'none', kind: 'waiter', sending: false, failed: false, open: false, send: async () => {}, cancel: async () => {}, show: () => {}, hide: () => {}, ...over,
+    available: true, phase: 'none', kind: 'waiter', sending: false, failed: false, open: false, send: async () => {}, cancel: async () => {}, show: () => {}, hide: () => {}, ...over,
   })
   const card = (over: Partial<WaiterCall>, language: MenuLanguage = 'ru') =>
     renderToStaticMarkup(<CallCard call={guestCall({ open: true, ...over })} language={language} table="5" />)
@@ -238,6 +249,16 @@ describe('the button and the card on the guest menu', () => {
 
   it('a round button without words still has a name', () => {
     expect(renderToStaticMarkup(<CallTrigger call={guestCall()} language="uz" look="bell" />)).toContain('aria-label="Ofitsiantni chaqirish"')
+  })
+
+  it('nothing is offered where nobody would get the call', () => {
+    const call = guestCall({ available: false, open: true })
+    for (const part of [
+      <CallTrigger key="pill" call={call} language="ru" look="pill" />,
+      <CallTrigger key="bell" call={call} language="ru" look="bell" />,
+      <FloatingCall key="floating" call={{ ...call, open: false }} language="ru" />,
+      <CallCard key="card" call={call} language="ru" table="5" />,
+    ]) expect(renderToStaticMarkup(part)).toBe('')
   })
 
   it('the card is not there until the guest calls', () => {

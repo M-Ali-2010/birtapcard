@@ -9,6 +9,8 @@ const TIMEOUT_MS = 10_000
 const CARD_MS = 7000
 
 export type WaiterCall = {
+  /** Somebody will get the call. Otherwise the button is not shown at all. */
+  available: boolean
   phase: CallPhase
   /** What the waiter was asked for. */
   kind: CallKind
@@ -43,13 +45,13 @@ function request(path: string, init: RequestInit = {}) {
 }
 
 /** Calls the waiter to this table and follows the answer, also after the page was opened again. */
-export function useWaiterCall(slug: string | undefined, table: string | undefined): WaiterCall {
+export function useWaiterCall(slug: string | undefined, table: string | undefined, available: boolean): WaiterCall {
   const [call, setCall] = useState<Followed | null>(null)
   const [now, setNow] = useState(0)
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
   const [open, setOpen] = useState(false)
-  const key = slug && table ? storageKey(slug, table) : null
+  const key = available && slug && table ? storageKey(slug, table) : null
   const id = call?.id
 
   const phase = callPhase(call && { status: call.status, created_at: new Date(call.at).toISOString() }, now)
@@ -141,7 +143,7 @@ export function useWaiterCall(slug: string | undefined, table: string | undefine
   }
 
   return {
-    phase, kind, sending, failed, open, send, cancel,
+    available: key !== null, phase, kind, sending, failed, open, send, cancel,
     show: () => setOpen(true),
     hide: () => { setOpen(false); setFailed(false) },
   }

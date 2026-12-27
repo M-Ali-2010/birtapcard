@@ -6,13 +6,16 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   if (!/^[0-9a-f-]{36}$/i.test(token)) return NextResponse.json({ error: 'Заказ не найден' }, { status: 404 })
 
   const supabase = createServiceRoleClient()
-  const { data, error } = await supabase
-    .from('restaurant_orders')
-    .select(
-      'id, order_number, status, payment_status, total_uzs, created_at, restaurants(name, slug), dining_tables(table_number), restaurant_order_items(product_id, product_name, quantity, unit_price_uzs, modifiers, line_total_uzs, menu_products(slug, image_url)), restaurant_reviews(id, rating)',
-    )
-    .eq('tracking_token', token)
-    .maybeSingle()
+  const [{ data, error }, { error: noCalls }] = await Promise.all([
+    supabase
+      .from('restaurant_orders')
+      .select(
+        'id, order_number, status, payment_status, total_uzs, created_at, restaurants(name, slug), dining_tables(table_number), restaurant_order_items(product_id, product_name, quantity, unit_price_uzs, modifiers, line_total_uzs, menu_products(slug, image_url)), restaurant_reviews(id, rating)',
+      )
+      .eq('tracking_token', token)
+      .maybeSingle(),
+    supabase.from('restaurant_service_requests').select('id').limit(1),
+  ])
 
   if (error || !data) return NextResponse.json({ error: 'Заказ не найден' }, { status: 404 })
 
@@ -26,6 +29,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     ...data,
     has_review: reviewsList.length > 0,
     review_rating: reviewsList[0]?.rating ?? null,
+    calls: !noCalls,
   }
 
   return NextResponse.json(responsePayload, { headers: { 'Cache-Control': 'no-store' } })

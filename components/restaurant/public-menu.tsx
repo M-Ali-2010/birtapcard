@@ -40,7 +40,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
 
   const cartButtonRef = useRef<HTMLButtonElement>(null)
   const headRef = useRef<HTMLElement>(null)
-  const headGone = useOutOfView(headRef)
+  const headGone = useOutOfView(headRef) && guest.call.available
   const cartDialogRef = useRef<HTMLElement>(null)
   const categoriesNavRef = useRef<HTMLElement>(null)
 

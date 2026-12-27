@@ -28,6 +28,7 @@ export function CallTrigger({ call, language, look, className = '' }: {
   look: 'pill' | 'bell'
   className?: string
 }) {
+  if (!call.available) return null
   const { callWaiter, call: words } = MENU_COPY[language]
   const text = call.phase === 'none' ? callWaiter : words[call.phase]
   return (
@@ -50,13 +51,13 @@ export function CallTrigger({ call, language, look, className = '' }: {
 
 /** The same button without words, always at hand in the corner. */
 export function FloatingCall({ call, language }: { call: WaiterCall; language: MenuLanguage }) {
-  if (call.open) return null
+  if (!call.available || call.open) return null
   return <div className={styles.floating}><CallTrigger call={call} language={language} look="bell" /></div>
 }
 
 /** What happens with the call, what to bring, and a way back from a tap made by mistake. */
 export function CallCard({ call, language, table }: { call: WaiterCall; language: MenuLanguage; table: string }) {
-  if (!call.open) return null
+  if (!call.available || !call.open) return null
   const copy = MENU_COPY[language]
   const words = copy.call
   const { phase, failed } = call

@@ -5236,6 +5236,11 @@ body:has(.rm-page--lacquer)::before {
     padding-top: 78px;
   }
 
+  /* Without the call button there is nothing to fill that height */
+  .rm-page--lacquer .rm-head--tall:not(:has(.rm-call)) {
+    min-height: 296px;
+  }
+
   .rm-page--lacquer .rm-head::before {
     background-size: 172px 172px, 172px 172px;
     background-position: left -45px top -38px, right -45px top -38px;

@@ -124,6 +124,7 @@ export function getWeeklyFallbackMenu(slug: string, tableNumber: string): Public
       currency: 'UZS',
     },
     table: { id: `fallback-${slug}-table`, table_number: tableNumber },
+    calls: false,
     categories: fallbackCategories(slug, venue),
   }
 }

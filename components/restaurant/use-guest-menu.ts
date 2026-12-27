@@ -41,7 +41,7 @@ export function useGuestMenu(menu: PublicRestaurantMenu) {
   const slug = menu.restaurant.slug
   const table = menu.table.table_number
   const profile = getVenueProfile(slug)
-  const call = useWaiterCall(slug, table)
+  const call = useWaiterCall(slug, table, menu.calls)
 
   const [chosenLanguage, setChosenLanguage] = useState<MenuLanguage>(profile.defaultLanguage)
   const language = profile.languages.includes(chosenLanguage) ? chosenLanguage : profile.defaultLanguage

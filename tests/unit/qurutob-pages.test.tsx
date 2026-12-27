@@ -33,6 +33,7 @@ function menuWith(categories: { slug: string; name: string; dishes: PublicProduc
   return {
     restaurant: { id: 'r', name: 'Qurutob.uz', slug: 'qurutob', description: null, logo_url: null, cover_url: null, address: null, phone: null, currency: 'UZS' },
     table: { id: 't', table_number: '5' },
+    calls: true,
     categories: categories.map(({ slug, name, dishes }, sort_order) => ({ id: slug, name, slug, description: null, sort_order, menu_products: dishes })),
   }
 }
@@ -96,7 +97,7 @@ describe('Qurutob order page', () => {
       menuHref="/restaurant/qurutob/table/5"
       cancel={{ busy: false, failed: false, submit: async () => {} }}
       review={{ done: reviewed, busy: false, failed: false, submit: async () => {} }}
-      call={{ phase: 'none', kind: 'waiter', sending: false, failed: false, open: false, send: async () => {}, cancel: async () => {}, show: () => {}, hide: () => {} }}
+      call={{ available: true, phase: 'none', kind: 'waiter', sending: false, failed: false, open: false, send: async () => {}, cancel: async () => {}, show: () => {}, hide: () => {} }}
     />,
   )
 

@@ -67,6 +67,8 @@ export type PublicRestaurantMenu = {
     currency: 'UZS'
   }
   table: { id: string; table_number: string }
+  /** The database can take a call for the waiter. Without that the guest is not offered one. */
+  calls: boolean
   categories: PublicCategory[]
 }
 

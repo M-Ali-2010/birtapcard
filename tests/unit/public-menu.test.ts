@@ -46,8 +46,9 @@ function venue() {
 
 describe('public menu', () => {
   let steps = 0
+  let db: FakeSupabase
   beforeEach(() => {
-    const db = new FakeSupabase(venue())
+    db = new FakeSupabase(venue())
     let waiting = 0
     steps = 0
     // Counts how many times the page waits for the database, however many questions it asks at once.
@@ -83,6 +84,12 @@ describe('public menu', () => {
     expect(await getPublicRestaurantMenu('nobody', '5')).toBeNull()
     expect(await getPublicRestaurantMenu('venue', '77')).toBeNull()
     expect(await getPublicRestaurantMenu('venue', '9')).toBeNull()
+  })
+
+  it('offers to call the waiter only where the database can take the call', async () => {
+    expect((await getPublicRestaurantMenu('venue', '5'))?.calls).toBe(true)
+    db.missing.add('restaurant_service_requests')
+    expect((await getPublicRestaurantMenu('venue', '5'))?.calls).toBe(false)
   })
 
   it('waits for the database twice, not once per table', async () => {
