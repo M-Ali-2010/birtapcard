@@ -11,6 +11,10 @@ export type VenueProfile = {
   headClass: string | null
   /** Extra classes on the order-status page, so the guest stays in the venue's look after ordering. */
   orderPageClass: string | null
+  /** Where the order-status page lives; the order's token is appended. */
+  orderPath: string
+  /** The page that prints this venue's own table cards, if a card was designed for it. */
+  cardsPath?: string
   /** Languages offered in the switch, in display order. One entry hides the switch. */
   languages: readonly MenuLanguage[]
   defaultLanguage: MenuLanguage
@@ -26,6 +30,7 @@ const DEFAULT_PROFILE: VenueProfile = {
   pageClass: null,
   headClass: null,
   orderPageClass: null,
+  orderPath: '/restaurant/order/',
   languages: ['ru'],
   defaultLanguage: 'ru',
   description: {},
@@ -38,6 +43,7 @@ const VENUE_PROFILES: Record<string, VenueProfile> = {
     pageClass: 'rm-page--national rm-page--lacquer',
     headClass: 'rm-head--waiter-demo',
     orderPageClass: null,
+    orderPath: '/restaurant/order/',
     languages: ['uz', 'ru', 'en'],
     defaultLanguage: 'uz',
     description: { uz: 'Toshkentdagi haqiqiy palov.', en: 'Authentic Tashkent plov.' },
@@ -48,11 +54,25 @@ const VENUE_PROFILES: Record<string, VenueProfile> = {
     pageClass: 'rm-page--mant',
     headClass: null,
     orderPageClass: 'ot-page--mant',
+    orderPath: '/restaurant/order/',
     languages: ['ru', 'uz', 'en'],
     defaultLanguage: 'ru',
     description: { uz: 'Uyg‘ur mantilari', en: 'Uyghur manti' },
     waiterDemo: false,
     themeColor: '#D9220F',
+  },
+  // Its menu and order page are pages of their own, not a theme: app/restaurant/qurutob.
+  qurutob: {
+    pageClass: null,
+    headClass: null,
+    orderPageClass: null,
+    orderPath: '/restaurant/qurutob/order/',
+    cardsPath: '/restaurant-admin/cards/qurutob',
+    languages: ['uz', 'ru', 'en'],
+    defaultLanguage: 'uz',
+    description: { uz: 'Parvina Usmanovnadan asl ta’m', en: 'Original taste by Parvina Usmanovna' },
+    waiterDemo: false,
+    themeColor: '#024419',
   },
 }
 

@@ -71,6 +71,13 @@ export async function POST(request: NextRequest) {
       error = retry.error
     }
 
+    // Two copies of one request at once: the other one has just created the order, so this call returns it
+    if (error?.code === '23505' && clientRequestId) {
+      const retry = await supabase.rpc('create_public_restaurant_order', rpcParams)
+      data = retry.data
+      error = retry.error
+    }
+
     if (error) {
       if (error.message?.includes('Menu item is unavailable')) {
         return NextResponse.json({ error: 'Одно из блюд закончилось. Обновите страницу и проверьте заказ.' }, { status: 422 })

@@ -1,8 +1,10 @@
 import type { PublicCategory, PublicProduct, RestaurantOrderStatus } from './types'
 import { MANT_UYGUR_TRANSLATIONS } from './venues/mant-uygur'
+import { QURUTOB_TRANSLATIONS } from './venues/qurutob'
 
 export const MENU_COPY = {
   uz: {
+    choose: 'Tanlash', portionSize: 'Porsiya', allergensUnknown: 'Allergenlar ko‘rsatilmagan, ofitsiantdan so‘rang',
     language: 'Tilni tanlang', menu: 'Menyu', table: 'Stol', offline: 'Internetga ulanmagan. Menyuni ko‘rishda davom etishingiz mumkin.',
     callWaiter: 'Ofitsiantni chaqirish', waiterDemoNotice: 'Demo: hozircha ofitsiantga bildirishnoma yuborilmaydi.',
     orderStatus: 'Buyurtma holati', myOrders: 'Buyurtmalarim', search: 'Taom yoki masalliqni qidiring', clearSearch: 'Qidiruvni tozalash',
@@ -29,6 +31,7 @@ export const MENU_COPY = {
     allergenNames: { milk: 'sut', gluten: 'gluten', nuts: 'yong‘oq', eggs: 'tuxum', fish: 'baliq', spicy: 'achchiq' },
   },
   ru: {
+    choose: 'Выбрать', portionSize: 'Порция', allergensUnknown: 'Аллергены не указаны, уточните у официанта',
     language: 'Выберите язык', menu: 'Меню', table: 'Стол', offline: 'Нет подключения к интернету. Меню доступно для просмотра.',
     callWaiter: 'Позвать официанта', waiterDemoNotice: 'Демо: вызов пока не отправляется официанту.',
     orderStatus: 'Статус заказа', myOrders: 'Мои заказы', search: 'Найти блюдо или ингредиент', clearSearch: 'Очистить поиск',
@@ -55,6 +58,7 @@ export const MENU_COPY = {
     allergenNames: { milk: 'молоко', gluten: 'глютен', nuts: 'орехи', eggs: 'яйца', fish: 'рыбу', spicy: 'острое' },
   },
   en: {
+    choose: 'Choose', portionSize: 'Portion', allergensUnknown: 'Allergens not listed, please ask your server',
     language: 'Choose language', menu: 'Menu', table: 'Table', offline: 'You are offline. You can still browse the menu.',
     callWaiter: 'Call waiter', waiterDemoNotice: 'Demo: this button does not notify the staff yet.',
     orderStatus: 'Order status', myOrders: 'My orders', search: 'Search dishes or ingredients', clearSearch: 'Clear search',
@@ -163,11 +167,13 @@ const PLOV_CITY_PRODUCTS: Record<string, { uz: string; en: string }> = {
 const CATEGORY_NAMES: Record<string, Partial<Record<MenuLanguage, string>>> = {
   ...PLOV_CITY_CATEGORIES,
   ...MANT_UYGUR_TRANSLATIONS.categories,
+  ...QURUTOB_TRANSLATIONS.categories,
 }
 
 const PRODUCT_COPY: Record<string, { uz?: string; en?: string; descriptionUz?: string; descriptionEn?: string }> = {
   ...PLOV_CITY_PRODUCTS,
   ...MANT_UYGUR_TRANSLATIONS.products,
+  ...QURUTOB_TRANSLATIONS.products,
 }
 
 export function getMenuCategoryName(category: PublicCategory, language: MenuLanguage): string {
@@ -209,6 +215,15 @@ export function localizeMenuPortion(portion: string | null | undefined, language
   return language === 'en' ? localized.replace(/(\d),(\d)/g, '$1.$2') : localized
 }
 
+/** A dish option such as a portion: "4–5 порций" → "4–5 portions", "500 г" → "500 g". */
+export function localizeMenuOption(name: string, language: MenuLanguage): string {
+  if (language === 'ru') return name
+  if (name.trim() === MENU_COPY.ru.portionSize) return MENU_COPY[language].portionSize
+  const servings = /^([\d–-]+)\s*порц(?:ия|ии|ий)$/u.exec(name.trim())?.[1]
+  if (servings) return language === 'uz' ? `${servings} porsiya` : `${servings} ${servings === '1' ? 'portion' : 'portions'}`
+  return localizeMenuPortion(name, language) ?? name
+}
+
 export function getMenuStatus(status: RestaurantOrderStatus, language: MenuLanguage): string {
   return MENU_COPY[language].statuses[status]
 }
@@ -217,6 +232,12 @@ export function formatMenuPrice(amount: number, language: MenuLanguage): string 
   const locale = language === 'en' ? 'en-US' : 'ru-RU'
   const currency = language === 'uz' ? 'so‘m' : language === 'ru' ? 'сум' : 'UZS'
   return `${new Intl.NumberFormat(locale).format(amount)} ${currency}`
+}
+
+/** "от 70 000 сум", for a dish sold in several portions. */
+export function formatMenuPriceFrom(amount: number, language: MenuLanguage): string {
+  const price = formatMenuPrice(amount, language)
+  return language === 'uz' ? `${price}dan` : `${language === 'ru' ? 'от' : 'from'} ${price}`
 }
 
 export function formatMenuItemCount(count: number, language: MenuLanguage): string {

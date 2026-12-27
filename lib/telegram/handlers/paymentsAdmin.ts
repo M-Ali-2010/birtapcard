@@ -5,10 +5,9 @@
  * Просмотр заявок со статусами, проверка чеков, подтверждение и отклонение.
  */
 
-import { sendMessage, answerCallback, keyboard, escapeMd, type InlineButton } from '@/lib/telegram/bot'
+import { sendMessage, keyboard, escapeMd, type InlineButton } from '@/lib/telegram/bot'
 import { db, findProfile } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
-import { handleAdminApprove, handleAdminReject } from '@/lib/telegram/handlers/admin'
 
 const STATUS_LABELS: Record<string, string> = {
   pending_review: '⏳ Ожидает проверки',
@@ -27,7 +26,7 @@ export async function handleAdminPayments(chatId: number, telegramId: number, fi
   const supabase = db()
   let query = supabase
     .from('payment_receipts')
-    .select('id, company_id, amount, currency, months, status, receipt_url, created_at, companies(name)')
+    .select('id, company_id, amount, currency, months, status, receipt_file_id, created_at, companies(name)')
     .order('created_at', { ascending: false })
     .limit(10)
 
@@ -88,8 +87,8 @@ export async function handleAdminPayments(chatId: number, telegramId: number, fi
 
     const buttons: InlineButton[][] = []
 
-    if (r.receipt_url) {
-      buttons.push([{ text: '🖼 Открыть чек / квитанцию', url: r.receipt_url }])
+    if (r.receipt_file_id) {
+      buttons.push([{ text: '🖼 Открыть чек', callback_data: `receipt_view:${r.id}` }])
     }
 
     if (r.status === 'pending_review') {

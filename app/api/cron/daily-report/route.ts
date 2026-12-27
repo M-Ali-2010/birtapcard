@@ -6,23 +6,19 @@
  * тот же, что отдают кнопки бота, чтобы цифры нигде не расходились.
  *
  * Расписание (vercel.json) — раз в сутки: тариф Hobby более частый крон не
- * принимает и отклоняет деплой целиком. Поэтому час из telegram_settings.
- * report_hour работает как пожелание: при суточном запуске срабатывает
- * подстраховка «не было больше 26 часов» и сводка всё равно уходит.
+ * принимает и отклоняет деплой целиком. Поэтому сейчас отчёт получают все
+ * утром, один раз в день.
  *
- * Логика ниже уже умеет и точное время: при переходе на план с ежечасным
- * кроном достаточно поменять расписание в vercel.json на "0 * * * *",
- * и каждая компания начнёт получать отчёт в выбранный ею час.
+ * Чтобы заработал час из telegram_settings.report_hour, нужен вызов этого адреса
+ * каждый час (cron на своём сервере или платный план Vercel) и REPORTS_HOURLY=1.
+ * Правила — в lib/telegram/report-schedule.ts.
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { sendMessage } from '@/lib/telegram/bot'
 import { fetchCompanyReport, formatReport, getReportRange, previousRange } from '@/lib/telegram/reports'
-
-const TZ_OFFSET_MS = 5 * 60 * 60 * 1000  // Ташкент, UTC+5
-const MIN_GAP_MS = 20 * 60 * 60 * 1000   // ближе 20 часов второй отчёт не шлём
-const STALE_MS = 26 * 60 * 60 * 1000     // не было больше 26 часов — шлём, не дожидаясь часа
+import { isReportDue, reportsRunHourly } from '@/lib/telegram/report-schedule'
 
 function serviceClient() {
   return createClient(
@@ -50,7 +46,7 @@ export async function GET(req: NextRequest) {
 
   const supabase = serviceClient()
   const now = Date.now()
-  const localHour = new Date(now + TZ_OFFSET_MS).getUTCHours()
+  const hourly = reportsRunHourly()
 
   const range = getReportRange('yesterday')
   const prev = previousRange(range)
@@ -73,12 +69,8 @@ export async function GET(req: NextRequest) {
     if (!company?.active || !raw.chat_id) continue
 
     // ── Пора ли? ────────────────────────────────────────────────────────────
-    const sinceLast = raw.last_report_at ? now - new Date(raw.last_report_at).getTime() : Infinity
-    if (sinceLast < MIN_GAP_MS) continue                       // уже получили сегодня
-
-    const hour = raw.report_hour ?? 8
-    const due = hour === localHour || sinceLast >= STALE_MS
-    if (!due) continue
+    const lastSentAt = raw.last_report_at ? new Date(raw.last_report_at).getTime() : null
+    if (!isReportDue({ now, lastSentAt, reportHour: raw.report_hour ?? 8, hourly })) continue
 
     // ── Собираем и отправляем ───────────────────────────────────────────────
     const data = await fetchCompanyReport(supabase, company.id, range, prev)
@@ -102,7 +94,7 @@ export async function GET(req: NextRequest) {
   }
 
   const sent = results.filter(r => r.sent).length
-  console.log(`[cron/daily-report] hour=${localHour} sent=${sent}/${results.length}`)
+  console.log(`[cron/daily-report] hourly=${hourly} sent=${sent}/${results.length}`)
 
-  return NextResponse.json({ ok: true, hour: localHour, period: range.label, sent, results })
+  return NextResponse.json({ ok: true, hourly, period: range.label, sent, results })
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import QRCode from 'qrcode'
 import { Icon } from '@/components/ui/icons'
 import {
@@ -12,6 +12,7 @@ import {
   type RestaurantRole,
   formatUzs,
 } from '@/lib/restaurant/types'
+import { getVenueProfile } from '@/lib/restaurant/venue-profiles'
 
 export type Table = { id: string; table_number: string; active: boolean; note: string | null }
 export type Category = {
@@ -26,7 +27,15 @@ export type Category = {
     portion: string | null
     is_popular: boolean
     is_new: boolean
+    product_modifier_groups?: SizeGroup[]
   }[]
+}
+type SizeGroup = {
+  id: string
+  required: boolean
+  max_select: number
+  active: boolean
+  product_modifiers: { id: string; name: string; price_delta_uzs: number; sort_order: number }[]
 }
 export type Review = {
   id: string
@@ -43,6 +52,11 @@ export type Member = {
   user_id: string
   role: 'restaurant_admin' | 'staff' | 'kitchen'
   full_name: string | null
+}
+
+/** Выбранные опции блюда: порция, вес, добавки */
+function describeOptions(item: RestaurantOrderRow['restaurant_order_items'][number]): string {
+  return (item.modifiers ?? []).map((modifier) => modifier.name).join(', ')
 }
 
 /* ─── Вспомогательная функция времени (elapsed time) ───────────────────────── */
@@ -85,18 +99,6 @@ export function OrdersSection({
   // Undo окно после записи оплаты
   const [undoPaymentInfo, setUndoPaymentInfo] = useState<{ order: RestaurantOrderRow; method: string } | null>(null)
   const undoTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  // Звуковое оповещение о новых заказах
-  const prevNewOrdersCountRef = useRef<number>(0)
-  useEffect(() => {
-    const currentNewCount = orders.filter((o) => o.status === 'new').length
-    if (prevNewOrdersCountRef.current !== 0 && currentNewCount > prevNewOrdersCountRef.current) {
-      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-        try { navigator.vibrate([30, 80, 30]) } catch {}
-      }
-    }
-    prevNewOrdersCountRef.current = currentNewCount
-  }, [orders])
 
   const liveOrders = useMemo(
     () => orders.filter((order) => !['completed', 'cancelled'].includes(order.status)),
@@ -258,7 +260,8 @@ export function OrdersSection({
                 {order.restaurant_order_items.map((item) => (
                   <li key={item.id}>
                     <span>
-                      {item.product_name} × {item.quantity}
+                      {item.product_name}
+                      {item.modifiers?.length > 0 && <b className="ra-item-option"> · {describeOptions(item)}</b>} × {item.quantity}
                       {item.note && <small className="ra-item-note"> · «{item.note}»</small>}
                     </span>
                     <strong>{formatUzs(item.line_total_uzs)}</strong>
@@ -432,7 +435,7 @@ export function KitchenSection({
           <div className="ra-empty ra-kitchen-empty">
             <Icon name="check" size={32} />
             <strong>Кухня свободна</strong>
-            <span>Все блюда приготовлены. Новые заказы появятся автоматически со звуком.</span>
+            <span>Все блюда приготовлены. Новые заказы появятся автоматически.</span>
           </div>
         )}
 
@@ -463,6 +466,7 @@ export function KitchenSection({
                     <div className="ra-kds-item-qty">{item.quantity}×</div>
                     <div className="ra-kds-item-info">
                       <strong>{item.product_name}</strong>
+                      {item.modifiers?.length > 0 && <b className="ra-kds-option">{describeOptions(item)}</b>}
                       {item.note && <span className="ra-kds-note">«{item.note}»</span>}
                     </div>
                   </div>
@@ -755,7 +759,9 @@ export function MenuSection({
                     <span>{product.portion ?? 'Порция'}</span>
                   </div>
 
-                  <div className="ra-menu-price-box">
+                  {sizesOf(product).length > 0 ? (
+                    <SizePrices key={sizesOf(product).map((size) => size.price_uzs).join()} product={product} base={base} onSaved={onRefresh} onError={setError} />
+                  ) : <div className="ra-menu-price-box">
                     <input
                       className="ra-price-input"
                       type="number"
@@ -773,7 +779,7 @@ export function MenuSection({
                     >
                       ✓
                     </button>
-                  </div>
+                  </div>}
 
                   {/* Быстрый стоп-лист в 1 клик (B7) */}
                   <button
@@ -792,6 +798,68 @@ export function MenuSection({
   )
 }
 
+/** Sizes that set the dish's price, each with the full price a guest pays. Empty for a dish with one price. */
+function sizesOf(product: Category['menu_products'][number]) {
+  const [group, ...others] = (product.product_modifier_groups ?? []).filter((entry) => entry.active && entry.required && entry.max_select === 1)
+  if (!group || others.length) return []
+  return [...group.product_modifiers]
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .map((size) => ({ id: size.id, name: size.name, price_uzs: product.price_uzs + size.price_delta_uzs }))
+}
+
+function SizePrices({
+  product,
+  base,
+  onSaved,
+  onError,
+}: {
+  product: Category['menu_products'][number]
+  base: string
+  onSaved: () => void
+  onError: (message: string) => void
+}) {
+  const sizes = sizesOf(product)
+  const [drafts, setDrafts] = useState<Record<string, string>>({})
+  const [saving, setSaving] = useState(false)
+  const typed = sizes.map((size) => ({ id: size.id, price_uzs: Number(drafts[size.id] ?? size.price_uzs) }))
+  const changed = typed.some((size, index) => size.price_uzs !== sizes[index].price_uzs)
+
+  async function save(event: React.FormEvent) {
+    event.preventDefault()
+    setSaving(true)
+    onError('')
+    const response = await fetch(`${base}/menu`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: product.id, sizes: typed }),
+    }).catch(() => null)
+    setSaving(false)
+    if (response?.ok) onSaved()
+    else onError((await response?.json().catch(() => null))?.error ?? 'Не удалось изменить цены, проверьте интернет')
+  }
+
+  return (
+    <form className="ra-size-prices" onSubmit={save}>
+      {sizes.map((size) => (
+        <label key={size.id}>
+          <span>{size.name}</span>
+          <input
+            className="ra-price-input"
+            type="number"
+            min="0"
+            step="1"
+            required
+            aria-label={`${product.name}, ${size.name}: цена в сумах`}
+            value={drafts[size.id] ?? String(size.price_uzs)}
+            onChange={(event) => setDrafts((current) => ({ ...current, [size.id]: event.target.value }))}
+          />
+        </label>
+      ))}
+      <button type="submit" disabled={!changed || saving}>{saving ? 'Сохраняем…' : 'Сохранить цены'}</button>
+    </form>
+  )
+}
+
 /* ═════════════════════════════════════════════════════════════════════════════
    4. РАЗДЕЛ СТОЛОВ, QR И NFC
    ═════════════════════════════════════════════════════════════════════════════ */
@@ -806,6 +874,8 @@ export function TablesSection({
   base: string
   onRefresh: () => void
 }) {
+  const { cardsPath } = getVenueProfile(slug)
+  const inUse = tables.filter((table) => table.active).map((table) => table.table_number)
   const [tableNumber, setTableNumber] = useState('')
   const [error, setError] = useState('')
   const [qrData, setQrData] = useState<Record<string, string>>({})
@@ -928,6 +998,11 @@ export function TablesSection({
           placeholder="Например, 10"
         />
         <button disabled={!tableNumber.trim()}>Добавить стол</button>
+        {cardsPath && inUse.length > 0 && (
+          <a href={`${cardsPath}?tables=${encodeURIComponent(inUse.join(','))}`} target="_blank" rel="noopener">
+            Карточки на столы для печати
+          </a>
+        )}
       </form>
 
       <div className="ra-tables">

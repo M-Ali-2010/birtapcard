@@ -6,6 +6,7 @@ import {
   getMenuProductDescription,
   getMenuProductName,
   getMenuProductNameBySlug,
+  localizeMenuOption,
   localizeMenuPortion,
 } from '../../lib/restaurant/menu-language'
 import { getVenueProfile, resolveVenueLanguage } from '../../lib/restaurant/venue-profiles'
@@ -134,5 +135,19 @@ describe('Mant Uyg‘ur import', () => {
   it('creates the venue only once, as a draft', () => {
     expect(seedSql).toMatch(/if exists \(select 1 from public\.restaurants where slug = 'mant-uygur'\)/)
     expect(seedSql).toMatch(/is_published, active\)\s+values \('Mant Uyg''ur', 'mant-uygur', .*, false, true\)/)
+  })
+})
+
+describe('dish options', () => {
+  it('translates portion sizes and weights entered in Russian', () => {
+    const inUzbek = ['1 порция', '2 порции', '4–5 порций', '500 г', '1 кг', '2 шт'].map((name) => localizeMenuOption(name, 'uz'))
+    expect(inUzbek).toEqual(['1 porsiya', '2 porsiya', '4–5 porsiya', '500 g', '1 kg', '2 dona'])
+    expect(localizeMenuOption('1 порция', 'en')).toBe('1 portion')
+    expect(localizeMenuOption('6–7 порций', 'en')).toBe('6–7 portions')
+    expect(localizeMenuOption('6–7 порций', 'ru')).toBe('6–7 порций')
+  })
+
+  it('leaves names it does not know as the venue wrote them', () => {
+    expect(localizeMenuOption('Без лука', 'uz')).toBe('Без лука')
   })
 })

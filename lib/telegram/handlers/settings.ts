@@ -41,7 +41,7 @@ export async function handleHelp(chatId: number) {
     `💳 *Подписка:*\n` +
     `/subscription — статус и оплата\n\n` +
     `🔔 *Отчёты:*\n` +
-    `/notify — включить и выбрать час\n\n` +
+    `/notify — включить или выключить\n\n` +
     `⚙️ *Аккаунт:*\n` +
     `/settings — настройки\n\n` +
     `📞 *Поддержка:* @birtapcard`,

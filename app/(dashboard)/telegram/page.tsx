@@ -397,8 +397,8 @@ export default function TelegramPage() {
         <div style={{ fontSize: 13.5, lineHeight: 1.75, color: 'var(--text-dim)', position: 'relative' }}>
           <strong style={{ color: 'var(--text)' }}>Ежедневный отчёт</strong> за прошедшие сутки:
           касания, новые отзывы Google и рейтинг, переходы по каждой кнопке и лучшая точка.
-          Час отправки владелец выбирает сам в боте — <strong style={{ color: 'var(--mint)' }}>🔔 Уведомления</strong>,
-          по умолчанию 08:00 по Ташкенту. Укажите Chat ID чата или канала и нажмите «Проверить подключение».
+          Приходит каждое утро около 08:00 по Ташкенту, выключить его владелец может в боте:{' '}
+          <strong style={{ color: 'var(--mint)' }}>🔔 Отчёт</strong>. Укажите Chat ID чата или канала и нажмите «Проверить подключение».
         </div>
       </div>
 

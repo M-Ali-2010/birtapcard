@@ -127,6 +127,8 @@ export type GuestCartItem = {
   productId: string
   quantity: number
   note?: string
+  /** Chosen options, such as the portion size. */
+  modifierIds?: string[]
 }
 
 export type GuestOrderSummary = {

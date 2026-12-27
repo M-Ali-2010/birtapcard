@@ -1,13 +1,15 @@
 'use client'
 
 import { useCallback, useEffect, useState, useMemo } from 'react'
+import Script from 'next/script'
 import {
   Bar, BarChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
-import { Icon, type IconName } from '@/components/ui/icons'
-import { Badge, Button, EmptyState, Skeleton } from '@/components/ui/kit'
+import { Icon } from '@/components/ui/icons'
+import { Badge, EmptyState, Note, Skeleton } from '@/components/ui/kit'
 import { ChartTooltip } from '@/components/ui/charts'
-import { nf } from '@/lib/format'
+import { nf, plural } from '@/lib/format'
+import type { MiniAppData } from '@/lib/telegram/mini-app'
 
 /* ─── Типы Telegram WebApp ───────────────────────────────────────────────── */
 
@@ -45,111 +47,29 @@ declare global {
 type TabKey = 'overview' | 'branches' | 'analytics' | 'profile'
 type PeriodRange = '7' | '30' | '90'
 
-interface TmaData {
-  ok: boolean
-  user: {
-    telegramId?: number
-    role: string
-    fullName: string
-    isAdmin: boolean
-  }
-  company: {
-    id: string
-    name: string
-    logoUrl?: string
-  }
-  availableCompanies: { id: string; name: string }[]
-  period: PeriodRange
-  daysCount: number
-  summary: {
-    scans: {
-      total: number
-      nfc: number
-      qr: number
-      prevTotal: number
-      deltaPct: number | null
-      isSmallSample: boolean
-    }
-    clicks: {
-      total: number
-      prevTotal: number
-      deltaPct: number | null
-      conversionRate: number | null
-      isSmallSample: boolean
-    }
-    devices: {
-      total: number
-      active: number
-      silentCount: number
-    }
-    googleReviews: {
-      newReviews: number
-      currentRating: number | null
-      totalReviews: number
-      lastUpdated?: string
-    }
-  }
-  dailyChart: {
-    date: string
-    dayLabel: string
-    nfc: number
-    qr: number
-    total: number
-    prevTotal?: number
-  }[]
-  branchStats: {
-    id: string
-    name: string
-    company: string
-    scans: number
-    nfc: number
-    qr: number
-    clicks: number
-    conversionRate: number | null
-    deltaPct: number | null
-    devicesCount: number
-    statusText: string
-  }[]
-  attentionSignals: {
-    id: string
-    kind: 'risk' | 'spike' | 'opportunity' | 'info'
-    title: string
-    text: string
-    actionLabel?: string
-    actionHref?: string
-    badgeText?: string
-  }[]
-  targetBreakdown: {
-    key: string
-    label: string
-    count: number
-    percent: number
-    color: string
-  }[]
-  hourlyDistribution: {
-    hour: string
-    nfc: number
-    qr: number
-    total: number
-  }[]
-  branches: {
-    id: string
-    name: string
-    paidUntil?: string
-    nfcUrl?: string
-    qrUrl?: string
-    qrImageUrl?: string
-  }[]
-  updatedAt: string
+const ROLE_NAMES: Record<string, string> = {
+  super_admin: 'Администратор платформы',
+  owner: 'Владелец заведения',
+  branch_manager: 'Управляющий филиалом',
+}
+
+/** Почему не показать цифры: причина от /api/tma/data → что сделать человеку */
+const PROBLEM_TEXT: Record<string, string> = {
+  expired: 'Приложение открыто давно. Закройте его и откройте заново кнопкой в боте.',
+  invalid: 'Telegram не подтвердил вход. Закройте приложение и откройте его кнопкой в боте.',
+  'no-venue': 'Ваш аккаунт пока не привязан к заведению. Напишите в поддержку: @birtapcard.',
+  network: 'Не удалось загрузить данные. Проверьте интернет и нажмите «Обновить».',
 }
 
 export default function TelegramMiniAppPage() {
   const [tab, setTab] = useState<TabKey>('overview')
   const [period, setPeriod] = useState<PeriodRange>('30')
-  const [data, setData] = useState<TmaData | null>(null)
+  const [data, setData] = useState<MiniAppData | null>(null)
+  const [problem, setProblem] = useState<string | null>(null)
+  // Скрипт Telegram загрузился или точно не загрузится: раньше неизвестно, кто открыл приложение
+  const [launched, setLaunched] = useState(false)
   const [loading, setLoading] = useState(true)
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>('')
-  const [selectedBranchId, setSelectedBranchId] = useState<string>('all')
 
   // Тактильный отклик Telegram
   const triggerHaptic = useCallback((style: 'light' | 'medium' | 'success' = 'light') => {
@@ -166,7 +86,7 @@ export default function TelegramMiniAppPage() {
 
   // Инициализация Telegram WebApp
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (!launched) return
     const tg = window.Telegram?.WebApp
     if (tg) {
       tg.ready()
@@ -176,37 +96,26 @@ export default function TelegramMiniAppPage() {
         tg.setBackgroundColor('#0E0F11')
       } catch {}
     }
-  }, [])
+  }, [launched])
 
   // Загрузка данных
   const loadData = useCallback(async (silent = false) => {
     if (!silent) setLoading(true)
-
-    let tgId: number | undefined
-    if (typeof window !== 'undefined') {
-      const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user
-      if (tgUser?.id) tgId = tgUser.id
-      else {
-        // Проверка URL параметров (для тестирования)
-        const urlParams = new URLSearchParams(window.location.search)
-        const pId = urlParams.get('tg_id')
-        if (pId) tgId = Number(pId)
-      }
-    }
 
     try {
       const res = await fetch('/api/tma/data', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          telegram_id: tgId,
+          // Только подписанная строка: по ней сервер узнаёт человека (lib/telegram/init-data.ts)
+          init_data: window.Telegram?.WebApp?.initData ?? '',
           period,
           company_id: selectedCompanyId || undefined,
-          branch_id: selectedBranchId !== 'all' ? selectedBranchId : undefined,
         }),
       })
 
       const json = await res.json()
+      setProblem(json.ok ? null : json.error)
       if (json.ok) {
         setData(json)
         if (!selectedCompanyId && json.company?.id) {
@@ -215,24 +124,31 @@ export default function TelegramMiniAppPage() {
       }
     } catch (e) {
       console.error('TMA data error:', e)
+      setProblem('network')
     } finally {
       setLoading(false)
     }
-  }, [period, selectedCompanyId, selectedBranchId])
+  }, [period, selectedCompanyId])
 
   useEffect(() => {
-    loadData()
-  }, [loadData])
+    if (launched) loadData()
+  }, [loadData, launched])
 
   const userName = useMemo(() => {
-    if (typeof window !== 'undefined') {
-      return window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || data?.user?.fullName || 'Владелец'
-    }
-    return data?.user?.fullName || 'Владелец'
-  }, [data])
+    const telegramName = launched ? window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name : undefined
+    return telegramName || data?.user.fullName || 'гость'
+  }, [data, launched])
+
+  const silentPoints = data?.summary.points.silent.length ?? 0
 
   return (
     <div className="tma-root">
+      <Script
+        src="https://telegram.org/js/telegram-web-app.js"
+        strategy="afterInteractive"
+        onReady={() => setLaunched(true)}
+        onError={() => setLaunched(true)}
+      />
 
       {/* ── Верхняя шапка Telegram Mini App ────────────────────────────── */}
       <header className="tma-header">
@@ -320,6 +236,13 @@ export default function TelegramMiniAppPage() {
 
       {/* ── Основное содержимое по вкладкам ────────────────────────────── */}
       <main style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        {problem && <Note tone="warning">{PROBLEM_TEXT[problem] ?? PROBLEM_TEXT.network}</Note>}
+        {data?.isDemo && (
+          <Note tone="info">
+            <strong>Это пример.</strong> Заведение и цифры придуманы. Если вы уже клиент, отправьте боту
+            команду /app и откройте приложение кнопкой под ответом.
+          </Note>
+        )}
 
         {/* ══════════ ВКЛАДКА 1: ОБЗОР ══════════ */}
         {tab === 'overview' && (
@@ -374,19 +297,19 @@ export default function TelegramMiniAppPage() {
                   </div>
                 </div>
 
-                {/* 3. Активные устройства */}
+                {/* 3. Активные точки */}
                 <div className="tma-kpi-card" style={{ ['--card-accent' as string]: 'var(--blue)' }}>
                   <div className="tma-kpi-card__title">
                     <span>Точки</span>
                     <Icon name="device" size={13} />
                   </div>
                   <div className="tma-kpi-card__value">
-                    {data.summary.devices.active} / {data.summary.devices.total}
+                    {data.summary.points.active} / {data.summary.points.total}
                   </div>
                   <div className="tma-kpi-card__sub">
-                    {data.summary.devices.silentCount > 0 ? (
+                    {silentPoints > 0 ? (
                       <span style={{ color: 'var(--danger)' }}>
-                        ⚠️ {data.summary.devices.silentCount} молчат 7+ дн
+                        ⚠️ {silentPoints} {plural(silentPoints, ['точка', 'точки', 'точек'])} без касаний
                       </span>
                     ) : (
                       <span style={{ color: 'var(--mint)' }}>✓ Все активны</span>
@@ -621,16 +544,22 @@ export default function TelegramMiniAppPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700 }}>{data?.company?.name || 'Заведение'}</div>
-                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                    Роль: <b>{data?.user?.role === 'super_admin' ? 'Супер-администратор' : 'Владелец заведения'}</b>
-                  </div>
+                  {data && !data.isDemo && (
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                      Роль: <b>{ROLE_NAMES[data.user.role] ?? data.user.role}</b>
+                    </div>
+                  )}
                 </div>
               </div>
 
               <div style={{ fontSize: 12, color: 'var(--text-dim)', lineHeight: 1.6, borderTop: '1px solid var(--border-soft)', paddingTop: 10 }}>
-                • Утренний отчёт: <b>08:00 (Ташкент, UTC+5)</b><br />
-                • Уведомления об отзывах: <b>Включены</b><br />
-                • Точек в сети: <b>{data?.branches.length || 0} филиалов</b>
+                {data?.notifications && (
+                  <>
+                    • Утренний отчёт: <b>{data.notifications.daily ? 'включён' : 'выключен'}</b><br />
+                    • Уведомления об отзывах: <b>{data.notifications.reviews ? 'включены' : 'выключены'}</b><br />
+                  </>
+                )}
+                • Точек: <b>{data?.branches.length ?? 0}</b>
               </div>
             </div>
 
@@ -640,9 +569,9 @@ export default function TelegramMiniAppPage() {
                 className="btn btn--primary"
                 onClick={() => {
                   triggerHaptic('success')
-                  if (typeof window !== 'undefined' && window.Telegram?.WebApp) {
-                    window.Telegram.WebApp.openTelegramLink('https://t.me/birtapcard')
-                  }
+                  const support = 'https://t.me/birtapcard'
+                  if (window.Telegram?.WebApp?.initData) window.Telegram.WebApp.openTelegramLink(support)
+                  else window.open(support, '_blank', 'noopener')
                 }}
               >
                 <Icon name="chat" size={15} /> Написать в поддержку BirTapCard

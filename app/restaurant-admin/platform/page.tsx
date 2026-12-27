@@ -12,10 +12,11 @@ export default async function RestaurantPlatformOverview() {
     const [{ count: orders }, { count: members }, { data: paid }] = await Promise.all([
       db.from('restaurant_orders').select('id', { count: 'exact', head: true }).eq('restaurant_id', restaurant.id),
       db.from('restaurant_users').select('id', { count: 'exact', head: true }).eq('restaurant_id', restaurant.id),
-      db.from('restaurant_payments').select('amount_uzs').eq('restaurant_id', restaurant.id),
+      // По заказам, а не по журналу платежей: запись об отменённой оплате в журнале остаётся
+      db.from('restaurant_orders').select('total_uzs').eq('restaurant_id', restaurant.id).eq('payment_status', 'paid'),
     ])
     const subscription = Array.isArray(restaurant.restaurant_subscriptions) ? restaurant.restaurant_subscriptions[0] : restaurant.restaurant_subscriptions
-    return { ...restaurant, orders: orders ?? 0, members: members ?? 0, revenue: (paid ?? []).reduce((sum, payment) => sum + payment.amount_uzs, 0), subscription }
+    return { ...restaurant, orders: orders ?? 0, members: members ?? 0, revenue: (paid ?? []).reduce((sum, order) => sum + order.total_uzs, 0), subscription }
   }))
   return <RestaurantPlatformPanel restaurants={rows} />
 }

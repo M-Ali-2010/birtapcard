@@ -9,6 +9,19 @@
  * 5. Отзывы Google — внешние данные Google Business Profile (не воронка)
  */
 
+import { plural } from './format'
+
+const DAY_MS = 86400000
+const TASHKENT_OFFSET_MS = 5 * 60 * 60 * 1000
+/** Столько без касаний — повод проверить, на месте ли карточка */
+const SILENT_AFTER_MS = 7 * DAY_MS
+
+/** Дата (2026-12-31) и час на ташкентских часах: сервер живёт по UTC, а гости и владельцы — нет */
+function tashkentTime(moment: string | number | Date): { date: string; hour: number } {
+  const local = new Date(new Date(moment).getTime() + TASHKENT_OFFSET_MS)
+  return { date: local.toISOString().slice(0, 10), hour: local.getUTCHours() }
+}
+
 export type ScanEventRaw = {
   id: string
   branch_id: string
@@ -31,21 +44,12 @@ export type ClickEventRaw = {
   clicked_at?: string
 }
 
-export type DeviceRaw = {
-  id: string
-  branch_id: string
-  company_id?: string
-  table_number?: string | null
-  placement?: string | null
-  token?: string
-  created_at?: string
-}
-
 export type BranchRaw = {
   id: string
   company_id?: string
   name: string
   companies?: { id?: string; name: string } | null
+  active?: boolean
   created_at?: string
 }
 
@@ -113,18 +117,71 @@ export interface MetricSummary {
     conversionRate: number | null // clicks / scans * 100%
     isSmallSample: boolean
   }
-  devices: {
-    total: number
-    active: number
-    silentCount: number
-    silentDevicesList: { branchName: string; placement: string; daysSilent: number }[]
+  points: PointActivity
+  googleReviews: ReviewGrowth
+}
+
+export interface PointActivity {
+  /** Включённые точки с карточкой */
+  total: number
+  /** Из них без долгой тишины */
+  active: number
+  /** Точки, где касаний нет больше недели; daysSilent = null — последнее касание старше загруженных данных */
+  silent: { branchId: string; branchName: string; daysSilent: number | null }[]
+}
+
+export interface ReviewGrowth {
+  newReviews: number
+  /** Средний рейтинг точек с учётом числа отзывов */
+  currentRating: number | null
+  totalReviews: number
+}
+
+/** Время последнего касания каждой точки */
+function lastScanByBranch(scans: ScanEventRaw[]): Map<string, number> {
+  const last = new Map<string, number>()
+  for (const scan of scans) {
+    const at = new Date(scan.scanned_at).getTime()
+    if (at > (last.get(scan.branch_id) ?? 0)) last.set(scan.branch_id, at)
   }
-  googleReviews: {
-    newReviews: number
-    currentRating: number | null
-    totalReviews: number
-    lastUpdated?: string
+  return last
+}
+
+function measurePoints(branches: BranchRaw[], scans: ScanEventRaw[], now: Date): PointActivity {
+  const enabled = branches.filter(b => b.active !== false)
+  const lastScan = lastScanByBranch(scans)
+  const silent: PointActivity['silent'] = []
+
+  for (const b of enabled) {
+    const openedAt = b.created_at ? new Date(b.created_at).getTime() : 0
+    const last = lastScan.get(b.id)
+    if (now.getTime() - Math.max(last ?? 0, openedAt) <= SILENT_AFTER_MS) continue
+    silent.push({ branchId: b.id, branchName: b.name, daysSilent: last ? Math.floor((now.getTime() - last) / DAY_MS) : null })
   }
+  return { total: enabled.length, active: enabled.length - silent.length, silent }
+}
+
+/** Прирост считается по каждой точке отдельно: сравнивать снимки разных точек между собой нельзя */
+function measureReviews(snapshots: ReviewSnapshotRaw[], periodStart: Date): ReviewGrowth {
+  const byBranch = new Map<string, ReviewSnapshotRaw[]>()
+  for (const s of snapshots) byBranch.set(s.branch_id, [...(byBranch.get(s.branch_id) ?? []), s])
+
+  let newReviews = 0
+  let totalReviews = 0
+  let ratingSum = 0
+  let rated = 0
+  for (const list of byBranch.values()) {
+    list.sort((a, b) => a.captured_at.localeCompare(b.captured_at))
+    const latest = list[list.length - 1]
+    const before = list.findLast(s => new Date(s.captured_at) <= periodStart) ?? list[0]
+    newReviews += Math.max(0, latest.review_count - before.review_count)
+    totalReviews += latest.review_count
+    if (latest.rating !== null) {
+      ratingSum += Number(latest.rating) * latest.review_count
+      rated += latest.review_count
+    }
+  }
+  return { newReviews, totalReviews, currentRating: rated > 0 ? ratingSum / rated : null }
 }
 
 /** Расчет сводных KPI для Dashboard */
@@ -133,11 +190,14 @@ export function calculateKpiSummary(params: {
   previousScans: ScanEventRaw[]
   currentClicks: ClickEventRaw[]
   previousClicks: ClickEventRaw[]
-  devices: DeviceRaw[]
+  /** Точки, по которым показываем цифры: все или одна выбранная */
   branches: BranchRaw[]
   snapshots: ReviewSnapshotRaw[]
+  periodStart: Date
+  now?: Date
 }): MetricSummary {
-  const { currentScans, previousScans, currentClicks, previousClicks, devices, branches, snapshots } = params
+  const { currentScans, previousScans, currentClicks, previousClicks, branches, snapshots, periodStart } = params
+  const now = params.now ?? new Date()
 
   const totalScans = currentScans.length
   const nfcScans = currentScans.filter(s => s.scan_type === 'nfc').length
@@ -163,62 +223,6 @@ export function calculateKpiSummary(params: {
 
   const isClicksSmall = totalScans < 20
 
-  // Расчёт активности устройств (молчащие > 7 дней)
-  const nowMs = Date.now()
-  const silentThresholdMs = 7 * 86400000
-  const branchMap = new Map<string, string>()
-  branches.forEach(b => branchMap.set(b.id, b.name))
-
-  // Сопоставление последнего скана по каждому филиалу/устройству
-  const latestScanByBranch = new Map<string, number>()
-  currentScans.forEach(s => {
-    const t = new Date(s.scanned_at).getTime()
-    const prev = latestScanByBranch.get(s.branch_id) || 0
-    if (t > prev) latestScanByBranch.set(s.branch_id, t)
-  })
-
-  // Считаем устройства
-  let silentCount = 0
-  const silentDevicesList: { branchName: string; placement: string; daysSilent: number }[] = []
-
-  devices.forEach(d => {
-    const lastScanMs = latestScanByBranch.get(d.branch_id)
-    if (!lastScanMs || (nowMs - lastScanMs) > silentThresholdMs) {
-      silentCount++
-      const days = lastScanMs ? Math.floor((nowMs - lastScanMs) / 86400000) : 9
-      silentDevicesList.push({
-        branchName: branchMap.get(d.branch_id) || 'Филиал',
-        placement: d.table_number ? `Стол ${d.table_number}` : (d.placement || 'Точка касания'),
-        daysSilent: Math.max(7, days),
-      })
-    }
-  })
-
-  const totalDevices = devices.length > 0 ? devices.length : branches.length
-  const activeDevices = Math.max(0, totalDevices - silentCount)
-
-  // Google Reviews: находим последний снимок и начальный снимок
-  let currentRating: number | null = null
-  let totalReviews = 0
-  let newReviews = 0
-  let lastUpdated: string | undefined
-
-  if (snapshots.length > 0) {
-    const sorted = [...snapshots].sort(
-      (a, b) => new Date(b.captured_at).getTime() - new Date(a.captured_at).getTime()
-    )
-    const latest = sorted[0]
-    currentRating = latest.rating
-    totalReviews = latest.review_count
-    lastUpdated = new Date(latest.captured_at).toLocaleTimeString('ru-RU', {
-      hour: '2-digit',
-      minute: '2-digit',
-    })
-
-    const oldest = sorted[sorted.length - 1]
-    newReviews = Math.max(0, latest.review_count - oldest.review_count)
-  }
-
   return {
     scans: {
       total: totalScans,
@@ -235,18 +239,8 @@ export function calculateKpiSummary(params: {
       conversionRate,
       isSmallSample: isClicksSmall,
     },
-    devices: {
-      total: totalDevices,
-      active: activeDevices,
-      silentCount,
-      silentDevicesList: silentDevicesList.slice(0, 5),
-    },
-    googleReviews: {
-      newReviews,
-      currentRating,
-      totalReviews,
-      lastUpdated,
-    },
+    points: measurePoints(branches, [...currentScans, ...previousScans], now),
+    googleReviews: measureReviews(snapshots, periodStart),
   }
 }
 
@@ -263,16 +257,15 @@ export interface DayChartPoint {
 export function buildDailyChartSeries(
   currentScans: ScanEventRaw[],
   previousScans: ScanEventRaw[],
-  daysCount: number
+  daysCount: number,
+  now = new Date(),
 ): DayChartPoint[] {
   const points: DayChartPoint[] = []
-  const now = new Date()
 
   // Создаём пустые слоты на каждый день
   for (let i = daysCount - 1; i >= 0; i--) {
-    const d = new Date(now.getTime() - i * 86400000)
-    const dateStr = d.toISOString().slice(0, 10)
-    const dayLabel = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`
+    const dateStr = tashkentTime(now.getTime() - i * DAY_MS).date
+    const dayLabel = `${dateStr.slice(8)}.${dateStr.slice(5, 7)}`
 
     points.push({
       date: dateStr,
@@ -288,8 +281,7 @@ export function buildDailyChartSeries(
   points.forEach(p => pointMap.set(p.date, p))
 
   currentScans.forEach(s => {
-    const dStr = s.scanned_at.slice(0, 10)
-    const p = pointMap.get(dStr)
+    const p = pointMap.get(tashkentTime(s.scanned_at).date)
     if (p) {
       if (s.scan_type === 'nfc') p.nfc++
       else p.qr++
@@ -315,6 +307,18 @@ export function buildDailyChartSeries(
   return points
 }
 
+/** Касания по часам суток, на ташкентских часах */
+export function buildHourlyDistribution(scans: ScanEventRaw[]): { hour: string; nfc: number; qr: number; total: number }[] {
+  const hours = Array.from({ length: 24 }, (_, h) => ({ hour: `${String(h).padStart(2, '0')}:00`, nfc: 0, qr: 0, total: 0 }))
+  for (const s of scans) {
+    const slot = hours[tashkentTime(s.scanned_at).hour]
+    if (s.scan_type === 'nfc') slot.nfc++
+    else slot.qr++
+    slot.total++
+  }
+  return hours
+}
+
 export interface AttentionSignal {
   id: string
   kind: 'risk' | 'spike' | 'opportunity' | 'info'
@@ -333,15 +337,21 @@ export function generateAttentionSignals(params: {
   const { metricSummary, branchStats } = params
   const signals: AttentionSignal[] = []
 
-  // 1. Сигнал риска: молчащие устройства
-  if (metricSummary.devices.silentCount > 0 && metricSummary.devices.silentDevicesList.length > 0) {
-    const firstSilent = metricSummary.devices.silentDevicesList[0]
+  // 1. Сигнал риска: точки без касаний
+  const { silent } = metricSummary.points
+  if (silent.length > 0) {
+    const [first] = silent
+    const howLong = first.daysSilent === null
+      ? 'касаний не было больше недели'
+      : `нет касаний ${first.daysSilent} ${plural(first.daysSilent, ['день', 'дня', 'дней'])}`
     signals.push({
-      id: 'silent-devices',
+      id: 'silent-points',
       kind: 'risk',
-      title: 'Молчащие устройства',
-      text: `${firstSilent.branchName}: ${metricSummary.devices.silentCount} устройства без сканирований 7+ дней. Проверьте, на месте ли они.`,
-      actionLabel: 'Открыть устройства',
+      title: 'Точки без касаний',
+      text: silent.length === 1
+        ? `${first.branchName}: ${howLong}. Проверьте, на месте ли карточка.`
+        : `${silent.length} ${plural(silent.length, ['точка', 'точки', 'точек'])} без касаний больше недели, например ${first.branchName}. Проверьте, на месте ли карточки.`,
+      actionLabel: 'Открыть филиалы',
       actionHref: '/branches',
       badgeText: 'Внимание',
     })
@@ -402,10 +412,34 @@ export interface BranchSummaryRow {
   clicks: number
   conversionRate: number | null
   deltaPct: number | null
-  devicesCount: number
   lastScannedAt?: string
-  sparkline: number[]
   statusText: string
+}
+
+/** Когда точкой пользовались в последний раз: «7 мин назад», «вчера» */
+function describeLastScan(lastScannedAt: string | undefined, now: Date): string {
+  if (!lastScannedAt) return 'нет касаний'
+  const minutes = Math.floor((now.getTime() - new Date(lastScannedAt).getTime()) / 60000)
+  if (minutes < 1) return 'только что'
+  if (minutes < 60) return `${minutes} мин назад`
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) return `${hours} ч назад`
+  return hours < 48 ? 'вчера' : `${Math.floor(hours / 24)} дн. назад`
+}
+
+export interface TouchPoint {
+  type: 'nfc' | 'qr'
+  scans: number
+  lastSeen: string
+}
+
+/** У каждой точки две метки, NFC и QR: сколько раз и когда каждой пользовались */
+export function summarizeTouchPoints(branchId: string, scans: ScanEventRaw[], now = new Date()): TouchPoint[] {
+  return (['nfc', 'qr'] as const).map(type => {
+    const own = scans.filter(s => s.branch_id === branchId && s.scan_type === type)
+    const last = own.reduce<string | undefined>((max, s) => (!max || new Date(s.scanned_at) > new Date(max) ? s.scanned_at : max), undefined)
+    return { type, scans: own.length, lastSeen: describeLastScan(last, now) }
+  })
 }
 
 /** Сводка показателей по филиалам */
@@ -414,14 +448,14 @@ export function calculateBranchSummaries(params: {
   currentScans: ScanEventRaw[]
   previousScans: ScanEventRaw[]
   currentClicks: ClickEventRaw[]
-  devices: DeviceRaw[]
+  now?: Date
 }): BranchSummaryRow[] {
-  const { branches, currentScans, previousScans, currentClicks, devices } = params
+  const { branches, currentScans, previousScans, currentClicks } = params
+  const now = params.now ?? new Date()
 
   const scanMap = new Map<string, { nfc: number; qr: number; total: number; latest: string }>()
   const prevScanMap = new Map<string, number>()
   const clickMap = new Map<string, number>()
-  const deviceCountMap = new Map<string, number>()
 
   currentScans.forEach(s => {
     const bId = s.branch_id
@@ -441,15 +475,10 @@ export function calculateBranchSummaries(params: {
     clickMap.set(c.branch_id, (clickMap.get(c.branch_id) || 0) + 1)
   })
 
-  devices.forEach(d => {
-    deviceCountMap.set(d.branch_id, (deviceCountMap.get(d.branch_id) || 0) + 1)
-  })
-
   return branches.map(b => {
     const stats = scanMap.get(b.id) || { nfc: 0, qr: 0, total: 0, latest: '' }
     const prev = prevScanMap.get(b.id) || 0
     const clicks = clickMap.get(b.id) || 0
-    const devCount = deviceCountMap.get(b.id) || 1
 
     const deltaPct = prev > 0 && stats.total >= 10
       ? Math.round(((stats.total - prev) / prev) * 100)
@@ -458,26 +487,6 @@ export function calculateBranchSummaries(params: {
     const conversionRate = stats.total >= 10
       ? Math.min(100, Math.round((clicks / stats.total) * 100))
       : null
-
-    // Простой sparkline из 5 точек
-    const spark = [
-      Math.max(1, Math.round(stats.total * 0.15)),
-      Math.max(1, Math.round(stats.total * 0.2)),
-      Math.max(1, Math.round(stats.total * 0.3)),
-      Math.max(1, Math.round(stats.total * 0.25)),
-      Math.max(1, stats.total),
-    ]
-
-    let statusText = 'Активен'
-    if (stats.latest) {
-      const diffHours = (Date.now() - new Date(stats.latest).getTime()) / 3600000
-      if (diffHours < 1) statusText = '12 мин назад'
-      else if (diffHours < 24) statusText = `${Math.floor(diffHours)} ч назад`
-      else if (diffHours < 48) statusText = 'вчера'
-      else statusText = `${Math.floor(diffHours / 24)} дн. назад`
-    } else {
-      statusText = 'нет сканов'
-    }
 
     return {
       id: b.id,
@@ -489,10 +498,8 @@ export function calculateBranchSummaries(params: {
       clicks,
       conversionRate,
       deltaPct,
-      devicesCount: devCount,
       lastScannedAt: stats.latest,
-      sparkline: spark,
-      statusText,
+      statusText: describeLastScan(stats.latest || undefined, now),
     }
   }).sort((a, b) => b.scans - a.scans)
 }

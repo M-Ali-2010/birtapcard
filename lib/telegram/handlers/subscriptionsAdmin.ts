@@ -9,6 +9,7 @@
 import { sendMessage, answerCallback, keyboard, escapeMd, type InlineButton } from '@/lib/telegram/bot'
 import { db, findProfile } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
+import { extendTerm } from '@/lib/telegram/receipts'
 
 export async function handleAdminSubscriptions(chatId: number, telegramId: number, filter = 'all') {
   const profile = await findProfile(telegramId)
@@ -34,10 +35,12 @@ export async function handleAdminSubscriptions(chatId: number, telegramId: numbe
   let activeCount = 0
   let expiringCount = 0
   let expiredCount = 0
+  let unlimitedCount = 0
 
   const items = branches.map(b => {
     const paidUntil = b.paid_until ? new Date(b.paid_until).getTime() : null
-    let state: 'active' | 'expiring' | 'expired' = 'expired'
+    // Без срока значит, что карточку никогда не блокируют (lib/scan-lock.ts), а не что она истекла
+    let state: 'active' | 'expiring' | 'expired' | 'unlimited' = 'unlimited'
     let daysLeft = 0
 
     if (paidUntil) {
@@ -54,7 +57,7 @@ export async function handleAdminSubscriptions(chatId: number, telegramId: numbe
         expiredCount++
       }
     } else {
-      expiredCount++
+      unlimitedCount++
     }
 
     const companyName = Array.isArray(b.companies)
@@ -88,7 +91,8 @@ export async function handleAdminSubscriptions(chatId: number, telegramId: numbe
     `🏪 Всего точек: *${branches.length}*\n` +
     `✅ Активных: *${activeCount}*\n` +
     `⚠️ Истекают (≤ 7 дн.): *${expiringCount}*\n` +
-    `❌ Истекли / без срока: *${expiredCount}*\n\n`
+    `❌ Истекли: *${expiredCount}*\n` +
+    `♾ Без срока: *${unlimitedCount}*\n\n`
 
   if (!filtered.length) {
     text += `_В этом фильтре точек нет._`
@@ -100,8 +104,8 @@ export async function handleAdminSubscriptions(chatId: number, telegramId: numbe
 
   // Кнопки по точкам для быстрого продления
   const branchButtons: InlineButton[][] = filtered.slice(0, 15).map(item => {
-    const icon = item.state === 'active' ? '✅' : item.state === 'expiring' ? '⚠️' : '❌'
-    const daysLabel = item.daysLeft > 0 ? `${item.daysLeft} дн.` : 'истекла'
+    const icon = { active: '✅', expiring: '⚠️', expired: '❌', unlimited: '♾' }[item.state]
+    const daysLabel = item.state === 'unlimited' ? 'без срока' : item.daysLeft > 0 ? `${item.daysLeft} дн.` : 'истекла'
     return [{
       text: `${icon} ${item.name} (${item.companyName}) · ${daysLabel}`,
       callback_data: `sub_adm:view:${item.id}`,
@@ -147,7 +151,7 @@ export async function handleAdminBranchSubDetail(chatId: number, telegramId: num
   const isExpired = daysLeft <= 0
 
   const statusText = !b.paid_until
-    ? '❌ Без срока'
+    ? '♾ Без срока: карточку не блокируют. Продление задаст ей срок'
     : isExpired
       ? `❌ Истекла (${Math.abs(daysLeft)} дн. назад)`
       : `✅ Активна (осталось ${daysLeft} дн.)`
@@ -199,10 +203,7 @@ export async function handleAdminExtendSub(callbackId: string, chatId: number, t
     return
   }
 
-  const now = new Date()
-  const base = b.paid_until && new Date(b.paid_until) > now ? new Date(b.paid_until) : now
-  const newPaidUntil = new Date(base)
-  newPaidUntil.setMonth(newPaidUntil.getMonth() + months)
+  const newPaidUntil = new Date(extendTerm(b.paid_until, months, new Date()))
 
   const { error } = await supabase
     .from('branches')

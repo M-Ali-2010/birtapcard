@@ -23,12 +23,12 @@ import {
   generateAttentionSignals,
   calculateBranchSummaries,
   calculateTargetBreakdown,
+  summarizeTouchPoints,
   type PeriodRange,
   type ScanEventRaw,
   type ClickEventRaw,
   type BranchRaw,
   type ReviewSnapshotRaw,
-  type DeviceRaw,
 } from '@/lib/analytics-engine'
 
 /* ─── Типы интерфейса ────────────────────────────────────────────────────── */
@@ -68,7 +68,7 @@ export default function DashboardPage() {
     // 1. Загрузка списка филиалов
     let branchQuery = supabase
       .from('branches')
-      .select('id, company_id, name, created_at, companies(id, name)')
+      .select('id, company_id, name, active, created_at, companies(id, name)')
       .order('name')
 
     if (profile.role === 'branch_manager' && profile.branch_id) {
@@ -183,20 +183,15 @@ export default function DashboardPage() {
     return snapshots.filter(s => s.branch_id === selectedBranchId)
   }, [snapshots, selectedBranchId])
 
-  // Модель устройств (каждый филиал имеет NFC и QR точки касания)
-  const virtualDevices: DeviceRaw[] = useMemo(() => {
-    const list: DeviceRaw[] = []
-    branches.forEach(b => {
-      list.push({ id: `${b.id}-nfc`, branch_id: b.id, placement: 'Основной зал', table_number: '1' })
-      list.push({ id: `${b.id}-qr`, branch_id: b.id, placement: 'Касса', table_number: '2' })
-      list.push({ id: `${b.id}-terrace`, branch_id: b.id, placement: 'Терраса', table_number: '3' })
-    })
-    return list
-  }, [branches])
+  /** Точки, о которых говорят карточки сверху: все или выбранная */
+  const scopedBranches = useMemo(() => {
+    if (selectedBranchId === 'all') return branches
+    return branches.filter(b => b.id === selectedBranchId)
+  }, [branches, selectedBranchId])
 
   /* ── Расчёт метрик движком ────────────────────────────────────────────── */
 
-  const { daysCount } = useMemo(() => getPeriodDates(period), [period])
+  const { daysCount, currentStart } = useMemo(() => getPeriodDates(period), [period])
 
   const summary = useMemo(() => {
     return calculateKpiSummary({
@@ -204,11 +199,11 @@ export default function DashboardPage() {
       previousScans: filteredPrevScans,
       currentClicks: filteredCurrentClicks,
       previousClicks: filteredPrevClicks,
-      devices: virtualDevices,
-      branches,
+      branches: scopedBranches,
       snapshots: filteredSnapshots,
+      periodStart: currentStart,
     })
-  }, [filteredCurrentScans, filteredPrevScans, filteredCurrentClicks, filteredPrevClicks, virtualDevices, branches, filteredSnapshots])
+  }, [filteredCurrentScans, filteredPrevScans, filteredCurrentClicks, filteredPrevClicks, scopedBranches, filteredSnapshots, currentStart])
 
   const dailyChart = useMemo(() => {
     return buildDailyChartSeries(filteredCurrentScans, filteredPrevScans, daysCount)
@@ -220,9 +215,8 @@ export default function DashboardPage() {
       currentScans,
       previousScans,
       currentClicks,
-      devices: virtualDevices,
     })
-  }, [branches, currentScans, previousScans, currentClicks, virtualDevices])
+  }, [branches, currentScans, previousScans, currentClicks])
 
   const attentionSignals = useMemo(() => {
     return generateAttentionSignals({
@@ -247,6 +241,12 @@ export default function DashboardPage() {
     if (!activeBranch) return null
     return branchStats.find(b => b.id === activeBranch.id) || null
   }, [activeBranch, branchStats])
+
+  const touchPoints = useMemo(
+    () => (activeBranch ? summarizeTouchPoints(activeBranch.id, currentScans) : []),
+    [activeBranch, currentScans],
+  )
+  const silentPoints = summary.points.silent.length
 
   // Проверка непривязанного аккаунта
   const unlinked =
@@ -427,15 +427,15 @@ export default function DashboardPage() {
                   }
                 />
 
-                {/* 3. Активные устройства */}
+                {/* 3. Активные точки */}
                 <KpiCard
-                  label="Активные устройства"
+                  label="Активные точки"
                   icon="device"
                   accent="blue"
-                  value={`${summary.devices.active} / ${summary.devices.total}`}
+                  value={`${summary.points.active} / ${summary.points.total}`}
                   sub={
-                    summary.devices.silentCount > 0 ? (
-                      <span style={{ color: 'var(--danger)' }}>⚠️ {summary.devices.silentCount} молчат более 7 дней</span>
+                    silentPoints > 0 ? (
+                      <span style={{ color: 'var(--danger)' }}>⚠️ {silentPoints} без касаний больше недели</span>
                     ) : (
                       <span style={{ color: 'var(--mint)' }}>✓ Все точки активны</span>
                     )
@@ -698,29 +698,15 @@ export default function DashboardPage() {
                   Точки касания
                 </div>
                 <div className="dash-detail__device-list">
-                  <div className="dash-detail__device-item">
-                    <div>
-                      <div style={{ fontWeight: 600 }}>NFC Табличка</div>
-                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Основной зал</div>
+                  {touchPoints.map(point => (
+                    <div key={point.type} className="dash-detail__device-item">
+                      <div>
+                        <div style={{ fontWeight: 600 }}>{point.type === 'nfc' ? 'NFC-метка' : 'QR-код'}</div>
+                        <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{point.lastSeen}</div>
+                      </div>
+                      <Badge tone={point.type === 'nfc' ? 'mint' : 'orange'}>{point.scans}</Badge>
                     </div>
-                    <Badge tone="mint">Активна</Badge>
-                  </div>
-
-                  <div className="dash-detail__device-item">
-                    <div>
-                      <div style={{ fontWeight: 600 }}>QR Стенд</div>
-                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Касса</div>
-                    </div>
-                    <Badge tone="orange">QR код</Badge>
-                  </div>
-
-                  <div className="dash-detail__device-item">
-                    <div>
-                      <div style={{ fontWeight: 600 }}>Стол 1-8</div>
-                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Гостевой зал</div>
-                    </div>
-                    <Badge tone="blue">8 столов</Badge>
-                  </div>
+                  ))}
                 </div>
               </div>
 

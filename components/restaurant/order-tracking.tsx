@@ -1,174 +1,32 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Icon } from '@/components/ui/icons'
-import {
-  type RestaurantOrderStatus,
-} from '@/lib/restaurant/types'
-import { updateGuestOrderStatus } from '@/lib/restaurant/guest-session'
-import { getVenueProfile, resolveVenueLanguage } from '@/lib/restaurant/venue-profiles'
+import { buzz } from '@/components/restaurant/use-guest-menu'
+import { GUEST_STAGES, REVIEW_TAGS, useOrderTracking } from '@/components/restaurant/use-order-tracking'
+import { getVenueProfile } from '@/lib/restaurant/venue-profiles'
 import {
   MENU_COPY,
   getMenuProductNameBySlug,
   getMenuStatus,
   getReviewTagLabel,
+  localizeMenuOption,
   formatMenuPrice,
-  type MenuLanguage,
 } from '@/lib/restaurant/menu-language'
 
-type OrderData = {
-  id?: string
-  order_number: number
-  status: RestaurantOrderStatus
-  payment_status: string
-  total_uzs: number
-  created_at: string
-  has_review?: boolean
-  review_rating?: number | null
-  restaurants: { name: string; slug: string } | null
-  dining_tables: { table_number: string } | null
-  restaurant_order_items: {
-    product_name: string
-    quantity: number
-    line_total_uzs: number
-    menu_products?: { slug: string } | null
-  }[]
-}
-
-const GUEST_STAGES: RestaurantOrderStatus[] = [
-  'accepted',
-  'preparing',
-  'ready',
-  'delivered',
-]
-
-const REVIEW_TAGS = [
-  'Вкусно',
-  'Быстро',
-  'Горячее',
-  'Красиво',
-  'Сервис',
-]
-
 export default function OrderTracking({ token }: { token: string }) {
-  const router = useRouter()
-  const [order, setOrder] = useState<OrderData | null>(null)
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [retry, setRetry] = useState(0)
-  const [language, setLanguage] = useState<MenuLanguage>('uz')
+  const { order, language, failure, loading, retry, menuHref, cancel, review } = useOrderTracking(token)
 
   const [rating, setRating] = useState(0)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [comment, setComment] = useState('')
-  const [reviewed, setReviewed] = useState(false)
-  const [reviewBusy, setReviewBusy] = useState(false)
-  const [reviewError, setReviewError] = useState('')
-
-  const [cancelBusy, setCancelBusy] = useState(false)
   const [cancelConfirmOpen, setCancelConfirmOpen] = useState(false)
-  const [cancelError, setCancelError] = useState('')
-
-  useEffect(() => {
-    let active = true
-    const load = async () => {
-      try {
-        const response = await fetch('/api/restaurant/public/orders/' + token, { cache: 'no-store' })
-        const result = await response.json()
-        if (!response.ok) throw new Error('order-not-found')
-        if (active) {
-          setOrder(result)
-          setError('')
-          let savedLanguage: string | null = null
-          try {
-            savedLanguage = result.restaurants?.slug
-              ? window.localStorage.getItem(`birtapcard:menu-language:${result.restaurants.slug}`)
-              : null
-          } catch {
-            // Storage blocked: use the venue's default language.
-          }
-          const nextLanguage: MenuLanguage = resolveVenueLanguage(getVenueProfile(result.restaurants?.slug), savedLanguage)
-          setLanguage(nextLanguage)
-          document.documentElement.lang = nextLanguage
-          if (result.has_review) setReviewed(true)
-          if (result.restaurants?.slug && result.dining_tables?.table_number) {
-            updateGuestOrderStatus(
-              result.restaurants.slug,
-              result.dining_tables.table_number,
-              token,
-              result.status,
-            )
-          }
-        }
-      } catch (caught) {
-        if (active) setError('load-error')
-      } finally {
-        if (active) setLoading(false)
-      }
-    }
-    load()
-    const timer = window.setInterval(load, 5000)
-    return () => { active = false; window.clearInterval(timer) }
-  }, [token, retry])
 
   function toggleTag(tag: string) {
     const removing = selectedTags.includes(tag)
     setSelectedTags(prev => removing ? prev.filter(t => t !== tag) : [...prev, tag])
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      try { navigator.vibrate(removing ? 5 : 10) } catch {}
-    }
-  }
-
-  async function sendReview() {
-    if (!rating || reviewBusy) return
-    setReviewBusy(true)
-    setReviewError('')
-    try {
-      const response = await fetch('/api/restaurant/public/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, rating, comment, tags: selectedTags }),
-      })
-      const result = await response.json()
-      if (!response.ok) {
-        if (response.status === 409) { setReviewed(true); return }
-        throw new Error('send-error')
-      }
-      setReviewed(true)
-      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-        try { navigator.vibrate(20) } catch {}
-      }
-    } catch (caught) {
-      setReviewError(caught instanceof Error ? caught.message : 'send-error')
-    } finally {
-      setReviewBusy(false)
-    }
-  }
-
-  async function cancelOrder() {
-    if (cancelBusy) return
-    setCancelBusy(true)
-    setCancelError('')
-    try {
-      const response = await fetch('/api/restaurant/public/orders/' + token, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'cancel' }),
-      })
-      const result = await response.json()
-      if (!response.ok) throw new Error('cancel-error')
-      setCancelConfirmOpen(false)
-      setOrder(prev => prev ? { ...prev, status: 'cancelled' } : null)
-      if (order?.restaurants?.slug && order?.dining_tables?.table_number) {
-        updateGuestOrderStatus(order.restaurants.slug, order.dining_tables.table_number, token, 'cancelled')
-      }
-    } catch (caught) {
-      setCancelError(caught instanceof Error ? caught.message : 'cancel-error')
-    } finally {
-      setCancelBusy(false)
-    }
+    buzz(removing ? 5 : 10)
   }
 
   if (loading && !order) {
@@ -191,8 +49,8 @@ export default function OrderTracking({ token }: { token: string }) {
           <div className="ot-error">
             <Icon name="alert" size={32} />
             <h1>{MENU_COPY[language].orderNotFound}</h1>
-            <p>{error === 'order-not-found' ? MENU_COPY[language].orderNotFound : error === 'load-error' ? MENU_COPY[language].connectionError : MENU_COPY[language].checkLink}</p>
-            <button onClick={() => { setLoading(true); setRetry(v => v + 1) }}>
+            <p>{failure === 'connection' ? MENU_COPY[language].connectionError : MENU_COPY[language].checkLink}</p>
+            <button onClick={retry}>
               {MENU_COPY[language].retryOrder}
             </button>
           </div>
@@ -200,10 +58,6 @@ export default function OrderTracking({ token }: { token: string }) {
       </main>
     )
   }
-
-  const menuHref = order.restaurants && order.dining_tables
-    ? `/restaurant/${order.restaurants.slug}/table/${order.dining_tables.table_number}`
-    : '/'
 
   let activeStageIndex = 0
   if (order.status === 'new' || order.status === 'accepted') activeStageIndex = 0
@@ -215,7 +69,6 @@ export default function OrderTracking({ token }: { token: string }) {
   const isCompleted = ['delivered', 'completed'].includes(order.status)
   const copy = MENU_COPY[language]
   const statusLabel = getMenuStatus(order.status, language)
-  const localizedError = (value: string, fallback: string) => value === 'cancel-error' || value === 'send-error' ? fallback : value
 
   const venuePageClass = getVenueProfile(order.restaurants?.slug).orderPageClass
 
@@ -285,7 +138,12 @@ export default function OrderTracking({ token }: { token: string }) {
             {order.restaurant_order_items.map((item, i) => (
               <div key={i} className="ot-item">
                 <span className="ot-item-qty">{item.quantity}×</span>
-                <span className="ot-item-name">{getMenuProductNameBySlug(item.menu_products?.slug, item.product_name, language)}</span>
+                <span className="ot-item-name">
+                  {getMenuProductNameBySlug(item.menu_products?.slug, item.product_name, language)}
+                  {item.modifiers && item.modifiers.length > 0 && (
+                    <small>{item.modifiers.map((modifier) => localizeMenuOption(modifier.name, language)).join(', ')}</small>
+                  )}
+                </span>
                 <span className="ot-item-price">{formatMenuPrice(item.line_total_uzs, language)}</span>
               </div>
             ))}
@@ -305,15 +163,15 @@ export default function OrderTracking({ token }: { token: string }) {
           )}
 
           {/* Подтверждение отмены */}
-          {cancelConfirmOpen && (
+          {order.status === 'new' && cancelConfirmOpen && (
             <div className="ot-cancel-confirm">
               <span>{copy.confirmCancel}</span>
-              {cancelError && <p className="ot-error-text">{localizedError(cancelError, copy.cancelOrder)}</p>}
+              {cancel.failed && <p className="ot-error-text">{copy.connectionError}</p>}
               <div className="ot-cancel-actions">
-                <button className="ot-btn-danger" disabled={cancelBusy} onClick={cancelOrder}>
-                  {cancelBusy ? '...' : copy.yes}
+                <button className="ot-btn-danger" disabled={cancel.busy} onClick={cancel.submit}>
+                  {cancel.busy ? '...' : copy.yes}
                 </button>
-                <button className="ot-btn-secondary" disabled={cancelBusy} onClick={() => setCancelConfirmOpen(false)}>
+                <button className="ot-btn-secondary" disabled={cancel.busy} onClick={() => setCancelConfirmOpen(false)}>
                   {copy.no}
                 </button>
               </div>
@@ -321,7 +179,7 @@ export default function OrderTracking({ token }: { token: string }) {
           )}
 
           {/* Отзыв */}
-          {isCompleted && !reviewed && (
+          {isCompleted && !review.done && (
             <div className="ot-review">
               <span className="ot-review-title">{copy.rateOrder}</span>
               <div className="ot-stars">
@@ -331,9 +189,7 @@ export default function OrderTracking({ token }: { token: string }) {
                     className={rating >= v ? 'is-on' : ''}
                     onClick={() => {
                       setRating(v)
-                      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-                        try { navigator.vibrate(5 + v * 2) } catch {}
-                      }
+                      buzz(5 + v * 2)
                     }}
                   >
                     <Icon name="star" size={28} />
@@ -359,16 +215,16 @@ export default function OrderTracking({ token }: { token: string }) {
                     placeholder={copy.reviewPlaceholder}
                     maxLength={500}
                   />
-                  {reviewError && <p className="ot-error-text">{localizedError(reviewError, copy.submitReview)}</p>}
-                  <button className="ot-btn-primary" disabled={reviewBusy} onClick={sendReview}>
-                    {reviewBusy ? copy.sendingReview : copy.submitReview}
+                  {review.failed && <p className="ot-error-text">{copy.connectionError}</p>}
+                  <button className="ot-btn-primary" disabled={review.busy} onClick={() => review.submit({ rating, comment, tags: selectedTags })}>
+                    {review.busy ? copy.sendingReview : copy.submitReview}
                   </button>
                 </>
               )}
             </div>
           )}
 
-          {isCompleted && reviewed && (
+          {isCompleted && review.done && (
             <div className="ot-thanks">
               <Icon name="check" size={20} />
               <span>{copy.thanksReview}</span>

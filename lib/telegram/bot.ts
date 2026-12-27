@@ -4,7 +4,7 @@
  * Core Telegram Bot API wrapper.
  * All bot interactions go through this module — single source of truth.
  * Supports: sendMessage, sendPhoto, editMessage, answerCallback,
- *           forwardMessage, getFile, buildInlineKeyboard.
+ *           forwardMessage, sendFileById, buildInlineKeyboard.
  */
 
 const TELEGRAM_API = 'https://api.telegram.org'
@@ -208,21 +208,14 @@ export async function sendDocument(
   }
 }
 
-/** Get a file path from Telegram (for downloading receipts) */
-export async function getFile(fileId: string): Promise<string | null> {
-  try {
-    const res = await fetch(botUrl('getFile'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ file_id: fileId }),
-    })
-    const json = await res.json()
-    if (!json.ok) return null
-    const token = process.env.TELEGRAM_BOT_TOKEN!
-    return `${TELEGRAM_API}/file/bot${token}/${json.result.file_path}`
-  } catch {
-    return null
-  }
+/**
+ * Прислать файл, который уже лежит у Telegram, по его file_id: сначала как фото, иначе как документ.
+ * Ссылку через getFile не строим намеренно: внутри неё токен бота, и сохранить или показать
+ * её значит отдать бота любому, кто её увидит.
+ */
+export async function sendFileById(chatId: number | string, fileId: string): Promise<{ ok: boolean; error?: string }> {
+  const asPhoto = await call('sendPhoto', { chat_id: chatId, photo: fileId })
+  return asPhoto.ok ? asPhoto : call('sendDocument', { chat_id: chatId, document: fileId })
 }
 
 /**

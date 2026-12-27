@@ -53,7 +53,7 @@ export const CLIENT_COMMANDS: BotCommand[] = [
   { command: 'week', description: 'Отчёт за 7 дней' },
   { command: 'month', description: 'Отчёт за этот месяц' },
   { command: 'periods', description: 'Выбрать период' },
-  { command: 'notify', description: 'Ежедневный отчёт: час и уведомления' },
+  { command: 'notify', description: 'Ежедневный отчёт: включить или выключить' },
   { command: 'subscription', description: 'Подписка и оплата' },
   { command: 'support', description: 'Написать в поддержку' },
   { command: 'settings', description: 'Настройки' },

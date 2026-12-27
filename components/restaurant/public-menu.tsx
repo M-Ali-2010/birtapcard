@@ -2,170 +2,45 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/icons'
-import type {
-  PublicProduct,
-  PublicRestaurantMenu,
-  GuestOrderSummary,
-} from '@/lib/restaurant/types'
-import {
-  KNOWN_ALLERGENS,
-} from '@/lib/restaurant/types'
+import OptionGroups from '@/components/restaurant/option-groups'
+import { buzz, useGuestMenu } from '@/components/restaurant/use-guest-menu'
+import { readAllergens } from '@/lib/restaurant/allergens'
+import { findLine, hasChoices, initialChoice, linePrice, priceFrom, unitPrice, type CartLine } from '@/lib/restaurant/cart'
 import {
   formatMenuItemCount,
-  formatMenuPrice,
   getMenuAllergenLabel,
-  getMenuCategoryName,
-  getMenuProductDescription,
-  getMenuProductName,
   getMenuStatus,
-  localizeMenuPortion,
-  MENU_COPY,
-  normalizeMenuSearch,
-  type MenuLanguage,
 } from '@/lib/restaurant/menu-language'
-import {
-  getGuestSession,
-  saveGuestCart,
-  clearGuestCart,
-  saveGuestAllergenFilters,
-  addGuestOrder,
-  getActiveOrderForBanner,
-} from '@/lib/restaurant/guest-session'
-import { getVenueProfile, resolveVenueLanguage } from '@/lib/restaurant/venue-profiles'
-
-type CartLine = { product: PublicProduct; quantity: number; note?: string }
+import { KNOWN_ALLERGENS, type PublicModifier, type PublicProduct, type PublicRestaurantMenu } from '@/lib/restaurant/types'
 
 export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu }) {
-  const router = useRouter()
-  const slug = menu.restaurant.slug
-  const tableNumber = menu.table.table_number
-  const profile = getVenueProfile(slug)
-  const [language, setLanguage] = useState<MenuLanguage>(profile.defaultLanguage)
-  const activeLanguage: MenuLanguage = profile.languages.includes(language) ? language : profile.defaultLanguage
-  const copy = MENU_COPY[activeLanguage]
-  const menuPrice = (amount: number) => formatMenuPrice(amount, activeLanguage)
-  const productName = (product: PublicProduct) => getMenuProductName(product, activeLanguage)
-  const categoryName = (category: (typeof menu.categories)[number]) => getMenuCategoryName(category, activeLanguage)
-  const productDescription = (product: PublicProduct) => getMenuProductDescription(product, activeLanguage)
-  const productPortion = (product: PublicProduct) => localizeMenuPortion(product.portion, activeLanguage)
+  const guest = useGuestMenu(menu)
+  const {
+    profile, copy, query, setQuery, allergens, visibleCategories, cart, lines, count, total, isOnline, busy, error,
+    language: activeLanguage, removedLine: undoDeletedItem,
+  } = guest
+  const {
+    price: menuPrice, name: productName, category: categoryName, description: productDescription, portion: productPortion,
+  } = guest.text
+  const { active: activeOrder, all: allOrders } = guest.orders
 
-  const [cart, setCart] = useState<Record<string, CartLine>>({})
   const [selectedCategory, setSelectedCategory] = useState(menu.categories[0]?.id ?? '')
-  const [query, setQuery] = useState('')
   const [generalNote, setGeneralNote] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
   const [cartOpen, setCartOpen] = useState(false)
   const [waiterDemoNoticeOpen, setWaiterDemoNoticeOpen] = useState(false)
   const [ordersSheetOpen, setOrdersSheetOpen] = useState(false)
-  const [activeOrder, setActiveOrder] = useState<GuestOrderSummary | null>(null)
-  const [allOrders, setAllOrders] = useState<GuestOrderSummary[]>([])
-  const [selectedAllergens, setSelectedAllergens] = useState<string[]>([])
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
   // Detail sheet state
   const [detailProduct, setDetailProduct] = useState<PublicProduct | null>(null)
   const [detailNote, setDetailNote] = useState('')
-
-  // Undo delete state
-  const [undoDeletedItem, setUndoDeletedItem] = useState<{ id: string; line: CartLine } | null>(null)
-  const undoTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  // Network state
-  const [isOnline, setIsOnline] = useState(true)
-
-  useEffect(() => {
-    if (profile.languages.length < 2) return
-    try {
-      setLanguage(resolveVenueLanguage(profile, window.localStorage.getItem(`birtapcard:menu-language:${slug}`)))
-    } catch {
-      // Storage blocked (private mode): keep the venue's default language.
-    }
-  }, [slug])
-
-  useEffect(() => {
-    document.documentElement.lang = activeLanguage
-  }, [activeLanguage])
+  const [detailChoice, setDetailChoice] = useState<PublicModifier[]>([])
 
   const cartButtonRef = useRef<HTMLButtonElement>(null)
   const cartDialogRef = useRef<HTMLElement>(null)
   const categoriesNavRef = useRef<HTMLElement>(null)
-
-  // All available products flat map for quick lookup
-  const productsMap = useMemo(() => {
-    const map = new Map<string, PublicProduct>()
-    for (const cat of menu.categories) {
-      for (const prod of cat.menu_products) {
-        map.set(prod.id, prod)
-      }
-    }
-    return map
-  }, [menu.categories])
-
-  // Initialize guest session and load cart & active orders
-  useEffect(() => {
-    const session = getGuestSession(slug, tableNumber)
-    setActiveOrder(getActiveOrderForBanner(slug, tableNumber))
-    setAllOrders(session.activeOrders)
-    setSelectedAllergens(session.activeAllergenFilters)
-
-    // Reconstruct valid cart lines
-    const restoredCart: Record<string, CartLine> = {}
-    for (const [prodId, item] of Object.entries(session.cart)) {
-      const prod = productsMap.get(prodId)
-      if (prod && prod.available) {
-        restoredCart[prodId] = {
-          product: prod,
-          quantity: item.quantity,
-          note: item.note,
-        }
-      }
-    }
-    setCart(restoredCart)
-
-    // Sync across tabs & storage changes
-    const onSessionChange = (e: Event) => {
-      const customEvent = e as CustomEvent
-      if (customEvent.detail?.slug === slug && customEvent.detail?.table === tableNumber) {
-        setActiveOrder(getActiveOrderForBanner(slug, tableNumber))
-        setAllOrders(customEvent.detail.session.activeOrders || [])
-      }
-    }
-
-    const onOnline = () => setIsOnline(true)
-    const onOffline = () => setIsOnline(false)
-
-    window.addEventListener('guest-session-change', onSessionChange)
-    window.addEventListener('online', onOnline)
-    window.addEventListener('offline', onOffline)
-
-    if (typeof navigator !== 'undefined') {
-      setIsOnline(navigator.onLine)
-    }
-
-    return () => {
-      window.removeEventListener('guest-session-change', onSessionChange)
-      window.removeEventListener('online', onOnline)
-      window.removeEventListener('offline', onOffline)
-    }
-  }, [slug, tableNumber, productsMap])
-
-  // Save cart to localStorage whenever it changes
-  function updateCartState(newCart: Record<string, CartLine>) {
-    setCart(newCart)
-    const serialized: Record<string, { productId: string; quantity: number; note?: string }> = {}
-    for (const [id, line] of Object.entries(newCart)) {
-      serialized[id] = {
-        productId: line.product.id,
-        quantity: line.quantity,
-        note: line.note,
-      }
-    }
-    saveGuestCart(slug, tableNumber, serialized)
-  }
 
   // Accessibility & modal focus trap for cart
   useEffect(() => {
@@ -181,54 +56,6 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [cartOpen])
-
-  const lines = Object.values(cart)
-  const count = lines.reduce((sum, line) => sum + line.quantity, 0)
-  const total = lines.reduce((sum, line) => sum + line.product.price_uzs * line.quantity, 0)
-
-  // Allergen toggle with haptic feedback
-  function toggleAllergen(id: string) {
-    const isRemoving = selectedAllergens.includes(id)
-    const next = isRemoving
-      ? selectedAllergens.filter((item) => item !== id)
-      : [...selectedAllergens, id]
-    setSelectedAllergens(next)
-    saveGuestAllergenFilters(slug, tableNumber, next)
-    // Haptic feedback
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      try { navigator.vibrate(isRemoving ? 5 : 10) } catch {}
-    }
-  }
-
-  // Filtering products by query and allergens
-  const visibleCategories = useMemo(() => {
-    return menu.categories
-      .map((category) => ({
-        ...category,
-        menu_products: category.menu_products.filter((product) => {
-          // Allergen exclusion filter
-          if (selectedAllergens.length > 0 && product.allergens?.length) {
-            const hasExcludedAllergen = product.allergens.some((a) =>
-              selectedAllergens.includes(a.toLowerCase()),
-            )
-            if (hasExcludedAllergen) return false
-          }
-          // Search query
-          if (!query) return true
-          const searchHaystack = normalizeMenuSearch([
-            product.name,
-            getMenuProductName(product, activeLanguage),
-            getMenuCategoryName(category, activeLanguage),
-            product.description ?? '',
-            getMenuProductDescription(product, activeLanguage) ?? '',
-            product.ingredients ?? '',
-          ].join(' '))
-          const searchTerms = normalizeMenuSearch(query).split(/\s+/).filter(Boolean)
-          return searchTerms.every((term) => searchHaystack.includes(term))
-        }),
-      }))
-      .filter((category) => category.menu_products.length > 0)
-  }, [menu.categories, query, selectedAllergens, activeLanguage])
 
   // Category scroll spy with auto-scroll for nav buttons
   useEffect(() => {
@@ -255,132 +82,19 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
     return () => observer.disconnect()
   }, [visibleCategories])
 
-  function changeQuantity(product: PublicProduct, delta: number, customNote?: string) {
-    const next = { ...cart }
-    const currentLine = next[product.id]
-    const quantity = (currentLine?.quantity ?? 0) + delta
-
-    // Haptic feedback on quantity change
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      try {
-        if (delta > 0) {
-          navigator.vibrate(8) // Light tap for add
-        } else if (quantity <= 0) {
-          navigator.vibrate([10, 30, 10]) // Double tap for remove
-        } else {
-          navigator.vibrate(5) // Lighter tap for decrease
-        }
-      } catch {}
-    }
-
-    if (quantity <= 0) {
-      if (currentLine) {
-        setUndoDeletedItem({ id: product.id, line: currentLine })
-        if (undoTimeoutRef.current) clearTimeout(undoTimeoutRef.current)
-        undoTimeoutRef.current = setTimeout(() => setUndoDeletedItem(null), 4000)
-      }
-      delete next[product.id]
-    } else {
-      next[product.id] = {
-        product,
-        quantity,
-        note: customNote !== undefined ? customNote : currentLine?.note,
-      }
-    }
-    updateCartState(next)
-  }
-
-  function restoreDeletedItem() {
-    if (!undoDeletedItem) return
-    const next = { ...cart, [undoDeletedItem.id]: undoDeletedItem.line }
-    updateCartState(next)
-    setUndoDeletedItem(null)
-    if (undoTimeoutRef.current) clearTimeout(undoTimeoutRef.current)
-    // Haptic feedback for restore
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      try { navigator.vibrate([10, 20, 10]) } catch {}
-    }
-  }
-
-  function handleClearCart() {
-    if (window.confirm(copy.clearConfirm)) {
-      updateCartState({})
-      clearGuestCart(slug, tableNumber)
-    }
-  }
-
   function openProductDetail(product: PublicProduct) {
+    const choice = initialChoice(product)
     setDetailProduct(product)
-    setDetailNote(cart[product.id]?.note ?? '')
+    setDetailChoice(choice)
+    setDetailNote(findLine(cart, product, choice)?.note ?? '')
   }
 
-  async function submit() {
-    if (!lines.length || busy || !isOnline) return
-    setBusy(true)
-    setError('')
+  const optionNames = (line: CartLine) => line.modifiers.map((modifier) => guest.text.option(modifier.name)).join(', ')
 
-    const clientRequestId = typeof crypto !== 'undefined' && 'randomUUID' in crypto
-      ? crypto.randomUUID()
-      : undefined
-
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 15000)
-
-    try {
-      const response = await fetch('/api/restaurant/public/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          slug,
-          table: tableNumber,
-          client_request_id: clientRequestId,
-          items: lines.map(({ product, quantity, note }) => ({
-            product_id: product.id,
-            quantity,
-            note: note || undefined,
-            modifier_ids: [],
-          })),
-          note: generalNote,
-        }),
-      })
-
-      clearTimeout(timeoutId)
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(copy.emptyError)
-      }
-
-      // Haptic celebration (A7)
-      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-        try { navigator.vibrate([15, 60, 15]) } catch {}
-      }
-
-      // Save order to guest session
-      addGuestOrder(slug, tableNumber, {
-        token: result.tracking_token,
-        orderNumber: result.order_number,
-        totalUzs: result.total_uzs ?? total,
-        createdAt: new Date().toISOString(),
-        status: 'new',
-      })
-
-      // Clear local cart
-      setCart({})
-
-      // Seamless navigation without returning to cart on back
-      router.replace('/restaurant/order/' + result.tracking_token)
-    } catch (caught: unknown) {
-      clearTimeout(timeoutId)
-      if (caught instanceof Error && caught.name === 'AbortError') {
-        setError(copy.connectionError)
-      } else {
-        setError(caught instanceof Error && caught.message === copy.emptyError ? copy.emptyError : copy.connectionError)
-      }
-    } finally {
-      setBusy(false)
-    }
+  /** Allergens in the guest's language; words the system does not know stay as the venue wrote them. */
+  function allergenLabels(product: PublicProduct): string[] {
+    const { known, other } = readAllergens(product.allergens)
+    return [...known.map((id) => getMenuAllergenLabel(id, activeLanguage)), ...other]
   }
 
   return (
@@ -453,14 +167,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                     aria-label={option === 'uz' ? 'O‘zbekcha' : option === 'ru' ? 'Русский' : 'English'}
                     aria-pressed={activeLanguage === option}
                     title={option === 'uz' ? 'O‘zbekcha' : option === 'ru' ? 'Русский' : 'English'}
-                    onClick={() => {
-                      setLanguage(option)
-                      try {
-                        window.localStorage.setItem(`birtapcard:menu-language:${slug}`, option)
-                      } catch {
-                        // Storage blocked: the choice still applies to this visit.
-                      }
-                    }}
+                    onClick={() => guest.chooseLanguage(option)}
                   >
                     {option === 'uz' ? 'O‘z' : option === 'ru' ? 'Рус' : 'Eng'}
                   </button>
@@ -541,18 +248,18 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
           )}
         </div>
 
-        {/* Фильтр по аллергенам (A5) */}
-        <div className="rm-allergens-bar" aria-label={copy.allergens}>
+        {/* Фильтр по аллергенам (A5): только если заведение их указало */}
+        {allergens.available && <div className="rm-allergens-bar" aria-label={copy.allergens}>
           <span className="rm-allergens-title">{copy.allergens}</span>
           <div className="rm-allergens-scroll">
             {KNOWN_ALLERGENS.map((item) => {
-              const active = selectedAllergens.includes(item.id)
+              const active = allergens.selected.includes(item.id)
               return (
                 <button
                   key={item.id}
                   type="button"
                   className={`rm-allergen-chip ${active ? 'is-active' : ''}`}
-                  onClick={() => toggleAllergen(item.id)}
+                  onClick={() => allergens.toggle(item.id)}
                   aria-pressed={active}
                 >
                   <span aria-hidden="true">{item.icon}</span>
@@ -561,7 +268,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
               )
             })}
           </div>
-        </div>
+        </div>}
 
         {/* Навигация по категориям */}
         {visibleCategories.length > 0 && (
@@ -581,10 +288,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                   document
                     .getElementById('category-' + category.id)
                     ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  // Light haptic feedback
-                  if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-                    try { navigator.vibrate(5) } catch {}
-                  }
+                  buzz(5)
                 }}
               >
                 {categoryName(category)}
@@ -602,7 +306,9 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                 {category.description && <p>{category.description}</p>}
               </div>
               <div className="rm-products">
-                {category.menu_products.map((product, productIndex) => (
+                {category.menu_products.map((product, productIndex) => {
+                  const line = findLine(cart, product, [])
+                  return (
                   <article className="rm-product" key={product.id}>
                     <div
                       className="rm-product-clickable"
@@ -660,33 +366,38 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                           .join(' · ')}
                       </div>
 
-                      {product.allergens && product.allergens.length > 0 && (
+                      {product.allergens?.length > 0 && (
                         <div className="rm-card-allergens">
-                          {product.allergens.map((alg) => (
-                            <span key={alg} className="rm-card-allergen-tag">
-                              {getMenuAllergenLabel(alg as keyof typeof copy.allergenNames, activeLanguage)}
-                            </span>
+                          {allergenLabels(product).map((label) => (
+                            <span key={label} className="rm-card-allergen-tag">{label}</span>
                           ))}
                         </div>
                       )}
+                      {allergens.selected.length > 0 && !product.allergens?.length && (
+                        <p className="rm-product-meta">{copy.allergensUnknown}</p>
+                      )}
 
                       <div className="rm-product-bottom">
-                        <strong>{menuPrice(product.price_uzs)}</strong>
-                        {cart[product.id] ? (
+                        <strong>{hasChoices(product) ? guest.text.priceFrom(priceFrom(product)) : menuPrice(product.price_uzs)}</strong>
+                        {hasChoices(product) ? (
+                          <button className="rm-add" onClick={() => openProductDetail(product)}>
+                            <span>{copy.choose}</span>
+                          </button>
+                        ) : line ? (
                           <div
                             className="rm-stepper"
-                            aria-label={`${productName(product)}, ${cart[product.id].quantity}`}
+                            aria-label={`${productName(product)}, ${line.quantity}`}
                           >
                             <button
                               aria-label={`${copy.remove} ${productName(product)}`}
-                              onClick={() => changeQuantity(product, -1)}
+                              onClick={() => guest.change(product, [], -1)}
                             >
                               <Icon name="minus" size={15} />
                             </button>
-                            <span aria-live="polite">{cart[product.id].quantity}</span>
+                            <span aria-live="polite">{line.quantity}</span>
                             <button
                               aria-label={`${copy.add} ${productName(product)}`}
-                              onClick={() => changeQuantity(product, 1)}
+                              onClick={() => guest.change(product, [], 1)}
                             >
                               <Icon name="plus" size={15} />
                             </button>
@@ -694,7 +405,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                         ) : (
                           <button
                             className="rm-add"
-                            onClick={() => changeQuantity(product, 1)}
+                            onClick={() => guest.change(product, [], 1)}
                           >
                             <Icon name="plus" size={15} />
                             <span>{copy.add}</span>
@@ -703,7 +414,8 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                       </div>
                     </div>
                   </article>
-                ))}
+                  )
+                })}
               </div>
             </section>
           ))}
@@ -711,19 +423,18 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
           {!visibleCategories.length && (
             <div className="rm-empty" role="status">
               <Icon name="search" size={24} />
-              <strong>{query || selectedAllergens.length ? copy.noResults : copy.emptyMenu}</strong>
+              <strong>{query || allergens.selected.length ? copy.noResults : copy.emptyMenu}</strong>
               <span>
-                {query || selectedAllergens.length
+                {query || allergens.selected.length
                   ? copy.trySearch
                   : copy.noDishes}
               </span>
-              {(query || selectedAllergens.length > 0) && (
+              {(query || allergens.selected.length > 0) && (
                 <button
                   className="rm-reset-btn"
                   onClick={() => {
                     setQuery('')
-                    setSelectedAllergens([])
-                    saveGuestAllergenFilters(slug, tableNumber, [])
+                    allergens.reset()
                   }}
                 >
                   {copy.resetFilters}
@@ -748,8 +459,8 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
       {/* Всплывающий тост отмены удаления позиции */}
       {undoDeletedItem && (
         <div className="rm-undo-toast" role="status">
-          <span>{copy.removed}: {productName(undoDeletedItem.line.product)}</span>
-          <button onClick={restoreDeletedItem}>{copy.undo}</button>
+          <span>{copy.removed}: {productName(undoDeletedItem.product)}</span>
+          <button onClick={guest.restoreRemoved}>{copy.undo}</button>
         </div>
       )}
 
@@ -796,7 +507,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                 {lines.length > 0 && (
                   <button
                     className="rm-cart-clear-btn"
-                    onClick={handleClearCart}
+                    onClick={guest.clearCart}
                     title={copy.clearCart}
                   >
                     {copy.clear}
@@ -820,30 +531,31 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                   <button onClick={() => setCartOpen(false)}>{copy.backToMenu}</button>
                 </div>
               )}
-              {lines.map(({ product, quantity, note }) => (
-                <div className="rm-cart-line" key={product.id}>
+              {lines.map((line) => (
+                <div className="rm-cart-line" key={line.key}>
                   <div className="rm-cart-line-main">
-                    <strong>{productName(product)}</strong>
-                    <small>{menuPrice(product.price_uzs)} {copy.each}</small>
-                    {note && <span className="rm-cart-line-note">«{note}»</span>}
+                    <strong>{productName(line.product)}</strong>
+                    {line.modifiers.length > 0 && <span className="rm-cart-line-options">{optionNames(line)}</span>}
+                    <small>{menuPrice(unitPrice(line.product, line.modifiers))} {copy.each}</small>
+                    {line.note && <span className="rm-cart-line-note">«{line.note}»</span>}
                   </div>
                   <div className="rm-cart-line-end">
                     <div className="rm-stepper">
                       <button
-                        aria-label={`${copy.remove} ${productName(product)}`}
-                        onClick={() => changeQuantity(product, -1)}
+                        aria-label={`${copy.remove} ${productName(line.product)}`}
+                        onClick={() => guest.change(line.product, line.modifiers, -1)}
                       >
                         <Icon name="minus" size={14} />
                       </button>
-                      <span aria-live="polite">{quantity}</span>
+                      <span aria-live="polite">{line.quantity}</span>
                       <button
-                        aria-label={`${copy.add} ${productName(product)}`}
-                        onClick={() => changeQuantity(product, 1)}
+                        aria-label={`${copy.add} ${productName(line.product)}`}
+                        onClick={() => guest.change(line.product, line.modifiers, 1)}
                       >
                         <Icon name="plus" size={14} />
                       </button>
                     </div>
-                    <strong>{menuPrice(product.price_uzs * quantity)}</strong>
+                    <strong>{menuPrice(linePrice(line))}</strong>
                   </div>
                 </div>
               ))}
@@ -864,7 +576,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                 {error && (
                   <div className="rm-error-box" role="alert">
                     <p>{error}</p>
-                    <button className="rm-retry-btn" onClick={submit}>
+                    <button className="rm-retry-btn" onClick={() => guest.submit(generalNote)}>
                       {copy.retry}
                     </button>
                   </div>
@@ -883,7 +595,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                 <button
                   className="rm-submit"
                   disabled={busy || !lines.length || !isOnline}
-                  onClick={submit}
+                  onClick={() => guest.submit(generalNote)}
                 >
                   {busy ? (
                     <>
@@ -936,7 +648,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
             <div className="rm-detail-body">
               <div className="rm-detail-header">
                 <h2>{productName(detailProduct)}</h2>
-                <strong className="rm-detail-price">{menuPrice(detailProduct.price_uzs)}</strong>
+                <strong className="rm-detail-price">{menuPrice(unitPrice(detailProduct, detailChoice))}</strong>
               </div>
 
               <div className="rm-detail-meta">
@@ -961,14 +673,21 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                 <div className="rm-detail-section">
                   <h4>{copy.containsAllergens}:</h4>
                   <div className="rm-allergens-tags">
-                    {detailProduct.allergens.map((alg) => (
-                      <span key={alg} className="rm-allergen-tag">
-                        {getMenuAllergenLabel(alg as keyof typeof copy.allergenNames, activeLanguage)}
-                      </span>
+                    {allergenLabels(detailProduct).map((label) => (
+                      <span key={label} className="rm-allergen-tag">{label}</span>
                     ))}
                   </div>
                 </div>
               )}
+
+              <OptionGroups
+                product={detailProduct}
+                chosen={detailChoice}
+                onChange={setDetailChoice}
+                optionName={guest.text.option}
+                optionPrice={(option, single) =>
+                  single ? menuPrice(unitPrice(detailProduct, [option])) : option.price_delta_uzs ? `+${menuPrice(option.price_delta_uzs)}` : null}
+              />
 
               <div className="rm-detail-note-box">
                 <label htmlFor="dish-note">{copy.dishNote}:</label>
@@ -985,12 +704,12 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
                 <button
                   className="rm-detail-add-btn"
                   onClick={() => {
-                    changeQuantity(detailProduct, 1, detailNote)
+                    guest.change(detailProduct, detailChoice, 1, detailNote)
                     setDetailProduct(null)
                   }}
                 >
                   <Icon name="plus" size={17} />
-                  <span>{copy.addAtPrice} · {menuPrice(detailProduct.price_uzs)}</span>
+                  <span>{copy.addAtPrice} · {menuPrice(unitPrice(detailProduct, detailChoice))}</span>
                 </button>
               </div>
             </div>

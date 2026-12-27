@@ -19,7 +19,7 @@ import {
   handlePayConfirmRequest,
   handlePayHistory,
 } from '@/lib/telegram/handlers/subscription'
-import { handleAdminApprove, handleAdminReject } from '@/lib/telegram/handlers/admin'
+import { handleAdminApprove, handleAdminReject, handleReceiptView } from '@/lib/telegram/handlers/admin'
 import { handleBranchRanking, handleOwnLinks } from '@/lib/telegram/handlers/branches'
 import { handleExportReport } from '@/lib/telegram/handlers/export'
 import { handleLeadsList, handleLeadStatus } from '@/lib/telegram/handlers/leads'
@@ -186,9 +186,9 @@ const PREFIX_ROUTES: Record<string, (chatId: number, telegramId: number, arg: st
     await answerCallback(cbId)
     await handlePayPlan(chatId, telegramId, arg)
   },
-  'pay_confirm:': async (chatId, telegramId, arg, cbId) => {
+  'pay_confirm:': async (chatId, telegramId, _arg, cbId) => {
     await answerCallback(cbId)
-    await handlePayConfirmRequest(chatId, telegramId, arg)
+    await handlePayConfirmRequest(chatId, telegramId)
   },
   'approve_receipt:': async (_chatId, telegramId, arg, cbId) => {
     // answerCallback вызывается внутри handleAdminApprove (текст зависит от результата)
@@ -196,6 +196,9 @@ const PREFIX_ROUTES: Record<string, (chatId: number, telegramId: number, arg: st
   },
   'reject_receipt:': async (_chatId, telegramId, arg, cbId) => {
     await handleAdminReject(cbId, telegramId, arg)
+  },
+  'receipt_view:': async (chatId, telegramId, arg, cbId) => {
+    await handleReceiptView(cbId, chatId, telegramId, arg)
   },
   'sub_adm:': async (chatId, telegramId, arg, cbId) => {
     if (arg.startsWith('f:')) {

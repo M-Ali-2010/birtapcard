@@ -9,7 +9,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   const { data, error } = await supabase
     .from('restaurant_orders')
     .select(
-      'id, order_number, status, payment_status, total_uzs, created_at, restaurants(name, slug), dining_tables(table_number), restaurant_order_items(product_id, product_name, quantity, unit_price_uzs, modifiers, line_total_uzs, menu_products(slug)), restaurant_reviews(id, rating)',
+      'id, order_number, status, payment_status, total_uzs, created_at, restaurants(name, slug), dining_tables(table_number), restaurant_order_items(product_id, product_name, quantity, unit_price_uzs, modifiers, line_total_uzs, menu_products(slug, image_url)), restaurant_reviews(id, rating)',
     )
     .eq('tracking_token', token)
     .maybeSingle()

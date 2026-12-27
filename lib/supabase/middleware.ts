@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isPublicPath } from '@/lib/supabase/public-paths'
 
 /**
  * Role-based path access matrix:
@@ -83,24 +84,9 @@ export async function updateSession(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname
   const isAuthRoute = pathname.startsWith('/login')
-  const isPublicScanRoute = pathname.startsWith('/r/')
-  const isScanErrorRoute = pathname.startsWith('/scan-error')
-  // Презентация для клиентов — открыта всем, без авторизации
-  const isPublicInfoRoute = pathname.startsWith('/info') || pathname.startsWith('/pdp')
-  const isPublicRestaurantRoute = pathname.startsWith('/restaurant/')
-  // Прайс клиники Diamond Infinity — для пациентов, без авторизации (ровно этот адрес)
-  const isPublicClinicRoute = pathname === '/diamond-infinity'
-  // Серверные API без сессии пользователя: их вызывают Telegram, Vercel Cron и
-  // страница после скана. Каждый защищён своим секретом или валидацией внутри —
-  // редирект на /login здесь просто ломает их.
-  const isPublicApi =
-    pathname.startsWith('/api/telegram/webhook') ||
-    pathname.startsWith('/api/cron/') ||
-    pathname.startsWith('/api/track') ||
-    pathname.startsWith('/api/restaurant/public/')
 
   // Not authenticated → /login
-  if (!user && !isAuthRoute && !isPublicScanRoute && !isScanErrorRoute && !isPublicInfoRoute && !isPublicRestaurantRoute && !isPublicClinicRoute && !isPublicApi) {
+  if (!user && !isAuthRoute && !isPublicPath(pathname)) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)

@@ -8,7 +8,7 @@
  * bot_state в Supabase через lib/telegram/db.ts (setState/getState/clearState).
  */
 
-import { sendMessage, getFile, keyboard, type InlineButton } from '@/lib/telegram/bot'
+import { sendMessage, keyboard, type InlineButton } from '@/lib/telegram/bot'
 import { db, findProfile, setState, getState, clearState, hasCabinetAccount } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
 import type { TgMessage } from '@/lib/telegram/types'
@@ -221,17 +221,20 @@ export async function handlePayPlan(chatId: number, telegramId: number, planId: 
 
 // ─── Запрос чека ─────────────────────────────────────────────────────────────
 
-export async function handlePayConfirmRequest(chatId: number, telegramId: number, planId: string) {
+export async function handlePayConfirmRequest(chatId: number, telegramId: number) {
+  // Черновик заявки создаёт handlePayPlan. Без него чек некуда привязать: просим выбрать тариф заново
+  if (!(await isAwaitingReceipt(telegramId))) {
+    await sendMessage(chatId, '⚠️ Заявка не найдена или устарела. Выберите тариф ещё раз.', {
+      reply_markup: keyboard([[{ text: '💳 Выбрать тариф', callback_data: 'pay_start' }]]),
+    })
+    return
+  }
   await sendMessage(chatId,
     `📸 *Отправьте фото или скриншот чека*\n\n` +
     `Поддерживаются: фото, PDF, скриншот.\n` +
     `После отправки чека заявка будет передана на проверку администратору.\n\n` +
     `⚠️ Подписка активируется только после ручного подтверждения.`
   )
-  // Если черновик чека ещё не создан (handlePayPlan не успел/не смог) — отмечаем хотя бы planId
-  if (!(await isAwaitingReceipt(telegramId))) {
-    await setState(telegramId, RECEIPT_STATE, { receiptId: planId })
-  }
 }
 
 // ─── Обработка загруженного чека ─────────────────────────────────────────────
@@ -254,18 +257,25 @@ export async function handleReceiptUpload(chatId: number, telegramId: number, ms
     return
   }
 
-  const fileUrl = await getFile(fileId)
+  // Храним только file_id: ссылка из getFile содержит токен бота
+  const { data: saved } = receiptId
+    ? await supabase
+        .from('payment_receipts')
+        .update({
+          receipt_file_id: fileId,
+          status: 'pending_review',
+          submitted_at: new Date().toISOString(),
+        })
+        .eq('id', receiptId)
+        .select('id')
+        .maybeSingle()
+    : { data: null }
 
-  if (receiptId) {
-    await supabase
-      .from('payment_receipts')
-      .update({
-        receipt_file_id: fileId,
-        receipt_url: fileUrl,
-        status: 'pending_review',
-        submitted_at: new Date().toISOString(),
-      })
-      .eq('id', receiptId)
+  if (!saved) {
+    await sendMessage(chatId, '❌ Не удалось сохранить чек. Выберите тариф и пришлите его ещё раз или напишите в «🆘 Поддержка».', {
+      reply_markup: keyboard([[{ text: '💳 Выбрать тариф', callback_data: 'pay_start' }]]),
+    })
+    return
   }
 
   await sendMessage(chatId,

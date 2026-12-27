@@ -7,7 +7,8 @@
  */
 
 import { createClient } from '@supabase/supabase-js'
-import { sendMessage, keyboard } from './bot'
+import { sendMessage, keyboard, escapeMd } from './bot'
+import { superAdminChatIds } from './handlers/sales'
 
 function serviceClient() {
   return createClient(
@@ -133,49 +134,27 @@ export async function notifyAdminNewReceipt(receipt: {
   plan_name?: string
   telegram_username?: string
 }): Promise<void> {
-  const supabase = serviceClient()
-
-  // Find all super_admins with linked Telegram
-  const { data: admins } = await supabase
-    .from('profiles')
-    .select('user_id')
-    .eq('role', 'super_admin')
-
-  if (!admins?.length) return
-
-  const adminUserIds = admins.map(a => a.user_id)
-
-  const { data: tgAccounts } = await supabase
-    .from('telegram_accounts')
-    .select('telegram_id')
-    .in('user_id', adminUserIds)
-    .not('telegram_id', 'is', null)
-    .eq('active', true)
-    .not('confirmed_at', 'is', null)
-
-  if (!tgAccounts?.length) return
-
   const text =
     `💳 *Новая заявка на оплату*\n\n` +
-    `🏪 Компания: *${receipt.company_name}*\n` +
+    `🏪 Компания: *${escapeMd(receipt.company_name)}*\n` +
     `📦 Тариф: ${receipt.plan_name ?? '—'}\n` +
     `📅 Период: ${receipt.months} мес.\n` +
     `💰 Сумма: ${receipt.amount.toLocaleString()} ${receipt.currency}\n` +
-    (receipt.telegram_username ? `📱 Telegram: @${receipt.telegram_username}\n` : '') +
+    (receipt.telegram_username ? `📱 Telegram: @${escapeMd(receipt.telegram_username)}\n` : '') +
     `\nID: \`${receipt.id}\``
 
   const kb = keyboard([
+    [{ text: '🖼 Открыть чек', callback_data: `receipt_view:${receipt.id}` }],
     [
       { text: '✅ Подтвердить', callback_data: `approve_receipt:${receipt.id}` },
       { text: '❌ Отклонить', callback_data: `reject_receipt:${receipt.id}` },
     ],
   ])
 
-  for (const tg of tgAccounts) {
-    if (!tg.telegram_id) continue
-    const result = await sendMessage(tg.telegram_id, text, { reply_markup: kb })
+  for (const chat of await superAdminChatIds()) {
+    const result = await sendMessage(chat, text, { reply_markup: kb })
     await logMessage(
-      tg.telegram_id,
+      chat,
       'admin_receipt_notify',
       text,
       result.ok ? 'sent' : 'failed',

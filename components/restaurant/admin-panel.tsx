@@ -14,6 +14,7 @@ import {
   type Review,
   type Member,
 } from './admin-sections'
+import NewOrderAlert from './new-order-alert'
 
 type Section = 'orders' | 'kitchen' | 'menu' | 'tables' | 'feedback' | 'team'
 
@@ -151,9 +152,12 @@ export default function RestaurantAdminPanel({
           <h1>{titles[section].title}</h1>
           <p>{titles[section].subtitle}</p>
         </div>
-        <button className="ra-refresh" onClick={load}>
-          Обновить
-        </button>
+        <div className="ra-title-actions">
+          {(section === 'orders' || section === 'kitchen') && <NewOrderAlert orders={orders} hasLoaded={hasLoaded} />}
+          <button className="ra-refresh" onClick={load}>
+            Обновить
+          </button>
+        </div>
       </div>
 
       {error && (

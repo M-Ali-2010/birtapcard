@@ -1,14 +1,15 @@
 /**
  * lib/telegram/handlers/notify.ts
  *
- * «🔔 Уведомления» — владелец сам решает, в каком часу приходит ежедневная
- * сводка и приходит ли вообще. Час хранится в telegram_settings.report_hour
- * по ташкентскому времени, крон разносит отчёты по этим часам.
+ * «🔔 Уведомления» — владелец решает, приходит ли ему ежедневная сводка, а если отчёты
+ * рассылаются каждый час (REPORTS_HOURLY=1), то и в котором часу. Пока запуск один, утром,
+ * выбор часа не показываем: выполнить его нечем. Час хранится в telegram_settings.report_hour.
  */
 
 import { sendMessage, keyboard, answerCallback, type InlineButton } from '@/lib/telegram/bot'
 import { db, findProfile } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
+import { reportsRunHourly } from '@/lib/telegram/report-schedule'
 
 /** Часы, которые показываем на выбор: утро смены, день, вечер после закрытия */
 const HOURS = [7, 8, 9, 10, 12, 15, 18, 20, 22]
@@ -169,18 +170,19 @@ export async function handleNotifyMenu(chatId: number, telegramId: number) {
     return
   }
 
-  const hour = row.report_hour ?? 8
-  const state = row.notify_daily ? `включён, в *${String(hour).padStart(2, '0')}:00*` : '*выключен*'
+  const hourly = reportsRunHourly()
+  const hour = hourly ? row.report_hour ?? 8 : 8
+  const state = row.notify_daily ? `включён, приходит в *${String(hour).padStart(2, '0')}:00*` : '*выключен*'
 
   await sendMessage(chatId,
     '🔔 *Ежедневный отчёт*\n\n' +
     `Статус: ${state}\n\n` +
     'В сводке за прошедшие сутки: касания, новые отзывы Google и рейтинг, ' +
-    'переходы по каждой кнопке и лучшая точка.\n\n' +
-    'Выберите час по ташкентскому времени:',
+    'переходы по каждой кнопке и лучшая точка.' +
+    (hourly ? '\n\nВыберите час по ташкентскому времени:' : ''),
     {
       reply_markup: keyboard([
-        ...hourButtons(hour),
+        ...(hourly ? hourButtons(hour) : []),
         [{ text: row.notify_daily ? '🔕 Выключить отчёт' : '🔔 Включить отчёт', callback_data: 'notify_toggle' }],
         navRow(),
       ]),
@@ -192,6 +194,12 @@ export async function handleNotifyHour(chatId: number, telegramId: number, arg: 
   const profile = await findProfile(telegramId)
   if (!profile?.company_id) {
     await answerCallback(cbId, '⛔ Нет доступа', true)
+    return
+  }
+
+  // Кнопка из старого сообщения: обещать другой час пока нельзя
+  if (!reportsRunHourly()) {
+    await answerCallback(cbId, 'Сейчас отчёт приходит всем утром, в 08:00', true)
     return
   }
 

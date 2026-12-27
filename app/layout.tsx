@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Inter, JetBrains_Mono, Manrope, Unbounded } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import './restaurant-ui.css'
 import { ThemeProvider, themeInitScript } from '@/components/ui/theme'
@@ -15,30 +15,10 @@ const inter = Inter({
   display: 'swap',
 })
 
+// Only figures in the dashboard use it, so the pages guests open do not wait for it.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
-  display: 'swap',
-})
-
-const menuDisplay = Cormorant_Garamond({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['500', '600', '700'],
-  variable: '--font-menu-display',
-  display: 'swap',
-})
-
-const menuSans = Manrope({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-menu-sans',
-  display: 'swap',
-})
-
-// Mant Uyg'ur guest menu display face. Not preloaded: only that venue's pages use it.
-const mantDisplay = Unbounded({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-mant-display',
   display: 'swap',
   preload: false,
 })
@@ -72,8 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="ru"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} ${menuDisplay.variable} ${menuSans.variable} ${mantDisplay.variable} h-full`}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

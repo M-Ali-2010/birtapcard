@@ -1,0 +1,48 @@
+// Built from docs/restaurant-imports/qurutob.json; edit both together.
+// uz/en names and ingredient lists for Qurutob.uz. Russian is the database copy.
+import type { VenueTranslations } from '../venue-translations'
+
+export const QURUTOB_TRANSLATIONS: VenueTranslations = {
+  categories: {
+    "qurutob-bowls": { uz: "Qurutob", en: "Qurutob" },
+    "qurutob-salads": { uz: "Gazak va salatlar", en: "Starters and salads" },
+    "qurutob-hot": { uz: "Issiq taomlar", en: "Hot dishes" },
+    "qurutob-pizza": { uz: "Pitsa (o‘rtacha)", en: "Pizza (medium)" },
+    "qurutob-bread": { uz: "Non", en: "Bread" },
+  },
+  products: {
+    "qurutob-meat": { uz: "Qurutob", en: "Qurutob", descriptionUz: "An’anaviy mol go‘shtli qurutob: issiq fatir, pomidor, bodring, qizil piyoz, ko‘katlar, saryog‘ va xushbo‘y ziravorlar", descriptionEn: "Traditional qurutob with beef and warm fatir flatbread, tomatoes, cucumbers, red onion, herbs, butter and fragrant spices" },
+    "qurutob-samsa": { uz: "Qurutob samsali", en: "Qurutob with samsa", descriptionUz: "Mini-samsa, pomidor, bodring, qizil piyoz, yangi ko‘katlar, go‘sht, saryog‘, ziravorlar", descriptionEn: "Mini samsas, tomatoes, cucumbers, onion, fresh herbs, meat, butter, spices" },
+    "qurutob-mix": { uz: "Qurutob MIX", en: "Qurutob MIX", descriptionUz: "Sharqona xushbo‘y juftlik: shirali mol go‘shti va mini-samsa, pomidor, bodring, piyoz, ko‘katlar, saryog‘, sharqona ziravorlar", descriptionEn: "A fragrant duet of the East: juicy beef and mini samsas, tomatoes, cucumbers, onion, herbs, butter, oriental spices" },
+    "qurutob-shakarob": { uz: "Shakarob", en: "Shakarob", descriptionUz: "Tojik noni, shirali mol go‘shti, pomidor, bodring, qizartirib qovurilgan piyoz, yangi ko‘katlar, xushbo‘y zig‘ir yog‘i, sharqona ziravorlar", descriptionEn: "Tajik flatbread, juicy beef, tomatoes, cucumbers, golden fried onion, fresh herbs, fragrant flaxseed oil, oriental spices" },
+    "qurutob-eggplant-rolls": { uz: "Baqlajon ruletlari", en: "Eggplant rolls", descriptionUz: "Baqlajon, feta pishlog‘i, pomidor, rukola, ziravorlar", descriptionEn: "Eggplant, feta, tomatoes, arugula, spices" },
+    "qurutob-caprese": { uz: "Kapreze", en: "Caprese", descriptionUz: "Motsarella, pomidor, rayhon, zaytun moyi", descriptionEn: "Mozzarella, tomatoes, basil, olive oil" },
+    "qurutob-crispy-eggplant": { uz: "Qarsildoq baqlajon salati", en: "Crispy eggplant salad", descriptionUz: "Qovurilgan qarsildoq baqlajon, Fling-D sousi, cherri pomidor, rukola, ziravorlar", descriptionEn: "Crispy fried eggplant, Fling-D sauce, cherry tomatoes, arugula, spices" },
+    "qurutob-beef-rucola": { uz: "Mol go‘shti va rukola", en: "Arugula with beef", descriptionUz: "Mol go‘shti, bulg‘or qalampiri, cherri pomidor, pishloq, rukola, ziravorlar", descriptionEn: "Beef, bell pepper, cherry tomatoes, cheese, arugula, spices" },
+    "qurutob-steak-salad": { uz: "Steyk-salati", en: "Steak salad", descriptionUz: "Grilda pishirilgan mol go‘shti, salat aralashmasi, cherri pomidor, yog‘, ziravorlar", descriptionEn: "Grilled beef, salad mix, cherry tomatoes, oil, aromatic spices" },
+    "qurutob-greek": { uz: "Grek salati", en: "Greek salad", descriptionUz: "Zaytun, rangli qalampir, salat barglari, fetaksa, qizil piyoz, koreyscha karam, zaytun moyi", descriptionEn: "Olives, mixed bell peppers, lettuce, Fetaxa cheese, red onion, Korean cabbage, olive oil" },
+    "qurutob-thai": { uz: "Tay salati", en: "Thai salad", descriptionUz: "Mol go‘shti, tuzlangan bodring, qalampir, pomidor, makkajo‘xori, qo‘ziqorin, ko‘katlar, piyoz, kunjut, soya sousi, zaytun moyi", descriptionEn: "Beef, pickled cucumbers, pepper, tomatoes, corn, oyster mushrooms, herbs, onion, sesame, soy sauce, olive oil" },
+    "qurutob-chef": { uz: "Oshpaz salati", en: "Chef’s salad", descriptionUz: "Mol go‘shti, dudlangan go‘sht, servelat, suverlak, pomidor, mayonez, ziravorlar", descriptionEn: "Beef, smoked meat, cervelat sausage, suverlak, tomatoes, mayonnaise, spices" },
+    "qurutob-caesar": { uz: "Sezar salati", en: "Caesar salad", descriptionUz: "Tovuq filesi, pomidor, suxariklar, parmezan, qattiq pishloq, mayonez, ziravorlar", descriptionEn: "Chicken fillet, tomatoes, croutons, parmesan, hard cheese, mayonnaise, spices" },
+    "qurutob-mens-caprice": { uz: "Erkaklar salati", en: "Men’s salad", descriptionUz: "Mol go‘shti, servelat, tovuq filesi, makkajo‘xori, yangi va tuzlangan bodring, parmezan, mayonez", descriptionEn: "Beef, cervelat sausage, chicken fillet, corn, fresh and pickled cucumbers, parmesan, mayonnaise" },
+    "qurutob-majnuntol": { uz: "Majnuntol salati", en: "Majnuntol salad", descriptionUz: "Mol go‘shti, pay kartoshka, bodring, pomidor, brinza, piyoz, ko‘katlar, limon sharbati, zaytun moyi", descriptionEn: "Beef, shoestring potatoes, cucumbers, tomatoes, brynza cheese, onion, herbs, lemon juice, olive oil" },
+    "qurutob-manhattan": { uz: "Manhattan salati", en: "Manhattan salad", descriptionUz: "Mol go‘shti, salat aralashmasi, rukola, chips, bodring, ziravorlar", descriptionEn: "Beef, salad mix, arugula, chips, cucumbers, spices" },
+    "qurutob-mulatka": { uz: "Mulatka", en: "Mulatka", descriptionUz: "Mol go‘shti, qora non, sarimsoqli sous, parmezan, ziravorlar", descriptionEn: "Beef, dark bread, garlic sauce, parmesan, spices" },
+    "qurutob-vaguri": { uz: "Vaguri", en: "Vaguri", descriptionUz: "Qo‘y go‘shti, dimlangan sabzavotlar, kartoshka fri, ko‘katlar, xushbo‘y ziravorlar", descriptionEn: "Lamb, stewed vegetables, French fries, herbs, fragrant spices" },
+    "qurutob-lamb-jiz": { uz: "Qo‘y go‘shti jiz", en: "Lamb jiz", descriptionUz: "Kartoshka fri va sabzavotlar bilan qovurilgan qo‘y go‘shti", descriptionEn: "Pan-fried lamb with French fries and vegetables" },
+    "qurutob-kutaisi": { uz: "Kutaisi uslubida go‘sht", en: "Kutaisi-style beef", descriptionUz: "Pomidor va piyozli sousda mol go‘shti, ziravorlar bilan", descriptionEn: "Beef in tomato and onion sauce with spices" },
+    "qurutob-cheese-cutlet": { uz: "Pishloqli go‘sht kotlet", en: "Grilled beef patty with cheese", descriptionUz: "Eritilgan pishloqli mol go‘shti kotleti, grilda pishirilgan mavsumiy sabzavotlar bilan", descriptionEn: "Beef patty with melted cheese and grilled seasonal vegetables" },
+    "qurutob-wings": { uz: "Qanotlar garnir bilan", en: "Chicken wings", descriptionUz: "Tovuq qanotlari, qishloqcha kartoshka, achchiq ziravorlar", descriptionEn: "Chicken wings, country-style potatoes, hot spices" },
+    "qurutob-chicken-skewers": { uz: "Sixda tovuq", en: "Chicken skewers", descriptionUz: "Tovuq filesi, sabzavotlar va ziravorlar bilan", descriptionEn: "Chicken fillet with vegetables and spices" },
+    "qurutob-beef-fries": { uz: "Go‘sht bilan fri", en: "Beef with French fries", descriptionUz: "Mol go‘shti, kartoshka fri, ko‘katlar, ketchup", descriptionEn: "Beef, French fries, herbs, ketchup" },
+    "qurutob-nuggets": { uz: "Pishloqli naggetslar", en: "Cheese nuggets with fries", descriptionUz: "Tovuq filesi, pishloq, kartoshka fri, ketchup, ziravorlar", descriptionEn: "Chicken breast, cheese, French fries, ketchup, spices" },
+    "qurutob-chicken-steak": { uz: "Tovuq biftek sabzavot bilan", en: "Chicken steak with vegetables", descriptionUz: "Grilda pishirilgan tovuq filesi, mavsumiy sabzavotlar, ziravorlar", descriptionEn: "Grilled chicken fillet, seasonal vegetables, spices" },
+    "qurutob-beef-steak": { uz: "Sabzavotli mol go‘shti biftek", en: "Beef steak with vegetables", descriptionUz: "Mol go‘shti bifteki, mavsumiy sabzavotlar, sous, ziravorlar", descriptionEn: "Beef steak, seasonal vegetables, sauce, spices" },
+    "qurutob-t-bone": { uz: "T-Bone steyk", en: "T-bone steak", descriptionUz: "Suyakli marmar mol go‘shti, mavsumiy sabzavotlar, sous", descriptionEn: "Marbled beef on the bone, seasonal vegetables, sauce" },
+    "qurutob-khachapuri": { uz: "Adjarcha xachapuri", en: "Adjarian khachapuri", descriptionUz: "Pishloq, tuxum va yog‘li ochiq non", descriptionEn: "Open flatbread with cheese, egg and butter" },
+    "qurutob-pizza-pepperoni": { uz: "«Pepperoni» pitsa", en: "Pepperoni pizza" },
+    "qurutob-pizza-margherita": { uz: "«Margarita» pitsa", en: "Margherita pizza" },
+    "qurutob-pizza-mix": { uz: "MIX pitsa", en: "MIX pizza" },
+    "qurutob-bread-assorted": { uz: "Non assorti", en: "Assorted bread", descriptionUz: "Qora non, lepyoshka, baton", descriptionEn: "Dark bread, flatbread, white loaf" },
+  },
+}

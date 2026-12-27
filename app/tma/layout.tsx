@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import Script from 'next/script'
 
 export const metadata: Metadata = {
   title: 'BirTapCard — Mini App',
@@ -15,13 +14,5 @@ export const viewport: Viewport = {
 }
 
 export default function TmaLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="tma-root">
-      <Script
-        src="https://telegram.org/js/telegram-web-app.js"
-        strategy="beforeInteractive"
-      />
-      {children}
-    </div>
-  )
+  return <div className="tma-root">{children}</div>
 }
