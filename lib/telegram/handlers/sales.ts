@@ -15,11 +15,12 @@
 import { sendMessage, keyboard, escapeMd, type ReplyMarkup, type InlineButton } from '@/lib/telegram/bot'
 import { db, setState, getState, clearState, builtinAdminIds } from '@/lib/telegram/db'
 import type { TgMessage, TgUser } from '@/lib/telegram/types'
+import { siteUrl } from '@/lib/site-url'
 
 /** Состояние формы заявки в bot_state */
 export const LEAD_STATE = 'lead_form'
 
-const SITE = 'https://birtapcard.vercel.app/info'
+const SITE = siteUrl()
 const PHONE_HUMAN = '+998 95 731 30 41'
 const TG_CONTACT = 'birtapcard'
 

@@ -4,6 +4,7 @@ import { displayFont, textFont } from '@/components/restaurant/qurutob/fonts'
 import { PrintButton } from '@/components/restaurant/qurutob/print-button'
 import { TableCard } from '@/components/restaurant/qurutob/table-card'
 import { isTemporaryAddress, readTables } from '@/lib/restaurant/table-cards'
+import { linkOrigin } from '@/lib/site-url'
 import '@/components/restaurant/qurutob/table-card.css'
 
 export const metadata: Metadata = { title: 'Карточки на столы · Qurutob.uz', robots: { index: false } }
@@ -15,7 +16,7 @@ const single = (value: string | string[] | undefined) => (Array.isArray(value) ?
 export default async function QurutobCardsPage({ searchParams }: Props) {
   const query = await searchParams
   const host = (await headers()).get('host') ?? 'localhost'
-  const site = single(query.site) || process.env.NEXT_PUBLIC_SITE_URL || (/^(localhost|[\d.]+)(:|$)/.test(host) ? 'http://' : 'https://') + host
+  const site = single(query.site) || linkOrigin((/^(localhost|[\d.]+)(:|$)/.test(host) ? 'http://' : 'https://') + host)
   const wanted = single(query.tables) || '1-12'
   const tables = readTables(wanted)
 

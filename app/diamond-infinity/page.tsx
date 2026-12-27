@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from 'next'
 import ClinicServices from '@/components/clinic/clinic-services'
+import { siteUrl } from '@/lib/site-url'
 
 // Public page of Diamond Infinity Medical Clinic: services and prices. The address goes on printed
 // QR codes and NFC tags, so it must not change. It is open without a login through
 // isPublicClinicRoute in lib/supabase/middleware.ts, and it is static: prices show even when the
 // database is down.
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://birtapcard.vercel.app').replace(/\/+$/, '')
 const title = 'Diamond Infinity Medical Clinic: услуги и цены'
 const description = 'Врачи, УЗИ, анализы и процедуры с ценами. Отметьте нужное и сразу увидите общую сумму.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(siteUrl()),
   title,
   description,
   alternates: { canonical: '/diamond-infinity' },

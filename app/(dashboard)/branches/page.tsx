@@ -16,10 +16,10 @@ import {
 } from '@/components/ui/kit'
 import { useToast } from '@/components/ui/toast'
 import { QrPreviewModal } from '@/components/qr-preview-modal'
+import { linkOrigin } from '@/lib/site-url'
 
 /* ─── Конфигурация ───────────────────────────────────────────────────────── */
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
 
 /**
  * Прибавить месяцы к сроку подписки.
@@ -201,7 +201,7 @@ function BranchModal({
         setStep('Создаём филиал и токены…')
         const nfcToken = crypto.randomUUID()
         const qrToken = crypto.randomUUID()
-        const qrUrl = `${SITE_URL}/r/qr/${qrToken}`
+        const qrUrl = `${linkOrigin(window.location.origin)}/r/qr/${qrToken}`
 
         const createRes = await fetch('/api/branches/manage', {
           method: 'POST',

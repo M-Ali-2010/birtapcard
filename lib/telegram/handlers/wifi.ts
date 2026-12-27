@@ -17,7 +17,7 @@ import { sendMessage, deleteMessage, keyboard, escapeMd, type InlineButton } fro
 import { db, findProfile, setState, clearState } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
 import { menuForRole } from '@/lib/telegram/keyboards/menus'
-import { siteUrl } from '@/lib/telegram/handlers/branches'
+import { siteUrl } from '@/lib/site-url'
 import { pdpWifiFromEnv } from '@/lib/screens/pdp-school'
 import {
   readVenueWifi, saveVenueWifi, deleteVenueWifi, parseWifiSsid, parseWifiPassword,

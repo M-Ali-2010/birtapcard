@@ -9,6 +9,8 @@
  * paid_until = NULL означает «без срока» — такие филиалы никогда не блокируются.
  */
 
+import { HOME_URL } from '@/lib/site-url'
+
 /** Куда вести гостя и владельца, если устройство заблокировано */
 const SUPPORT_TELEGRAM = 'https://t.me/Jrkhnv777'
 
@@ -100,7 +102,7 @@ p{color:#8B9BB8;font-size:14.5px;line-height:1.6;margin-bottom:24px}
     </svg>
     <span id="b">Написать в поддержку</span>
   </a>
-  <a class="brand" href="https://birtapcard.vercel.app/info" target="_blank" rel="noopener">
+  <a class="brand" href="${HOME_URL}" target="_blank" rel="noopener">
     <span class="brand-row">
       <span class="brand-mark"><svg viewBox="0 0 512 512" fill="none" stroke="#04121C" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path d="M166 214 L222 158 V378"/><path d="M280 172 a74 74 0 0 1 74 74"/><path d="M280 100 a146 146 0 0 1 146 146"/></svg></span>
       <span class="brand-name">Bir<em>Tap</em>Card</span>

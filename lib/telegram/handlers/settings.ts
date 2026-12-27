@@ -7,6 +7,7 @@
 import { sendMessage, keyboard } from '@/lib/telegram/bot'
 import { findProfile } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
+import { siteUrl } from '@/lib/site-url'
 
 export async function handleSettings(chatId: number, telegramId: number) {
   const profile = await findProfile(telegramId)
@@ -23,7 +24,7 @@ export async function handleSettings(chatId: number, telegramId: number) {
     {
       reply_markup: keyboard([
         [{ text: '🔔 Ежедневный отчёт', callback_data: 'notify_menu' }],
-        [{ text: '⚙️ Настройки на сайте', url: 'https://birtapcard.vercel.app/telegram' }],
+        [{ text: '⚙️ Настройки на сайте', url: `${siteUrl()}/telegram` }],
         navRow(),
       ]),
     }

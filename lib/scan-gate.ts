@@ -14,6 +14,8 @@
  * статистика от этого не поедет.
  */
 
+import { HOME_URL } from '@/lib/site-url'
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -340,7 +342,7 @@ ${logo}
     <span id="reviewText">Оставить отзыв в Google</span><span class="ok">✓</span>
   </a>
 ${yandexBtn}${gisBtn}${followBlock}
-  <a class="brand" href="https://birtapcard.vercel.app/info" target="_blank" rel="noopener">
+  <a class="brand" href="${HOME_URL}" target="_blank" rel="noopener">
     <span class="brand-row">
       <span class="brand-mark"><svg viewBox="0 0 512 512" fill="none" stroke="#04121C" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path d="M166 214 L222 158 V378"/><path d="M280 172 a74 74 0 0 1 74 74"/><path d="M280 100 a146 146 0 0 1 146 146"/></svg></span>
       <span class="brand-name">Bir<em>Tap</em>Card</span>

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api/
+Disallow: /login
+Disallow: /restaurant-admin
+Disallow: /r/
+Sitemap: https://www.birtapcard.uz/sitemap.xml

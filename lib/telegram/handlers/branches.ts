@@ -12,6 +12,7 @@ import { sendMessage, keyboard, escapeMd } from '@/lib/telegram/bot'
 import { db, findProfile } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
 import { fetchCompanyReport, getReportRange, type ReportPeriod } from '@/lib/telegram/reports'
+import { siteUrl } from '@/lib/site-url'
 
 const RANK_PERIOD_MAP: Record<string, ReportPeriod> = {
   today: 'today',
@@ -83,11 +84,6 @@ export async function handleMyBranches(chatId: number, telegramId: number) {
 }
 
 // ─── 🔗 Ссылки точек ───────────────────────────────────────────────────────
-
-/** Базовый адрес сайта: по нему открываются карточки (/r/nfc/…, /r/qr/…) */
-export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || 'https://birtapcard.vercel.app').replace(/\/+$/, '')
-}
 
 /**
  * Ссылки точек для записи на NFC-метки и печати QR: по две на точку.

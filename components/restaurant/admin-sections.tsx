@@ -13,6 +13,7 @@ import {
   formatUzs,
 } from '@/lib/restaurant/types'
 import { getVenueProfile } from '@/lib/restaurant/venue-profiles'
+import { linkOrigin } from '@/lib/site-url'
 
 export type Table = { id: string; table_number: string; active: boolean; note: string | null }
 export type Category = {
@@ -885,7 +886,7 @@ export function TablesSection({
   const [nfcFeedback, setNfcFeedback] = useState<Record<string, { kind: 'success' | 'error' | 'pending'; message: string }>>({})
 
   useEffect(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : ''
+    const origin = typeof window !== 'undefined' ? linkOrigin(window.location.origin) : ''
     setNfcSupported(typeof window !== 'undefined' && window.isSecureContext && 'NDEFReader' in window)
 
     Promise.all(

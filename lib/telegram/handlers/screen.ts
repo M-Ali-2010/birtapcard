@@ -15,7 +15,8 @@ import { sendMessage, keyboard, escapeMd, type InlineButton } from '@/lib/telegr
 import { db, findProfile, setState, clearState } from '@/lib/telegram/db'
 import { navRow } from '@/lib/telegram/keyboards/main'
 import { menuForRole } from '@/lib/telegram/keyboards/menus'
-import { sendBranchLinks, siteUrl } from '@/lib/telegram/handlers/branches'
+import { sendBranchLinks } from '@/lib/telegram/handlers/branches'
+import { siteUrl } from '@/lib/site-url'
 import { PDP_SCHOOL_LINKS, PDP_ECOSYSTEM_LINKS } from '@/lib/screens/pdp-school'
 import {
   LINK_KEYS, readVenueLinks, saveVenueLink, resetVenueLink, parseLinkInput, venueHasLinksScreen,
