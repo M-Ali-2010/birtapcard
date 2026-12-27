@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useWaiterCall } from '@/components/restaurant/use-waiter-call'
 import { updateGuestOrderStatus } from '@/lib/restaurant/guest-session'
 import type { MenuLanguage } from '@/lib/restaurant/menu-language'
 import type { RestaurantOrderStatus } from '@/lib/restaurant/types'
@@ -53,6 +54,7 @@ export function useOrderTracking(token: string, initialLanguage: MenuLanguage = 
   const [attempt, setAttempt] = useState(0)
   const [cancelState, setCancelState] = useState<'idle' | 'busy' | 'failed'>('idle')
   const [reviewState, setReviewState] = useState<'idle' | 'busy' | 'failed' | 'done'>('idle')
+  const call = useWaiterCall(order?.restaurants?.slug, order?.dining_tables?.table_number)
 
   useEffect(() => {
     let active = true
@@ -140,6 +142,7 @@ export function useOrderTracking(token: string, initialLanguage: MenuLanguage = 
       ? `/restaurant/${order.restaurants.slug}/table/${order.dining_tables.table_number}`
       : '/',
     cancel: { busy: cancelState === 'busy', failed: cancelState === 'failed', submit: cancel },
+    call,
     review: { done: reviewState === 'done', busy: reviewState === 'busy', failed: reviewState === 'failed', submit: sendReview },
   }
 }

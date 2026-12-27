@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/icons'
 import { buzz, useGuestMenu } from '@/components/restaurant/use-guest-menu'
+import { CallCard, CallTrigger } from '@/components/restaurant/waiter-call'
 import { isExcludedByAllergens } from '@/lib/restaurant/allergens'
 import { formatMenuItemCount, getMenuStatus, type MenuLanguage } from '@/lib/restaurant/menu-language'
 import { KNOWN_ALLERGENS, type PublicModifier, type PublicProduct, type PublicRestaurantMenu } from '@/lib/restaurant/types'
@@ -188,6 +189,7 @@ export default function QurutobMenu({ menu }: { menu: PublicRestaurantMenu }) {
                 ))}
               </div>
             )}
+            <CallTrigger call={guest.call} language={language} look="bell" className="qu-nav-call" />
             <button type="button" className="qu-nav-search" onClick={toggleSearch} aria-expanded={searching} aria-label={searching ? words.closeSearch : words.search}>
               <Icon name={searching ? 'close' : 'search'} size={20} />
               {!searching && allergens.selected.length > 0 && <b>{allergens.selected.length}</b>}
@@ -266,6 +268,8 @@ export default function QurutobMenu({ menu }: { menu: PublicRestaurantMenu }) {
           <strong><Money guest={guest} amount={guest.total} /></strong>
         </button>
       )}
+
+      <CallCard call={guest.call} language={language} table={guest.table} />
 
       {dish && (
         <DishSheet

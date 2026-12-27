@@ -71,6 +71,12 @@ describe('Qurutob menu', () => {
     expect(text(html)).toContain(MENU_COPY.uz.choose)
   })
 
+  it('lets the guest call the waiter from the first screen and from the strip that stays in view', () => {
+    const html = render([])
+    expect(text(html)).toContain(MENU_COPY.uz.callWaiter)
+    expect(html).toContain(`aria-label="${MENU_COPY.uz.callWaiter}"`)
+  })
+
   it('says so when the menu is empty', () => {
     expect(text(render([]))).toContain(MENU_COPY.uz.emptyMenu)
   })
@@ -90,6 +96,7 @@ describe('Qurutob order page', () => {
       menuHref="/restaurant/qurutob/table/5"
       cancel={{ busy: false, failed: false, submit: async () => {} }}
       review={{ done: reviewed, busy: false, failed: false, submit: async () => {} }}
+      call={{ phase: 'none', kind: 'waiter', sending: false, failed: false, open: false, send: async () => {}, cancel: async () => {}, show: () => {}, hide: () => {} }}
     />,
   )
 
@@ -117,6 +124,10 @@ describe('Qurutob order page', () => {
     expect(text(page(order('ready')))).not.toContain(MENU_COPY.uz.rateOrder)
     expect(text(page(order('delivered')))).toContain(MENU_COPY.uz.rateOrder)
     expect(text(page(order('delivered'), true))).toContain(MENU_COPY.uz.thanksReview)
+  })
+
+  it('keeps the waiter one tap away while the guest waits', () => {
+    expect(text(page(order('preparing')))).toContain(MENU_COPY.uz.callWaiter)
   })
 
   it('has its own address, so the guest never leaves the venue’s look', () => {

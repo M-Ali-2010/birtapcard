@@ -6,7 +6,12 @@ export const MENU_COPY = {
   uz: {
     choose: 'Tanlash', portionSize: 'Porsiya', allergensUnknown: 'Allergenlar ko‘rsatilmagan, ofitsiantdan so‘rang',
     language: 'Tilni tanlang', menu: 'Menyu', table: 'Stol', offline: 'Internetga ulanmagan. Menyuni ko‘rishda davom etishingiz mumkin.',
-    callWaiter: 'Ofitsiantni chaqirish', waiterDemoNotice: 'Demo: hozircha ofitsiantga bildirishnoma yuborilmaydi.',
+    callWaiter: 'Ofitsiantni chaqirish',
+    call: {
+      waiting: 'Ofitsiantni chaqirdik', waitingHint: 'Javobini kutyapmiz', coming: 'Ofitsiant kelyapti', comingHint: 'U chaqiruvingizni ko‘rdi',
+      late: 'Hali hech kim javob bermadi', lateHint: 'Iltimos, ofitsiantni o‘zingiz chaqiring', failed: 'Chaqiruv yuborilmadi', failedHint: 'Internetni tekshirib, qayta urinib ko‘ring',
+      bring: 'Nima olib kelsin?', bill: 'Hisob', water: 'Suv', cutlery: 'Qoshiq-vilka', cancel: 'Bekor qilish', again: 'Qayta urinish',
+    },
     orderStatus: 'Buyurtma holati', myOrders: 'Buyurtmalarim', search: 'Taom yoki masalliqni qidiring', clearSearch: 'Qidiruvni tozalash',
     allergens: 'Allergenlar:', categories: 'Taom toifalari', popular: 'Mashhur', fresh: 'Yangi', add: 'Buyurtmaga', remove: 'Olib tashlash',
     noResults: 'Hech narsa topilmadi', emptyMenu: 'Menyu tez orada yangilanadi', trySearch: 'Qidiruv so‘zini o‘zgartiring yoki allergen filtrlarini olib tashlang.',
@@ -33,7 +38,12 @@ export const MENU_COPY = {
   ru: {
     choose: 'Выбрать', portionSize: 'Порция', allergensUnknown: 'Аллергены не указаны, уточните у официанта',
     language: 'Выберите язык', menu: 'Меню', table: 'Стол', offline: 'Нет подключения к интернету. Меню доступно для просмотра.',
-    callWaiter: 'Позвать официанта', waiterDemoNotice: 'Демо: вызов пока не отправляется официанту.',
+    callWaiter: 'Позвать официанта',
+    call: {
+      waiting: 'Позвали официанта', waitingHint: 'Ждём его ответа', coming: 'Официант идёт к вам', comingHint: 'Он увидел ваш вызов',
+      late: 'Пока никто не ответил', lateHint: 'Пожалуйста, позовите официанта голосом', failed: 'Вызов не отправился', failedHint: 'Проверьте интернет и попробуйте ещё раз',
+      bring: 'Что принести?', bill: 'Счёт', water: 'Вода', cutlery: 'Приборы', cancel: 'Отменить', again: 'Повторить',
+    },
     orderStatus: 'Статус заказа', myOrders: 'Мои заказы', search: 'Найти блюдо или ингредиент', clearSearch: 'Очистить поиск',
     allergens: 'Исключить:', categories: 'Категории меню', popular: 'Хит', fresh: 'Новинка', add: 'В заказ', remove: 'Убрать',
     noResults: 'Ничего не найдено', emptyMenu: 'Меню скоро появится', trySearch: 'Попробуйте изменить запрос или сбросить фильтры аллергенов.',
@@ -60,7 +70,12 @@ export const MENU_COPY = {
   en: {
     choose: 'Choose', portionSize: 'Portion', allergensUnknown: 'Allergens not listed, please ask your server',
     language: 'Choose language', menu: 'Menu', table: 'Table', offline: 'You are offline. You can still browse the menu.',
-    callWaiter: 'Call waiter', waiterDemoNotice: 'Demo: this button does not notify the staff yet.',
+    callWaiter: 'Call the waiter',
+    call: {
+      waiting: 'We called the waiter', waitingHint: 'Waiting for an answer', coming: 'Your waiter is coming', comingHint: 'They have seen your call',
+      late: 'Nobody has answered yet', lateHint: 'Please call the waiter in person', failed: 'The call was not sent', failedHint: 'Check your internet and try again',
+      bring: 'What do you need?', bill: 'Bill', water: 'Water', cutlery: 'Cutlery', cancel: 'Cancel', again: 'Try again',
+    },
     orderStatus: 'Order status', myOrders: 'My orders', search: 'Search dishes or ingredients', clearSearch: 'Clear search',
     allergens: 'Exclude:', categories: 'Menu categories', popular: 'Popular', fresh: 'New', add: 'Add to order', remove: 'Remove',
     noResults: 'No results found', emptyMenu: 'The menu will be available soon', trySearch: 'Try another search or clear the allergen filters.',

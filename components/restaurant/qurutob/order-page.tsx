@@ -6,8 +6,8 @@ import { QurutobOrderView } from './order-view'
 import { Splash } from './splash'
 
 export default function QurutobOrderPage({ token }: { token: string }) {
-  const { order, language, loading, failure, retry, menuHref, cancel, review } = useOrderTracking(token)
-  if (order) return <QurutobOrderView {...{ order, language, menuHref, cancel, review }} />
+  const { order, language, loading, failure, retry, menuHref, cancel, review, call } = useOrderTracking(token)
+  if (order) return <QurutobOrderView {...{ order, language, menuHref, cancel, review, call }} />
   if (loading) return <Splash />
 
   const copy = MENU_COPY[language]

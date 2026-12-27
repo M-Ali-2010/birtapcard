@@ -492,6 +492,33 @@
   flex: 0 0 auto;
 }
 
+/* Colours of the "call the waiter" button and card (waiter-call.module.css); venues bring their own below */
+.rm-page,
+.ot-page {
+  --wc-paper: var(--card);
+  --wc-ink: var(--text);
+  --wc-soft: var(--text-dim);
+  --wc-line: var(--border-strong);
+  --wc-accent: var(--mint);
+  --wc-on-accent: #061810;
+}
+
+/* On phones the round "call the waiter" button stands beside the order bar */
+@media (max-width: 760px) {
+  .rm-page[data-call='floating'] .rm-cart-bar {
+    right: 14px;
+    left: auto;
+    width: calc(100% - 94px);
+    transform: none;
+  }
+
+  .rm-page[data-call='floating'] .rm-cart-bar > svg { display: none; }
+}
+
+/* The guest menus say it themselves, on top and in the guest's language */
+
+body:has(.rm-page, .qu-page) .offline { display: none; }
+
 .rm-cart-count {
   display: grid;
   width: 28px;
@@ -1206,6 +1233,82 @@
   color: var(--text);
   font-size: 18px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Tables that called the waiter: louder than any order until somebody takes the call */
+.ra-calls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ra-call {
+  display: grid;
+  min-height: 72px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 12px;
+  border-radius: var(--r-md);
+  background: #ffc02b;
+  color: #1c1402;
+}
+
+.ra-call.is-late { background: #ff6a4d; color: #240700; }
+
+.ra-call.is-taken {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text);
+}
+
+.ra-call-bell {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .12);
+}
+
+.ra-call:not(.is-taken) .ra-call-bell svg {
+  transform-origin: 50% 12%;
+  animation: ra-ring 1.6s ease-in-out infinite;
+}
+
+.ra-call p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; margin: 0; }
+.ra-call strong { font-size: 20px; line-height: 1.15; }
+.ra-call p span { font-size: 15px; font-weight: 600; }
+.ra-call small { flex-basis: 100%; font-size: 13px; opacity: .8; }
+
+.ra-call button {
+  min-width: 84px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: #1c1402;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ra-call.is-taken button { background: var(--mint); color: #061810; }
+.ra-call button:disabled { opacity: .6; }
+
+@keyframes ra-ring {
+  0%, 44%, 100% { transform: rotate(0); }
+  8% { transform: rotate(16deg); }
+  18% { transform: rotate(-13deg); }
+  28% { transform: rotate(9deg); }
+  36% { transform: rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-call .ra-call-bell svg { animation: none !important; }
 }
 
 .ra-order-list {
@@ -4132,6 +4235,23 @@
   transform: translateY(-1px);
 }
 
+/* Call the waiter */
+.ot-call.ot-call {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+}
+
+.ot-call.ot-call[data-phase='coming'] {
+  border-color: transparent;
+  background: var(--wc-ok, #168a4b);
+  color: #fff;
+}
+
 /* Hint */
 .ot-hint {
   margin-top: 12px;
@@ -4695,7 +4815,7 @@ body:has(.rm-page--lacquer)::before {
   box-shadow: inset 0 -12px 28px rgba(9, 3, 4, .18);
 }
 
-.rm-page--lacquer .rm-head--waiter-demo {
+.rm-page--lacquer .rm-head--tall {
   min-height: 380px;
   align-items: flex-start;
   padding-top: 78px;
@@ -4777,78 +4897,19 @@ body:has(.rm-page--lacquer)::before {
   color: #e1bb68;
 }
 
-.rm-page--lacquer .rm-waiter-call {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: 8px;
+.rm-page--lacquer {
+  --wc-paper: #2b0e13;
+  --wc-ink: #f6dda6;
+  --wc-soft: #dcc296;
+  --wc-line: rgba(225, 187, 104, .38);
+  --wc-accent: linear-gradient(140deg, #f2d796, #d3a851);
+  --wc-on-accent: #351216;
+  --wc-ok: #2f7d4a;
+}
+
+.rm-page--lacquer .rm-call {
   margin-top: 15px;
-}
-
-.rm-page--lacquer .rm-waiter-call-button {
-  display: inline-flex;
-  min-height: 42px;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 0 17px;
-  border: 1px solid #f1d28d;
-  border-radius: 999px;
-  background: linear-gradient(140deg, #f2d796, #d3a851);
   box-shadow: 0 5px 14px rgba(8, 3, 4, .22), inset 0 1px rgba(255, 247, 215, .75);
-  color: #351216;
-  font: 700 13px/1 var(--font-menu-sans), Arial, sans-serif;
-  cursor: pointer;
-  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
-}
-
-.rm-page--lacquer .rm-waiter-call-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 7px 18px rgba(8, 3, 4, .28), inset 0 1px rgba(255, 247, 215, .8);
-}
-
-.rm-page--lacquer .rm-waiter-call-button:active {
-  transform: translateY(0);
-}
-
-.rm-page--lacquer .rm-waiter-demo-notice {
-  position: absolute;
-  z-index: 5;
-  top: calc(100% + 8px);
-  left: 0;
-  display: flex;
-  width: min(420px, calc(100vw - 40px));
-  align-items: flex-start;
-  gap: 8px;
-  padding: 10px 11px;
-  border: 1px solid rgba(225, 187, 104, .42);
-  border-radius: 12px;
-  background: rgba(32, 8, 12, .82);
-  color: #f0d9a9;
-  font: 500 12px/1.45 var(--font-menu-sans), Arial, sans-serif;
-}
-
-.rm-page--lacquer .rm-waiter-demo-notice > svg {
-  margin-top: 1px;
-  color: #e1bb68;
-}
-
-.rm-page--lacquer .rm-waiter-demo-notice > span {
-  flex: 1;
-}
-
-.rm-page--lacquer .rm-waiter-demo-notice button {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 auto;
-  place-items: center;
-  margin: -4px -5px 0 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #f0d9a9;
-  cursor: pointer;
 }
 
 .rm-page--lacquer .rm-content {
@@ -5170,7 +5231,7 @@ body:has(.rm-page--lacquer)::before {
     padding: 24px 20px 31px;
   }
 
-  .rm-page--lacquer .rm-head--waiter-demo {
+  .rm-page--lacquer .rm-head--tall {
     min-height: 380px;
     padding-top: 78px;
   }
@@ -5400,6 +5461,21 @@ body:has(.rm-page--lacquer)::before {
 
 .rm-page--mant {
   border: 0;
+}
+
+.rm-page--mant,
+.ot-page--mant {
+  --wc-ink: #2b1610;
+  --wc-soft: #6e5248;
+  --wc-line: rgba(91, 45, 28, .2);
+  --wc-accent: var(--mant-red);
+  --wc-on-accent: #fff;
+}
+
+.rm-page--mant .rm-call {
+  margin-top: 18px;
+  --wc-accent: #fff;
+  --wc-on-accent: var(--mant-red-ink);
 }
 
 body:has(.rm-page--mant),

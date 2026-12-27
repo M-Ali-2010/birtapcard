@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { Icon } from '@/components/ui/icons'
 import { buzz } from '@/components/restaurant/use-guest-menu'
+import { CallCard, CallTrigger } from '@/components/restaurant/waiter-call'
 import { GUEST_STAGES, REVIEW_TAGS, useOrderTracking } from '@/components/restaurant/use-order-tracking'
 import { getVenueProfile } from '@/lib/restaurant/venue-profiles'
 import {
@@ -16,7 +17,7 @@ import {
 } from '@/lib/restaurant/menu-language'
 
 export default function OrderTracking({ token }: { token: string }) {
-  const { order, language, failure, loading, retry, menuHref, cancel, review } = useOrderTracking(token)
+  const { order, language, failure, loading, retry, menuHref, cancel, review, call } = useOrderTracking(token)
 
   const [rating, setRating] = useState(0)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
@@ -238,8 +239,11 @@ export default function OrderTracking({ token }: { token: string }) {
           <span>{copy.orderAgain}</span>
         </Link>
 
+        {order.dining_tables && <CallTrigger call={call} language={language} look="pill" className="ot-call" />}
+
         <p className="ot-hint">{copy.paymentHint}</p>
       </div>
+      {order.dining_tables && <CallCard call={call} language={language} table={order.dining_tables.table_number} />}
     </main>
   )
 }

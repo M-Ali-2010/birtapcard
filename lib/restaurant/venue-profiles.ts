@@ -20,8 +20,6 @@ export type VenueProfile = {
   defaultLanguage: MenuLanguage
   /** Tagline for languages other than Russian (Russian comes from the database description). */
   description: Partial<Record<MenuLanguage, string>>
-  /** Shows the demo "call waiter" button. */
-  waiterDemo: boolean
   /** Phone status-bar colour on the guest menu (matches the hero); null keeps the app default. */
   themeColor: string | null
 }
@@ -34,20 +32,18 @@ const DEFAULT_PROFILE: VenueProfile = {
   languages: ['ru'],
   defaultLanguage: 'ru',
   description: {},
-  waiterDemo: false,
   themeColor: null,
 }
 
 const VENUE_PROFILES: Record<string, VenueProfile> = {
   'plov-city': {
     pageClass: 'rm-page--national rm-page--lacquer',
-    headClass: 'rm-head--waiter-demo',
+    headClass: 'rm-head--tall',
     orderPageClass: null,
     orderPath: '/restaurant/order/',
     languages: ['uz', 'ru', 'en'],
     defaultLanguage: 'uz',
     description: { uz: 'Toshkentdagi haqiqiy palov.', en: 'Authentic Tashkent plov.' },
-    waiterDemo: true,
     themeColor: null,
   },
   'mant-uygur': {
@@ -58,7 +54,6 @@ const VENUE_PROFILES: Record<string, VenueProfile> = {
     languages: ['ru', 'uz', 'en'],
     defaultLanguage: 'ru',
     description: { uz: 'Uyg‘ur mantilari', en: 'Uyghur manti' },
-    waiterDemo: false,
     themeColor: '#D9220F',
   },
   // Its menu and order page are pages of their own, not a theme: app/restaurant/qurutob.
@@ -71,7 +66,6 @@ const VENUE_PROFILES: Record<string, VenueProfile> = {
     languages: ['uz', 'ru', 'en'],
     defaultLanguage: 'uz',
     description: { uz: 'Parvina Usmanovnadan asl ta’m', en: 'Original taste by Parvina Usmanovna' },
-    waiterDemo: false,
     themeColor: '#024419',
   },
 }

@@ -5,6 +5,7 @@ import { useRef, useState, type CSSProperties, type PointerEvent, type RefObject
 import { flushSync } from 'react-dom'
 import { Icon } from '@/components/ui/icons'
 import { buzz, type GuestMenu } from '@/components/restaurant/use-guest-menu'
+import { CallTrigger } from '@/components/restaurant/waiter-call'
 import { findLine, hasChoices, priceFrom, unitPrice } from '@/lib/restaurant/cart'
 import type { PublicModifier, PublicProduct } from '@/lib/restaurant/types'
 import { QURUTOB_COPY } from './copy'
@@ -208,6 +209,9 @@ export function Hero({ guest, page, bowls, opening, empty, onAdd, onOpen }: Prop
             <Icon name="info" size={20} />
           </button>
         )}
+        <span className="qu-call" onPointerDown={(event) => event.stopPropagation()}>
+          <CallTrigger call={guest.call} language={guest.language} look="pill" />
+        </span>
       </div>
 
       <p className="qu-story" key={`story-${bowl?.id}`}>{bowl ? text.description(bowl) : empty.text}</p>

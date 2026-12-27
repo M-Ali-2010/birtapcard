@@ -395,6 +395,22 @@
   opacity: .9;
 }
 
+/* Calling the waiter: beside the plate, in the strip of sections and on the order page. */
+.qu {
+  --wc-paper: var(--q-porcelain);
+  --wc-ink: var(--q-green);
+  --wc-soft: var(--q-ink-soft);
+  --wc-line: rgb(2 68 25 / .22);
+  --wc-accent: var(--q-cobalt);
+  --wc-radius: 6px;
+  --wc-font: var(--qu-text), sans-serif;
+  --wc-display: var(--qu-display), serif;
+}
+.qu-call { position: absolute; z-index: 5; left: 8px; bottom: -2px; --wc-accent: rgb(1 32 11 / .62); }
+.qu-call > button { min-height: 40px; padding: 0 15px 0 11px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .4); }
+.qu-nav-call.qu-nav-call { flex: none; width: 44px; height: 44px; background: none; box-shadow: none; color: var(--q-green); }
+.qu-nav-call[data-phase='coming'] { color: var(--wc-ok, #168a4b); }
+
 .qu-pick { position: relative; z-index: 1; display: grid; gap: 12px; padding: 0 var(--q-pad) 10px; }
 
 .qu-kinds { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(78px, 1fr); gap: 4px; margin: 0 -8px; overflow-x: auto; scrollbar-width: none; }
@@ -827,6 +843,8 @@ p + .qu-price { margin-top: 5px; }
 .qu-receipt-total b { font-size: 25px; }
 .qu-receipt .qu-hint { margin: 6px 0 0; color: var(--q-ink-soft); }
 .qu-again { margin-top: 20px; }
+.qu-order-call.qu-order-call { width: 100%; min-height: 54px; margin-top: 10px; border-radius: 4px; background: none; box-shadow: inset 0 0 0 1.5px rgb(2 68 25 / .34); color: var(--q-green); font-size: 16px; }
+.qu-order-call.qu-order-call[data-phase='coming'] { background: #168a4b; box-shadow: none; color: #fff; }
 .qu-cancel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 10px; }
 .qu-cancel button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: #9b3527; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .qu-cancel .qu-error { width: 100%; margin: 6px 0; }

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/icons'
 import OptionGroups from '@/components/restaurant/option-groups'
 import { buzz, useGuestMenu } from '@/components/restaurant/use-guest-menu'
+import { CallCard, CallTrigger, FloatingCall, useOutOfView } from '@/components/restaurant/waiter-call'
 import { readAllergens } from '@/lib/restaurant/allergens'
 import { findLine, hasChoices, initialChoice, linePrice, priceFrom, unitPrice, type CartLine } from '@/lib/restaurant/cart'
 import {
@@ -29,7 +30,6 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
   const [selectedCategory, setSelectedCategory] = useState(menu.categories[0]?.id ?? '')
   const [generalNote, setGeneralNote] = useState('')
   const [cartOpen, setCartOpen] = useState(false)
-  const [waiterDemoNoticeOpen, setWaiterDemoNoticeOpen] = useState(false)
   const [ordersSheetOpen, setOrdersSheetOpen] = useState(false)
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
 
@@ -39,6 +39,8 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
   const [detailChoice, setDetailChoice] = useState<PublicModifier[]>([])
 
   const cartButtonRef = useRef<HTMLButtonElement>(null)
+  const headRef = useRef<HTMLElement>(null)
+  const headGone = useOutOfView(headRef)
   const cartDialogRef = useRef<HTMLElement>(null)
   const categoriesNavRef = useRef<HTMLElement>(null)
 
@@ -98,7 +100,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
   }
 
   return (
-    <main
+    <main data-call={headGone ? 'floating' : undefined}
       lang={activeLanguage}
       className={'rm-page' + (profile.pageClass ? ' ' + profile.pageClass : '')}
     >
@@ -126,7 +128,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
       )}
 
       {/* Шапка меню */}
-      <header className={'rm-head' + (profile.headClass ? ' ' + profile.headClass : '')}>
+      <header ref={headRef} className={'rm-head' + (profile.headClass ? ' ' + profile.headClass : '')}>
         {menu.restaurant.cover_url && (
           <div
             className="rm-cover"
@@ -188,29 +190,7 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
             </div>
           )}
 
-          {profile.waiterDemo && (
-            <div className="rm-waiter-call">
-              <button
-                className="rm-waiter-call-button"
-                type="button"
-                onClick={() => setWaiterDemoNoticeOpen(true)}
-                aria-expanded={waiterDemoNoticeOpen}
-                aria-controls="waiter-demo-notice"
-              >
-                <Icon name="bell" size={17} />
-                <span>{copy.callWaiter}</span>
-              </button>
-              {waiterDemoNoticeOpen && (
-                <div className="rm-waiter-demo-notice" id="waiter-demo-notice" role="status" aria-live="polite">
-                  <Icon name="info" size={16} />
-                  <span>{copy.waiterDemoNotice}</span>
-                  <button type="button" onClick={() => setWaiterDemoNoticeOpen(false)} aria-label={copy.close}>
-                    <Icon name="close" size={15} />
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+          <CallTrigger call={guest.call} language={activeLanguage} look="pill" className="rm-call" />
 
           {allOrders.length > 0 && (
             <button
@@ -473,11 +453,15 @@ export default function RestaurantMenu({ menu }: { menu: PublicRestaurantMenu })
           aria-label={`${copy.openOrder}, ${formatMenuItemCount(count, activeLanguage)}, ${menuPrice(total)}`}
         >
           <span className="rm-cart-count">{count}</span>
-          <span className="rm-cart-bar-label">{copy.openOrder}</span>
+          <span className="rm-cart-bar-label">{headGone ? copy.order : copy.openOrder}</span>
           <strong>{menuPrice(total)}</strong>
           <Icon name="chevronRight" size={18} />
         </button>
       )}
+
+      {/* Вызов официанта: круглая кнопка под рукой, пока шапки с кнопкой не видно */}
+      {headGone && <FloatingCall call={guest.call} language={activeLanguage} />}
+      <CallCard call={guest.call} language={activeLanguage} table={guest.table} />
 
       {/* Шторка корзины (A6) */}
       {cartOpen && (

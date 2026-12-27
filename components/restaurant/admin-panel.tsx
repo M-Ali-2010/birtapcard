@@ -14,7 +14,9 @@ import {
   type Review,
   type Member,
 } from './admin-sections'
+import type { StaffCall } from '@/lib/restaurant/waiter-calls'
 import NewOrderAlert from './new-order-alert'
+import StaffCalls from './staff-calls'
 
 type Section = 'orders' | 'kitchen' | 'menu' | 'tables' | 'feedback' | 'team'
 
@@ -30,6 +32,7 @@ export default function RestaurantAdminPanel({
   role?: RestaurantRole
 }) {
   const [orders, setOrders] = useState<RestaurantOrderRow[]>([])
+  const [calls, setCalls] = useState<StaffCall[]>([])
   const [tables, setTables] = useState<Table[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [reviews, setReviews] = useState<Review[]>([])
@@ -44,10 +47,16 @@ export default function RestaurantAdminPanel({
     setError('')
     try {
       if (section === 'orders' || section === 'kitchen') {
+        // The kitchen does not walk to the tables. A failure here must not hide the orders.
+        const called = section === 'orders'
+          ? fetch(`${base}/calls`, { cache: 'no-store' }).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null)
+          : null
         const response = await fetch(`${base}/orders`, { cache: 'no-store' })
         const data = await response.json()
         if (!response.ok) throw new Error(data.error)
         setOrders(data)
+        const waiting: StaffCall[] | null = await called
+        if (waiting) setCalls(waiting)
       }
       if (section === 'tables') {
         const response = await fetch(`${base}/tables`, { cache: 'no-store' })
@@ -118,6 +127,24 @@ export default function RestaurantAdminPanel({
     }
   }
 
+  async function answerCall(call: StaffCall, status: 'in_progress' | 'resolved') {
+    setBusy(true)
+    setError('')
+    try {
+      const response = await fetch(`${base}/calls`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ callId: call.id, status }),
+      })
+      if (!response.ok && response.status !== 409) throw new Error((await response.json()).error)
+      await load()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Не удалось обновить вызов')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const titles: Record<Section, { title: string; subtitle: string }> = {
     orders: {
       title: 'Заказы гостей',
@@ -153,7 +180,7 @@ export default function RestaurantAdminPanel({
           <p>{titles[section].subtitle}</p>
         </div>
         <div className="ra-title-actions">
-          {(section === 'orders' || section === 'kitchen') && <NewOrderAlert orders={orders} hasLoaded={hasLoaded} />}
+          {(section === 'orders' || section === 'kitchen') && <NewOrderAlert orders={orders} calls={calls} hasLoaded={hasLoaded} />}
           <button className="ra-refresh" onClick={load}>
             Обновить
           </button>
@@ -172,6 +199,8 @@ export default function RestaurantAdminPanel({
           Загружаем данные…
         </div>
       )}
+
+      {section === 'orders' && <StaffCalls calls={calls} busy={busy} onAnswer={answerCall} />}
 
       {section === 'orders' && (
         <OrdersSection

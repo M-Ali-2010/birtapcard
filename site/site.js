@@ -27,6 +27,8 @@
     await wait(640); old.forEach((n) => n.remove()); next.className = ''; busy = false
   }
   objs.forEach((o) => o.addEventListener('click', () => { touched = true; tap(o) }))
+  /* Экраны карточек подгружаются заранее, когда страница уже открылась: касание отвечает сразу */
+  addEventListener('load', () => setTimeout(() => objs.forEach((o) => { new Image().src = o.dataset.scr }), 900))
   if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => { seen = x.isIntersecting }, { threshold: .35 }).observe(stage)
   if (!calm) { const order = [0, 3, 2, 4, 5, 1]; const next = () => { if (!touched) { if (seen && !document.hidden) tap(objs[order[turn++ % 6]]); setTimeout(next, 3900) } }; setTimeout(next, 1500) }
 

@@ -13,6 +13,7 @@ import {
   formatMenuPrice, formatMenuPriceFrom, getMenuCategoryName, getMenuProductDescription, getMenuProductName, localizeMenuOption,
   localizeMenuPortion, MENU_COPY, normalizeMenuSearch, type MenuLanguage,
 } from '@/lib/restaurant/menu-language'
+import { useWaiterCall } from '@/components/restaurant/use-waiter-call'
 import { forgetOrderRequest, getOrderRequestId } from '@/lib/restaurant/order-request'
 import type {
   GuestOrderSummary, PublicCategory, PublicModifier, PublicProduct, PublicRestaurantMenu,
@@ -40,6 +41,7 @@ export function useGuestMenu(menu: PublicRestaurantMenu) {
   const slug = menu.restaurant.slug
   const table = menu.table.table_number
   const profile = getVenueProfile(slug)
+  const call = useWaiterCall(slug, table)
 
   const [chosenLanguage, setChosenLanguage] = useState<MenuLanguage>(profile.defaultLanguage)
   const language = profile.languages.includes(chosenLanguage) ? chosenLanguage : profile.defaultLanguage
@@ -251,6 +253,7 @@ export function useGuestMenu(menu: PublicRestaurantMenu) {
     removedLine,
     restoreRemoved,
     orders,
+    call,
     isOnline,
     submit,
     busy,

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { Icon } from '@/components/ui/icons'
 import { buzz } from '@/components/restaurant/use-guest-menu'
+import { CallCard, CallTrigger } from '@/components/restaurant/waiter-call'
 import { GUEST_STAGES, REVIEW_TAGS, type OrderTracking, type TrackedOrder } from '@/components/restaurant/use-order-tracking'
 import {
   formatMenuPrice, getMenuProductNameBySlug, getMenuStatus, getReviewTagLabel, localizeMenuOption, MENU_COPY, type MenuLanguage,
@@ -21,9 +22,9 @@ export function paintedRings(status: RestaurantOrderStatus): number {
   return GUEST_STAGES.findIndex((stage) => stage === status) + 1
 }
 
-type Props = Pick<OrderTracking, 'language' | 'menuHref' | 'cancel' | 'review'> & { order: TrackedOrder }
+type Props = Pick<OrderTracking, 'language' | 'menuHref' | 'cancel' | 'review' | 'call'> & { order: TrackedOrder }
 
-export function QurutobOrderView({ order, language, menuHref, cancel, review }: Props) {
+export function QurutobOrderView({ order, language, menuHref, cancel, review, call }: Props) {
   const copy = MENU_COPY[language]
   const words = QURUTOB_COPY[language]
   const [asking, setAsking] = useState(false)
@@ -86,6 +87,7 @@ export function QurutobOrderView({ order, language, menuHref, cancel, review }: 
         {!cancelled && <p className="qu-hint">{copy.paymentHint}</p>}
 
         <Link href={menuHref} className="qu-buy-button qu-again"><span>{copy.orderAgain}</span><Icon name="plus" size={22} /></Link>
+        {order.dining_tables && <CallTrigger call={call} language={language} look="pill" className="qu-order-call" />}
 
         {order.status === 'new' && (
           <div className="qu-cancel">
@@ -102,6 +104,7 @@ export function QurutobOrderView({ order, language, menuHref, cancel, review }: 
           </div>
         )}
       </section>
+      {order.dining_tables && <CallCard call={call} language={language} table={order.dining_tables.table_number} />}
     </main>
   )
 }

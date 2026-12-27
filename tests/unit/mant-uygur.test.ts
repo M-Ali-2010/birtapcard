@@ -43,10 +43,9 @@ describe('venue profiles', () => {
   it('keeps Plov City exactly as before', () => {
     const plov = getVenueProfile('plov-city')
     expect(plov.pageClass).toBe('rm-page--national rm-page--lacquer')
-    expect(plov.headClass).toBe('rm-head--waiter-demo')
+    expect(plov.headClass).toBe('rm-head--tall')
     expect(plov.languages).toEqual(['uz', 'ru', 'en'])
     expect(plov.defaultLanguage).toBe('uz')
-    expect(plov.waiterDemo).toBe(true)
     expect(plov.orderPageClass).toBeNull()
   })
 
@@ -56,7 +55,6 @@ describe('venue profiles', () => {
     expect(mant.orderPageClass).toBe('ot-page--mant')
     expect(mant.languages).toEqual(['ru', 'uz', 'en'])
     expect(mant.defaultLanguage).toBe('ru')
-    expect(mant.waiterDemo).toBe(false)
   })
 
   it('falls back to the plain Russian-only look for other venues', () => {

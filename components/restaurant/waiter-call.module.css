@@ -1,0 +1,199 @@
+/*
+ * "Call the waiter" on the guest pages. Every venue brings its own colours through --wc-* variables
+ * on its page class; without them the BirTapCard look applies.
+ */
+.pill,
+.bell,
+.card {
+  --paper: var(--wc-paper, #fff);
+  --ink: var(--wc-ink, #14211d);
+  --soft: var(--wc-soft, rgb(20 33 29 / .66));
+  --line: var(--wc-line, rgb(20 33 29 / .16));
+  --accent: var(--wc-accent, #0b7f66);
+  --on-accent: var(--wc-on-accent, #fff);
+  --ok: var(--wc-ok, #168a4b);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon { display: grid; place-items: center; font-style: normal; transform-origin: 50% 12%; }
+
+/* The button with words, inside the page */
+.pill {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 19px 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--wc-font, inherit);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.2, .8, .3, 1);
+}
+
+/* The round button that stays at hand while the guest reads the menu */
+.bell {
+  position: relative;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 22px rgb(0 0 0 / .26);
+  cursor: pointer;
+  transition: transform .18s cubic-bezier(.2, .8, .3, 1);
+}
+
+.floating {
+  position: fixed;
+  z-index: 80;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  animation: arrive .3s cubic-bezier(.2, .9, .25, 1);
+}
+
+.pill:active,
+.bell:active { transform: scale(.95); }
+
+.pill:focus-visible,
+.bell:focus-visible,
+.card button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.pill[data-phase='coming'],
+.bell[data-phase='coming'] { background: var(--ok); color: #fff; }
+
+/* The card */
+.card {
+  position: fixed;
+  z-index: 95;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: max(10px, env(safe-area-inset-left));
+  display: grid;
+  max-width: 460px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px 13px;
+  margin-inline: auto;
+  padding: 16px 14px 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--wc-radius, 24px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--wc-font, inherit);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 18px 50px rgb(0 0 0 / .34);
+  animation: arrive .36s cubic-bezier(.2, .9, .25, 1);
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.card[data-phase='coming'] .mark { background: var(--ok); color: #fff; }
+.card[data-phase='failed'] .mark,
+.card[data-phase='late'] .mark { background: var(--line); color: var(--ink); }
+
+/* Sound waves around the bell while the call is out */
+.card[data-phase='waiting'] .mark::before,
+.card[data-phase='waiting'] .mark::after,
+.bell[data-phase='waiting']::before,
+.bell[data-phase='waiting']::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+  animation: wave 1.8s ease-out infinite;
+}
+
+.card[data-phase='waiting'] .mark::after,
+.bell[data-phase='waiting']::after { animation-delay: .9s; }
+
+.card[data-phase='waiting'] .icon,
+.pill[data-phase='waiting'] .icon,
+.bell[data-phase='waiting'] .icon { animation: ring 1.8s ease-in-out infinite; }
+
+.card[data-phase='coming'] .icon { animation: arrive .4s cubic-bezier(.2, 1.4, .4, 1); }
+
+.text { display: grid; min-width: 0; gap: 2px; }
+.text strong { font-family: var(--wc-display, inherit); font-size: 17px; font-weight: 700; line-height: 1.2; }
+.text > span { color: var(--soft); }
+
+.close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  align-self: start;
+  margin: -6px -4px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.row { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; }
+
+.wish,
+.main,
+.cancel {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wish[aria-pressed='true'],
+.main { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+.main { flex: 1; }
+.cancel { margin-left: auto; padding: 0; border-color: transparent; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+.row button:disabled { opacity: .5; cursor: default; }
+
+@media (max-width: 400px) {
+  .row { gap: 7px; }
+  .wish { padding: 0 11px; }
+}
+
+@keyframes arrive { from { opacity: 0; transform: translateY(22px) scale(.96); } }
+@keyframes wave { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.65); } }
+@keyframes ring {
+  0%, 46%, 100% { transform: rotate(0); }
+  6% { transform: rotate(16deg); }
+  14% { transform: rotate(-14deg); }
+  22% { transform: rotate(11deg); }
+  30% { transform: rotate(-8deg); }
+  38% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill, .bell, .card, .floating, .icon, .mark::before, .mark::after, .bell::before, .bell::after { animation: none !important; transition: none; }
+}

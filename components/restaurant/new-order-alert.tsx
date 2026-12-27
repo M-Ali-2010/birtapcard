@@ -3,11 +3,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { findNewOrders } from '@/lib/restaurant/new-orders'
 import type { RestaurantOrderRow } from '@/lib/restaurant/types'
+import { findNewCalls, type StaffCall } from '@/lib/restaurant/waiter-calls'
 
-/** Two rising notes made on the spot: no file to load, so it works on a weak connection. */
-function chime(audio: AudioContext) {
-  ;[784, 1175].forEach((frequency, index) => {
-    const start = audio.currentTime + index * 0.18
+/** Made on the spot: no file to load, so it works on a weak connection. */
+const ORDER = { notes: [784, 1175], step: 0.18 } // two rising notes
+const CALL = { notes: [1568, 1568, 1568], step: 0.13 } // a table bell, tapped three times
+
+function chime(audio: AudioContext, { notes, step }: typeof ORDER) {
+  notes.forEach((frequency, index) => {
+    const start = audio.currentTime + index * step
     const tone = audio.createOscillator()
     const volume = audio.createGain()
     tone.frequency.value = frequency
@@ -20,9 +24,10 @@ function chime(audio: AudioContext) {
   })
 }
 
-/** Announces new orders with a vibration and, once staff switch it on, a sound. */
-export default function NewOrderAlert({ orders, hasLoaded }: { orders: RestaurantOrderRow[]; hasLoaded: boolean }) {
+/** Announces new orders and calls from the tables with a vibration and, once staff switch it on, a sound. */
+export default function NewOrderAlert({ orders, calls, hasLoaded }: { orders: RestaurantOrderRow[]; calls: StaffCall[]; hasLoaded: boolean }) {
   const seen = useRef<Set<string> | null>(null)
+  const seenCalls = useRef<Set<string> | null>(null)
   const audio = useRef<AudioContext | null>(null)
   const [soundOn, setSoundOn] = useState(false)
 
@@ -30,14 +35,18 @@ export default function NewOrderAlert({ orders, hasLoaded }: { orders: Restauran
     if (!hasLoaded) return
     const arrived = findNewOrders(seen.current, orders)
     seen.current = new Set([...(seen.current ?? []), ...orders.map((order) => order.id)])
-    if (!arrived.length) return
+    const called = findNewCalls(seenCalls.current, calls)
+    seenCalls.current = new Set([...(seenCalls.current ?? []), ...calls.map((call) => call.id)])
+    if (!arrived.length && !called.length) return
     try {
       navigator.vibrate?.([30, 80, 30])
     } catch {
       // No vibration on this device.
     }
-    if (audio.current?.state === 'running') chime(audio.current)
-  }, [orders, hasLoaded])
+    if (audio.current?.state !== 'running') return
+    if (called.length) chime(audio.current, CALL)
+    else chime(audio.current, ORDER)
+  }, [orders, calls, hasLoaded])
 
   useEffect(() => () => void audio.current?.close(), [])
 
@@ -50,7 +59,7 @@ export default function NewOrderAlert({ orders, hasLoaded }: { orders: Restauran
     }
     audio.current ??= new AudioContext()
     await audio.current.resume()
-    chime(audio.current)
+    chime(audio.current, ORDER)
     setSoundOn(true)
   }
 
