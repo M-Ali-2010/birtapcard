@@ -19,6 +19,8 @@ declare module 'qrcode' {
   ): Promise<string>
 
   const QRCode: {
+    /** The code as a grid: modules.data holds 1 for a dark square, row by row. */
+    create(text: string, options?: { errorCorrectionLevel?: 'L' | 'M' | 'Q' | 'H' }): { modules: { size: number; data: Uint8Array } }
     toDataURL: typeof toDataURL
   }
 

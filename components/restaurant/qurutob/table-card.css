@@ -1,0 +1,37 @@
+/* The page that prints table cards. On screen each card is shown as it will be cut; on paper, with 3 mm to trim. */
+
+.qc { min-height: 100vh; padding: 28px clamp(16px, 4vw, 48px) 60px; background: #e4e8f1; color: #10301b; color-scheme: light; font: 15px/1.45 var(--qu-text), system-ui, sans-serif; }
+.qc-setup { max-width: 760px; margin: 0 0 30px; }
+.qc-setup h1 { margin: 0; color: #024419; font: 700 40px/1.05 var(--qu-display), serif; }
+.qc-setup > p { max-width: 62ch; margin: 10px 0 0; }
+.qc-setup form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 20px; }
+.qc-setup label { display: grid; flex: 1 1 200px; gap: 4px; font-weight: 600; }
+.qc-setup input { min-height: 46px; padding: 0 12px; border: 1.5px solid rgb(2 68 25 / .4); border-radius: 4px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
+.qc-setup button { min-height: 46px; padding: 0 20px; border: 1.5px solid #024419; border-radius: 4px; background: none; color: #024419; font: inherit; font-weight: 600; cursor: pointer; }
+.qc-setup button.is-main { background: #024419; color: #fff; }
+.qc-setup :focus-visible { outline: 3px solid #3f57c6; outline-offset: 2px; }
+.qc-setup .qc-warning { padding: 12px 14px; border: 1.5px solid #b8452f; border-radius: 4px; background: #fff; color: #7c2413; font-weight: 500; }
+
+.qc-cards { display: flex; flex-wrap: wrap; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.qc-card { position: relative; width: 105mm; height: 148mm; overflow: hidden; border-radius: 3mm; box-shadow: 0 2px 5px rgb(1 32 11 / .3), 0 18px 34px rgb(1 32 11 / .28); }
+.qc-art { position: absolute; top: -3mm; left: -3mm; display: block; width: 111mm; height: 154mm; }
+.qc-number { fill: #3f57c6; font-family: var(--qu-display), serif; font-weight: 700; font-variant-numeric: lining-nums; }
+.qc-menu { fill: #024419; font: 700 19.8px var(--qu-display), serif; }
+.qc-how { fill: #10301b; font: 500 3.75px var(--qu-text), system-ui, sans-serif; }
+
+@media (max-width: 460px) {
+  .qc-card { width: 100%; height: auto; aspect-ratio: 105 / 148; }
+  .qc-art { top: -2.03%; left: -2.86%; width: 105.72%; height: 104.06%; }
+}
+
+@page { size: 111mm 154mm; margin: 0; }
+@media print {
+  /* The sheet is a hair wider than 111 mm; the strip is trimmed off, but must not be white. */
+  body:has(.qc) { background: #4c5a2a; }
+  .qc { min-height: 0; padding: 0; background: none; }
+  .qc-setup { display: none; }
+  .qc-cards { display: block; }
+  .qc-card { width: 111mm; height: 154mm; border-radius: 0; box-shadow: none; break-after: page; break-inside: avoid; }
+  .qc-card:last-child { break-after: auto; }
+  .qc-art { top: 0; left: 0; width: 111mm; height: 154mm; }
+}

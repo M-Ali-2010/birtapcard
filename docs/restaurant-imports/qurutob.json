@@ -1,0 +1,935 @@
+{
+  "source": {
+    "kind": "logo and three printed menu pages sent by the venue",
+    "received": "2026-12-26",
+    "photos": "cut out of the printed pages and enlarged; the right rim of the four qurutob bowls is reconstructed"
+  },
+  "restaurant": {
+    "slug": "qurutob",
+    "name": "Qurutob.uz",
+    "logo_url": "/venues/qurutob/logo.webp",
+    "phone": null,
+    "address": null,
+    "description": {
+      "ru": "Оригинальный вкус от Парвины Усмановны",
+      "uz": "Parvina Usmanovnadan asl ta’m",
+      "en": "Original taste by Parvina Usmanovna"
+    }
+  },
+  "categories": [
+    {
+      "slug": "qurutob-bowls",
+      "name": {
+        "ru": "Курутоб",
+        "uz": "Qurutob",
+        "en": "Qurutob"
+      },
+      "sort_order": 0
+    },
+    {
+      "slug": "qurutob-salads",
+      "name": {
+        "ru": "Закуски и салаты",
+        "uz": "Gazak va salatlar",
+        "en": "Starters and salads"
+      },
+      "sort_order": 1
+    },
+    {
+      "slug": "qurutob-hot",
+      "name": {
+        "ru": "Горячие блюда",
+        "uz": "Issiq taomlar",
+        "en": "Hot dishes"
+      },
+      "sort_order": 2
+    },
+    {
+      "slug": "qurutob-pizza",
+      "name": {
+        "ru": "Пицца (средняя)",
+        "uz": "Pitsa (o‘rtacha)",
+        "en": "Pizza (medium)"
+      },
+      "sort_order": 3
+    },
+    {
+      "slug": "qurutob-bread",
+      "name": {
+        "ru": "Хлеб",
+        "uz": "Non",
+        "en": "Bread"
+      },
+      "sort_order": 4
+    }
+  ],
+  "products": [
+    {
+      "category": "qurutob-bowls",
+      "slug": "qurutob-meat",
+      "name": {
+        "ru": "Курутоб",
+        "uz": "Qurutob",
+        "en": "Qurutob"
+      },
+      "description": {
+        "ru": "Традиционный курутоб с говядиной и тёплым фатиром, помидорами, огурцами, красным луком, зеленью, сливочным маслом и ароматными специями",
+        "uz": "An’anaviy mol go‘shtli qurutob: issiq fatir, pomidor, bodring, qizil piyoz, ko‘katlar, saryog‘ va xushbo‘y ziravorlar",
+        "en": "Traditional qurutob with beef and warm fatir flatbread, tomatoes, cucumbers, red onion, herbs, butter and fragrant spices"
+      },
+      "price_uzs": 70000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "1 порция",
+          "price_uzs": 70000
+        },
+        {
+          "name": "2 порции",
+          "price_uzs": 120000
+        },
+        {
+          "name": "3 порции",
+          "price_uzs": 160000
+        },
+        {
+          "name": "4–5 порций",
+          "price_uzs": 200000
+        },
+        {
+          "name": "6–7 порций",
+          "price_uzs": 300000
+        }
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/qurutob-meat.webp",
+      "sort_order": 0
+    },
+    {
+      "category": "qurutob-bowls",
+      "slug": "qurutob-samsa",
+      "name": {
+        "ru": "Курутоб с самсой",
+        "uz": "Qurutob samsali",
+        "en": "Qurutob with samsa"
+      },
+      "description": {
+        "ru": "Мини-самса, помидоры, огурцы, лук, свежая зелень, мясо, сливочное масло, специи",
+        "uz": "Mini-samsa, pomidor, bodring, qizil piyoz, yangi ko‘katlar, go‘sht, saryog‘, ziravorlar",
+        "en": "Mini samsas, tomatoes, cucumbers, onion, fresh herbs, meat, butter, spices"
+      },
+      "price_uzs": 70000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "1 порция",
+          "price_uzs": 70000
+        },
+        {
+          "name": "2 порции",
+          "price_uzs": 120000
+        },
+        {
+          "name": "3 порции",
+          "price_uzs": 160000
+        },
+        {
+          "name": "4–5 порций",
+          "price_uzs": 200000
+        },
+        {
+          "name": "6–7 порций",
+          "price_uzs": 300000
+        }
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/qurutob-samsa.webp",
+      "sort_order": 1
+    },
+    {
+      "category": "qurutob-bowls",
+      "slug": "qurutob-mix",
+      "name": {
+        "ru": "Курутоб МИКС",
+        "uz": "Qurutob MIX",
+        "en": "Qurutob MIX"
+      },
+      "description": {
+        "ru": "Ароматный дуэт Востока: сочная говядина и мини-самса, помидоры, огурцы, лук, зелень, сливочное масло, восточные специи",
+        "uz": "Sharqona xushbo‘y juftlik: shirali mol go‘shti va mini-samsa, pomidor, bodring, piyoz, ko‘katlar, saryog‘, sharqona ziravorlar",
+        "en": "A fragrant duet of the East: juicy beef and mini samsas, tomatoes, cucumbers, onion, herbs, butter, oriental spices"
+      },
+      "price_uzs": 70000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "1 порция",
+          "price_uzs": 70000
+        },
+        {
+          "name": "2 порции",
+          "price_uzs": 120000
+        },
+        {
+          "name": "3 порции",
+          "price_uzs": 160000
+        },
+        {
+          "name": "4–5 порций",
+          "price_uzs": 200000
+        },
+        {
+          "name": "6–7 порций",
+          "price_uzs": 300000
+        }
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/qurutob-mix.webp",
+      "sort_order": 2
+    },
+    {
+      "category": "qurutob-bowls",
+      "slug": "qurutob-shakarob",
+      "name": {
+        "ru": "Шакароб",
+        "uz": "Shakarob",
+        "en": "Shakarob"
+      },
+      "description": {
+        "ru": "Таджикский хлеб, сочная говядина, помидоры, огурцы, румяный жареный лук, свежая зелень, ароматное льняное масло (зигир), восточные специи",
+        "uz": "Tojik noni, shirali mol go‘shti, pomidor, bodring, qizartirib qovurilgan piyoz, yangi ko‘katlar, xushbo‘y zig‘ir yog‘i, sharqona ziravorlar",
+        "en": "Tajik flatbread, juicy beef, tomatoes, cucumbers, golden fried onion, fresh herbs, fragrant flaxseed oil, oriental spices"
+      },
+      "price_uzs": 70000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "1 порция",
+          "price_uzs": 70000
+        },
+        {
+          "name": "2 порции",
+          "price_uzs": 120000
+        },
+        {
+          "name": "3 порции",
+          "price_uzs": 160000
+        },
+        {
+          "name": "4–5 порций",
+          "price_uzs": 200000
+        },
+        {
+          "name": "6–7 порций",
+          "price_uzs": 300000
+        }
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/shakarob.webp",
+      "sort_order": 3
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-eggplant-rolls",
+      "name": {
+        "ru": "Рулетики из баклажанов",
+        "uz": "Baqlajon ruletlari",
+        "en": "Eggplant rolls"
+      },
+      "description": {
+        "ru": "Баклажаны, фета, помидоры, руккола, специи",
+        "uz": "Baqlajon, feta pishlog‘i, pomidor, rukola, ziravorlar",
+        "en": "Eggplant, feta, tomatoes, arugula, spices"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/eggplant-rolls.webp",
+      "sort_order": 0
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-caprese",
+      "name": {
+        "ru": "Капрезе",
+        "uz": "Kapreze",
+        "en": "Caprese"
+      },
+      "description": {
+        "ru": "Моцарелла, помидоры, базилик, оливковое масло",
+        "uz": "Motsarella, pomidor, rayhon, zaytun moyi",
+        "en": "Mozzarella, tomatoes, basil, olive oil"
+      },
+      "price_uzs": 45000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/caprese.webp",
+      "sort_order": 1
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-crispy-eggplant",
+      "name": {
+        "ru": "Салат из хрустящих баклажанов",
+        "uz": "Qarsildoq baqlajon salati",
+        "en": "Crispy eggplant salad"
+      },
+      "description": {
+        "ru": "Жареные хрустящие баклажаны, соус Fling-D, помидоры черри, руккола, специи",
+        "uz": "Qovurilgan qarsildoq baqlajon, Fling-D sousi, cherri pomidor, rukola, ziravorlar",
+        "en": "Crispy fried eggplant, Fling-D sauce, cherry tomatoes, arugula, spices"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/crispy-eggplant.webp",
+      "sort_order": 2
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-beef-rucola",
+      "name": {
+        "ru": "Руккола с мясом",
+        "uz": "Mol go‘shti va rukola",
+        "en": "Arugula with beef"
+      },
+      "description": {
+        "ru": "Говядина, болгарский перец, помидоры черри, сыр, руккола, специи",
+        "uz": "Mol go‘shti, bulg‘or qalampiri, cherri pomidor, pishloq, rukola, ziravorlar",
+        "en": "Beef, bell pepper, cherry tomatoes, cheese, arugula, spices"
+      },
+      "price_uzs": 55000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/beef-rucola.webp",
+      "sort_order": 3
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-steak-salad",
+      "name": {
+        "ru": "Стейк-салат",
+        "uz": "Steyk-salati",
+        "en": "Steak salad"
+      },
+      "description": {
+        "ru": "Говядина на гриле, салат-микс, помидоры черри, масло, пряные специи",
+        "uz": "Grilda pishirilgan mol go‘shti, salat aralashmasi, cherri pomidor, yog‘, ziravorlar",
+        "en": "Grilled beef, salad mix, cherry tomatoes, oil, aromatic spices"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [],
+      "image_url": "/venues/qurutob/steak-salad.webp",
+      "sort_order": 4
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-greek",
+      "name": {
+        "ru": "Греческий салат",
+        "uz": "Grek salati",
+        "en": "Greek salad"
+      },
+      "description": {
+        "ru": "Оливки, перец «светофор», листья салата, фетакса, красный лук, корейская капуста, оливковое масло",
+        "uz": "Zaytun, rangli qalampir, salat barglari, fetaksa, qizil piyoz, koreyscha karam, zaytun moyi",
+        "en": "Olives, mixed bell peppers, lettuce, Fetaxa cheese, red onion, Korean cabbage, olive oil"
+      },
+      "price_uzs": 45000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/greek.webp",
+      "sort_order": 5
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-thai",
+      "name": {
+        "ru": "Тайский салат",
+        "uz": "Tay salati",
+        "en": "Thai salad"
+      },
+      "description": {
+        "ru": "Говядина, маринованные огурцы, перец, помидоры, кукуруза, вешенки, зелень, лук, кунжут, соевый соус, оливковое масло",
+        "uz": "Mol go‘shti, tuzlangan bodring, qalampir, pomidor, makkajo‘xori, qo‘ziqorin, ko‘katlar, piyoz, kunjut, soya sousi, zaytun moyi",
+        "en": "Beef, pickled cucumbers, pepper, tomatoes, corn, oyster mushrooms, herbs, onion, sesame, soy sauce, olive oil"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "gluten"
+      ],
+      "image_url": "/venues/qurutob/thai-salad.webp",
+      "sort_order": 6
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-chef",
+      "name": {
+        "ru": "Салат от шефа",
+        "uz": "Oshpaz salati",
+        "en": "Chef’s salad"
+      },
+      "description": {
+        "ru": "Говядина, копчёное мясо, сервелат, сууарлак, помидоры, майонез, специи",
+        "uz": "Mol go‘shti, dudlangan go‘sht, servelat, suverlak, pomidor, mayonez, ziravorlar",
+        "en": "Beef, smoked meat, cervelat sausage, suverlak, tomatoes, mayonnaise, spices"
+      },
+      "price_uzs": 45000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "eggs",
+        "gluten"
+      ],
+      "image_url": "/venues/qurutob/chef-salad.webp",
+      "sort_order": 7
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-caesar",
+      "name": {
+        "ru": "Салат «Цезарь»",
+        "uz": "Sezar salati",
+        "en": "Caesar salad"
+      },
+      "description": {
+        "ru": "Куриное филе, помидоры, сухарики, пармезан, твёрдый сыр, майонез, специи",
+        "uz": "Tovuq filesi, pomidor, suxariklar, parmezan, qattiq pishloq, mayonez, ziravorlar",
+        "en": "Chicken fillet, tomatoes, croutons, parmesan, hard cheese, mayonnaise, spices"
+      },
+      "price_uzs": 45000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/caesar.webp",
+      "sort_order": 8
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-mens-caprice",
+      "name": {
+        "ru": "Мужской каприз",
+        "uz": "Erkaklar salati",
+        "en": "Men’s salad"
+      },
+      "description": {
+        "ru": "Говядина, сервелат, куриное филе, кукуруза, свежий и маринованный огурцы, пармезан, майонез",
+        "uz": "Mol go‘shti, servelat, tovuq filesi, makkajo‘xori, yangi va tuzlangan bodring, parmezan, mayonez",
+        "en": "Beef, cervelat sausage, chicken fillet, corn, fresh and pickled cucumbers, parmesan, mayonnaise"
+      },
+      "price_uzs": 55000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "eggs",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/mens-caprice.webp",
+      "sort_order": 9
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-majnuntol",
+      "name": {
+        "ru": "Салат «Мажнунтол»",
+        "uz": "Majnuntol salati",
+        "en": "Majnuntol salad"
+      },
+      "description": {
+        "ru": "Говядина, картофель пай, огурцы, помидоры, брынза, лук, зелень, лимонный сок, оливковое масло",
+        "uz": "Mol go‘shti, pay kartoshka, bodring, pomidor, brinza, piyoz, ko‘katlar, limon sharbati, zaytun moyi",
+        "en": "Beef, shoestring potatoes, cucumbers, tomatoes, brynza cheese, onion, herbs, lemon juice, olive oil"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/majnuntol.webp",
+      "sort_order": 10
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-manhattan",
+      "name": {
+        "ru": "Салат «Манхэттен»",
+        "uz": "Manhattan salati",
+        "en": "Manhattan salad"
+      },
+      "description": {
+        "ru": "Говядина, салат-микс, руккола, чипсы, огурцы, специи",
+        "uz": "Mol go‘shti, salat aralashmasi, rukola, chips, bodring, ziravorlar",
+        "en": "Beef, salad mix, arugula, chips, cucumbers, spices"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [],
+      "image_url": "/venues/qurutob/manhattan.webp",
+      "sort_order": 11
+    },
+    {
+      "category": "qurutob-salads",
+      "slug": "qurutob-mulatka",
+      "name": {
+        "ru": "Мулатка",
+        "uz": "Mulatka",
+        "en": "Mulatka"
+      },
+      "description": {
+        "ru": "Говядина, чёрный хлеб, чесночный соус, пармезан, специи",
+        "uz": "Mol go‘shti, qora non, sarimsoqli sous, parmezan, ziravorlar",
+        "en": "Beef, dark bread, garlic sauce, parmesan, spices"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/mulatka.webp",
+      "sort_order": 12
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-vaguri",
+      "name": {
+        "ru": "Вагури",
+        "uz": "Vaguri",
+        "en": "Vaguri"
+      },
+      "description": {
+        "ru": "Баранина, тушёные овощи, картофель фри, зелень, ароматные специи",
+        "uz": "Qo‘y go‘shti, dimlangan sabzavotlar, kartoshka fri, ko‘katlar, xushbo‘y ziravorlar",
+        "en": "Lamb, stewed vegetables, French fries, herbs, fragrant spices"
+      },
+      "price_uzs": 300000,
+      "portion": "500 г",
+      "sizes": [],
+      "allergens": [],
+      "image_url": "/venues/qurutob/vaguri.webp",
+      "sort_order": 0
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-lamb-jiz",
+      "name": {
+        "ru": "Жиз из баранины",
+        "uz": "Qo‘y go‘shti jiz",
+        "en": "Lamb jiz"
+      },
+      "description": {
+        "ru": "Обжаренная баранина с картофелем фри и овощами",
+        "uz": "Kartoshka fri va sabzavotlar bilan qovurilgan qo‘y go‘shti",
+        "en": "Pan-fried lamb with French fries and vegetables"
+      },
+      "price_uzs": 110000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "500 г",
+          "price_uzs": 110000
+        },
+        {
+          "name": "1 кг",
+          "price_uzs": 220000
+        }
+      ],
+      "allergens": [],
+      "image_url": "/venues/qurutob/lamb-jiz.webp",
+      "sort_order": 1
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-kutaisi",
+      "name": {
+        "ru": "Мясо по-кутаисски",
+        "uz": "Kutaisi uslubida go‘sht",
+        "en": "Kutaisi-style beef"
+      },
+      "description": {
+        "ru": "Говядина в томатно-луковом соусе с пряностями",
+        "uz": "Pomidor va piyozli sousda mol go‘shti, ziravorlar bilan",
+        "en": "Beef in tomato and onion sauce with spices"
+      },
+      "price_uzs": 180000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "500 г",
+          "price_uzs": 180000
+        },
+        {
+          "name": "1 кг",
+          "price_uzs": 360000
+        }
+      ],
+      "allergens": [],
+      "image_url": "/venues/qurutob/kutaisi.webp",
+      "sort_order": 2
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-cheese-cutlet",
+      "name": {
+        "ru": "Котлета с сыром на гриле",
+        "uz": "Pishloqli go‘sht kotlet",
+        "en": "Grilled beef patty with cheese"
+      },
+      "description": {
+        "ru": "Говяжья котлета с расплавленным сыром и сезонными овощами на гриле",
+        "uz": "Eritilgan pishloqli mol go‘shti kotleti, grilda pishirilgan mavsumiy sabzavotlar bilan",
+        "en": "Beef patty with melted cheese and grilled seasonal vegetables"
+      },
+      "price_uzs": 80000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "300 г",
+          "price_uzs": 80000
+        },
+        {
+          "name": "600 г",
+          "price_uzs": 150000
+        }
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/cheese-cutlet.webp",
+      "sort_order": 3
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-wings",
+      "name": {
+        "ru": "Куриные крылышки",
+        "uz": "Qanotlar garnir bilan",
+        "en": "Chicken wings"
+      },
+      "description": {
+        "ru": "Куриные крылышки, картофель по-деревенски, острые специи",
+        "uz": "Tovuq qanotlari, qishloqcha kartoshka, achchiq ziravorlar",
+        "en": "Chicken wings, country-style potatoes, hot spices"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "500 г",
+          "price_uzs": 50000
+        },
+        {
+          "name": "1 кг",
+          "price_uzs": 100000
+        }
+      ],
+      "allergens": [
+        "spicy"
+      ],
+      "image_url": "/venues/qurutob/wings.webp",
+      "sort_order": 4
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-chicken-skewers",
+      "name": {
+        "ru": "Курица на шпажках",
+        "uz": "Sixda tovuq",
+        "en": "Chicken skewers"
+      },
+      "description": {
+        "ru": "Куриное филе с овощами и пряностями",
+        "uz": "Tovuq filesi, sabzavotlar va ziravorlar bilan",
+        "en": "Chicken fillet with vegetables and spices"
+      },
+      "price_uzs": 50000,
+      "portion": "2 шт",
+      "sizes": [],
+      "allergens": [],
+      "image_url": "/venues/qurutob/chicken-skewers.webp",
+      "sort_order": 5
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-beef-fries",
+      "name": {
+        "ru": "Мясо с картошкой фри",
+        "uz": "Go‘sht bilan fri",
+        "en": "Beef with French fries"
+      },
+      "description": {
+        "ru": "Говядина, картофель фри, зелень, кетчуп",
+        "uz": "Mol go‘shti, kartoshka fri, ko‘katlar, ketchup",
+        "en": "Beef, French fries, herbs, ketchup"
+      },
+      "price_uzs": 70000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [],
+      "image_url": "/venues/qurutob/beef-fries.webp",
+      "sort_order": 6
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-nuggets",
+      "name": {
+        "ru": "Наггетсы с сыром и фри",
+        "uz": "Pishloqli naggetslar",
+        "en": "Cheese nuggets with fries"
+      },
+      "description": {
+        "ru": "Куриная грудка, сыр, картофель фри, кетчуп, специи",
+        "uz": "Tovuq filesi, pishloq, kartoshka fri, ketchup, ziravorlar",
+        "en": "Chicken breast, cheese, French fries, ketchup, spices"
+      },
+      "price_uzs": 50000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/nuggets.webp",
+      "sort_order": 7
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-chicken-steak",
+      "name": {
+        "ru": "Куриный стейк с овощами",
+        "uz": "Tovuq biftek sabzavot bilan",
+        "en": "Chicken steak with vegetables"
+      },
+      "description": {
+        "ru": "Филе курицы на гриле, сезонные овощи, специи",
+        "uz": "Grilda pishirilgan tovuq filesi, mavsumiy sabzavotlar, ziravorlar",
+        "en": "Grilled chicken fillet, seasonal vegetables, spices"
+      },
+      "price_uzs": 60000,
+      "portion": "300 г",
+      "sizes": [],
+      "allergens": [],
+      "image_url": "/venues/qurutob/chicken-steak.webp",
+      "sort_order": 8
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-beef-steak",
+      "name": {
+        "ru": "Стейк говяжий с овощами",
+        "uz": "Sabzavotli mol go‘shti biftek",
+        "en": "Beef steak with vegetables"
+      },
+      "description": {
+        "ru": "Говяжий стейк, сезонные овощи, соус, специи",
+        "uz": "Mol go‘shti bifteki, mavsumiy sabzavotlar, sous, ziravorlar",
+        "en": "Beef steak, seasonal vegetables, sauce, spices"
+      },
+      "price_uzs": 120000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "250 г",
+          "price_uzs": 120000
+        },
+        {
+          "name": "500 г",
+          "price_uzs": 240000
+        }
+      ],
+      "allergens": [],
+      "image_url": "/venues/qurutob/beef-steak.webp",
+      "sort_order": 9
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-t-bone",
+      "name": {
+        "ru": "T-Bone стейк",
+        "uz": "T-Bone steyk",
+        "en": "T-bone steak"
+      },
+      "description": {
+        "ru": "Мраморная говядина на кости, сезонные овощи, соус",
+        "uz": "Suyakli marmar mol go‘shti, mavsumiy sabzavotlar, sous",
+        "en": "Marbled beef on the bone, seasonal vegetables, sauce"
+      },
+      "price_uzs": 300000,
+      "portion": "500 г",
+      "sizes": [],
+      "allergens": [],
+      "image_url": "/venues/qurutob/t-bone.webp",
+      "sort_order": 10
+    },
+    {
+      "category": "qurutob-hot",
+      "slug": "qurutob-khachapuri",
+      "name": {
+        "ru": "Хачапури по-аджарски",
+        "uz": "Adjarcha xachapuri",
+        "en": "Adjarian khachapuri"
+      },
+      "description": {
+        "ru": "Открытая лепёшка с сыром, яйцом и маслом",
+        "uz": "Pishloq, tuxum va yog‘li ochiq non",
+        "en": "Open flatbread with cheese, egg and butter"
+      },
+      "price_uzs": 95000,
+      "portion": null,
+      "sizes": [
+        {
+          "name": "250 г",
+          "price_uzs": 95000
+        },
+        {
+          "name": "350 г",
+          "price_uzs": 120000
+        }
+      ],
+      "allergens": [
+        "eggs",
+        "gluten",
+        "milk"
+      ],
+      "image_url": "/venues/qurutob/khachapuri.webp",
+      "sort_order": 11
+    },
+    {
+      "category": "qurutob-pizza",
+      "slug": "qurutob-pizza-pepperoni",
+      "name": {
+        "ru": "Пицца «Пепперони»",
+        "uz": "«Pepperoni» pitsa",
+        "en": "Pepperoni pizza"
+      },
+      "description": null,
+      "price_uzs": 80000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": null,
+      "sort_order": 0
+    },
+    {
+      "category": "qurutob-pizza",
+      "slug": "qurutob-pizza-margherita",
+      "name": {
+        "ru": "Пицца «Маргарита»",
+        "uz": "«Margarita» pitsa",
+        "en": "Margherita pizza"
+      },
+      "description": null,
+      "price_uzs": 70000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": null,
+      "sort_order": 1
+    },
+    {
+      "category": "qurutob-pizza",
+      "slug": "qurutob-pizza-mix",
+      "name": {
+        "ru": "Пицца MIX",
+        "uz": "MIX pitsa",
+        "en": "MIX pizza"
+      },
+      "description": null,
+      "price_uzs": 90000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "image_url": null,
+      "sort_order": 2
+    },
+    {
+      "category": "qurutob-bread",
+      "slug": "qurutob-bread-assorted",
+      "name": {
+        "ru": "Хлеб ассорти",
+        "uz": "Non assorti",
+        "en": "Assorted bread"
+      },
+      "description": {
+        "ru": "Чёрный хлеб, лепёшка, батон",
+        "uz": "Qora non, lepyoshka, baton",
+        "en": "Dark bread, flatbread, white loaf"
+      },
+      "price_uzs": 35000,
+      "portion": null,
+      "sizes": [],
+      "allergens": [
+        "gluten"
+      ],
+      "image_url": "/venues/qurutob/bread.webp",
+      "sort_order": 0
+    }
+  ],
+  "changed_from_print": [
+    "фактуром → фатиром (fatir flatbread)",
+    "Yojik noni → Tojik noni",
+    "Shashkada tovuq → Sixda tovuq",
+    "kepeshka → lepyoshka",
+    "Салат из баклажан → Салат из хрустящих баклажанов, as in the Uzbek name",
+    "Bread: Uzbek print says white, Russian says black; black is used because the photo shows it"
+  ],
+  "ask_the_venue": [
+    "What \"Fling-D\" (\"filing-D\") sauce is made of",
+    "What \"сууарлак\" (\"suverlak\") in the chef salad is",
+    "Exact allergens: the list here is a cautious reading of the ingredients",
+    "Photos of the three pizzas",
+    "Phone and address"
+  ]
+}
