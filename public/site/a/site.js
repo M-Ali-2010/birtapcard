@@ -113,6 +113,9 @@
   }
   ;[make, pick].forEach((f) => f && f.addEventListener('submit', (e) => { e.preventDefault(); ask('write', f.message()) }))
 
+  /* Живая картинка идёт, только пока её видно */
+  if (!calm && 'IntersectionObserver' in window) $$('video[data-live]').forEach((v) => new IntersectionObserver(([x]) => { if (!x.isIntersecting) return v.pause(); if (!v.src) v.src = v.dataset.live; v.play().catch(() => {}) }, { rootMargin: '60px' }).observe(v))
+
   /* Ролики */
   const cinema = $('#cinema'), video = $('video', cinema)
   $$('[data-film]').forEach((b) => b.addEventListener('click', () => { video.src = b.dataset.film; video.poster = $('img', b).src; cinema.showModal(); video.play().catch(() => {}) }))

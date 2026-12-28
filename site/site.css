@@ -16,6 +16,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
 ::selection{background:var(--ink);color:var(--mint)}
 [hidden]{display:none!important}
+.nb{white-space:nowrap}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:fixed;z-index:99;left:12px;top:12px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px}
 .wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
@@ -95,6 +96,17 @@ figcaption b{display:block;font-size:18px;font-weight:700}
  .obj--hibaby{--s:41cqw;--x:-1cqw;--y:54cqw}.obj--pdp{--s:43cqw;--x:60cqw;--y:55cqw}
  .waves i{width:30cqw;height:30cqw;left:-15cqw;top:-15cqw}
 }
+
+/* живая открытка */
+.gift{display:block;background:#04503f;color:#fff3da;text-decoration:none;overflow:hidden}
+.gift .wrap{display:grid;grid-template-columns:minmax(0,1fr) 43vw;align-items:center;padding-right:0}
+.gift__t{display:grid;gap:10px;justify-items:start;padding-block:26px;position:relative;z-index:1}
+.gift b{font:900 clamp(27px,7.6vw,64px)/.96 Geo;letter-spacing:-.036em;text-wrap:balance}
+.gift__t>span{font-size:16px;line-height:1.4;text-wrap:pretty}
+.gift .btn{font-style:normal;background:#ffc93d;color:#2b1500;margin-top:6px;min-height:50px;font-size:16px;padding-inline:17px;white-space:nowrap}
+.gift video{width:100%;height:100%;min-height:270px;object-fit:cover;object-position:50% 47%;align-self:stretch;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
+@media(hover:hover){.gift:hover .btn{background:#ffe08a}}
+@media(min-width:760px){.gift .wrap{grid-template-columns:minmax(0,1fr) min(440px,38vw);padding-right:var(--pad);gap:40px}.gift__t{gap:16px;padding-block:44px}.gift__t>span{font-size:20px;max-width:27em}.gift .btn{min-height:56px;font-size:18px;padding-inline:24px;margin-top:10px}.gift video{height:340px;-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}}
 
 /* разделы: картотека */
 .what{padding-top:clamp(56px,8vw,110px);scroll-margin-top:0}

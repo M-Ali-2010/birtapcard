@@ -6,6 +6,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { cards, scripts } from './card/build.mjs'
+import { words as greetings } from './card/content.mjs'
 import { company, languages, more, people } from './content.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -61,8 +63,8 @@ export const patterns = {
   arcs: `<svg class="pat" viewBox="0 0 856 540" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">${Array.from({ length: 15 }, (_, i) => `<circle cx="750" cy="30" r="${60 + i * 43}" stroke-width="${i % 3 ? 0.9 : 2.2}"/>`).join('')}</svg>`,
 }
 
-function head(t, { title = t.title, desc = t.desc, path = t.path, robots = '', extra = '', theme = '#00ddb1', og = 'og-' + t.lang + '.jpg' } = {}) {
-  const css = read('site.css').replace(/url\((geologica\.woff2|onest\.woff2|adras\.webp)\)/g, (_, f) => `url(${a(f)})`)
+function head(t, { title = t.title, desc = t.desc, path = t.path, robots = '', extra = '', theme = '#00ddb1', og = 'og-' + t.lang + '.jpg', css: sheet = 'site.css' } = {}) {
+  const css = read(sheet).replace(/url\(([\w-]+\.(?:woff2|webp))\)/g, (_, f) => `url(${a(f)})`)
   const min = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':')
   return `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${e(title)}</title><meta name="description" content="${e(desc)}">${robots}
@@ -102,6 +104,7 @@ function home(t) {
   </div>
 </header>
 
+${greetings[t.lang] ? `<a class="gift" href="${greetings[t.lang].path}"><span class="wrap"><span class="gift__t"><b>${greetings[t.lang].band[0]}</b><span>${greetings[t.lang].band[1]}</span><i class="btn">${greetings[t.lang].band[2]}</i></span><video muted loop playsinline preload="none" poster="${a('gift-ng-wait.webp')}" data-live="${a('gift-ng-wait.mp4')}" width="720" height="1280" aria-hidden="true" tabindex="-1"></video></span></a>` : ''}
 <main>
 <section class="what" id="catalog"><div class="wrap">
   <p class="chosen">${t.chosen[0]} <a href="#clients">Plov City, Qurutob.uz, Mant.uz, PDP EcoSystem</a> ${t.chosen[1]}.</p>
@@ -160,10 +163,10 @@ function home(t) {
 
 <section class="ch ch--goods" id="goods"><div class="wrap"><h2>${G.h}</h2><p class="big">${G.p}</p>${img('brands', 'Hi Baby, Picco')}<div class="goods__p">${phone('s-hibaby', 'Hi Baby, Picco')}</div><div class="goods__t"><p>${G.who}</p><ul class="ticks">${G.has.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></section>
 
-<section class="ch ch--sites" id="sites"><div class="wrap"><div class="lead"><h2>${W.h}</h2><p>${W.p}</p></div></div>
+<section class="ch ch--sites" id="sites"><div class="wrap"><div class="lead"><h2>${W.h.replace(/Telegram-\S+/, (x) => `<span class="nb">${x}</span>`)}</h2><p>${W.p}</p></div></div>
   <div class="shelf" tabindex="0" role="group" aria-label="${e(W.h)}">${W.works.map(([k, n, d, u]) => `<figure>${phone(k, n)}<figcaption><b>${n}</b>${d}${u ? `<a href="${u}"${u[0] === '/' ? '' : ' target="_blank" rel="noopener"'}>${W.open}${icon('open')}</a>` : ''}</figcaption></figure>`).join('')}</div>
   <div class="wrap duo"><div class="bot"><h3>${W.botH}</h3><p>${W.botP}</p><div class="chat"><b>BirTapCard</b><p>${W.bot[0]}<br><strong>47</strong> ${W.bot[1]}<br><strong>6</strong> ${W.bot[2]}<br>${W.bot[3]}: Oltintepa</p><small>${W.botNote}</small></div></div>
-    <div class="films"><h3>${W.filmH}</h3><p>${W.filmP}</p><div>${film('film-system', 'BirTapCard')}${film('film-qurutob', 'Qurutob.uz')}${film('film-plov', 'Plov City')}</div></div></div>
+    <div class="films"><h3>${W.filmH}</h3><p>${W.filmP}</p><div>${film(t.lang === 'uz' ? 'film-system-uz' : 'film-system', 'BirTapCard')}${film('film-qurutob', 'Qurutob.uz')}${film('film-plov', 'Plov City')}</div></div></div>
 </section>
 
 <section class="ch ch--des" id="design"><div class="wrap"><div class="lead"><h2>${D.h}</h2><p>${D.p}</p></div></div>${img('fan', D.h, 'loading="lazy" class="fan"')}
@@ -210,9 +213,11 @@ function personPage(p) {
 const vcard = (p) => ['BEGIN:VCARD', 'VERSION:3.0', `N;CHARSET=UTF-8:${p.name.en.split(' ').slice(-1)};${p.name.en.split(' ').slice(0, -1).join(' ')};;;`, `FN;CHARSET=UTF-8:${p.name.en}`, 'ORG:BirTapCard', `TITLE:${p.role.en}`, `TEL;TYPE=CELL:${p.tel}`, `URL:${ORIGIN}${p.page}`, `X-SOCIALPROFILE;TYPE=telegram:https://t.me/${p.tg}`, ...(p.ig ? [`X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/${p.ig}/`] : []), 'END:VCARD', ''].join('\r\n')
 
 writeFileSync(join(assets, 'site.js'), read('site.js'))
+for (const [name, text] of Object.entries(scripts)) writeFileSync(join(assets, name), text)
 for (const p of people) { writeFileSync(join(assets, p.id + '.vcf'), vcard(p)); writeFileSync(join(out, p.id + '.html'), personPage(p)) }
 for (const [k, t] of Object.entries(languages)) writeFileSync(join(out, k === 'ru' ? 'index.html' : k + '.html'), tidy(home(t)))
-const urls = [...Object.values(languages).map((l) => l.path), ...people.map((p) => p.page)]
+for (const [name, html] of Object.entries(cards({ a, e, head, icon, logo, people, sprite }))) writeFileSync(join(out, name), html)
+const urls = [...Object.values(languages).map((l) => l.path), ...Object.values(greetings).map((g) => g.path), ...people.map((p) => p.page)]
 writeFileSync(join(here, '../public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
 writeFileSync(join(here, '../public/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /dashboard\nDisallow: /admin\nDisallow: /api/\nDisallow: /login\nDisallow: /restaurant-admin\nDisallow: /r/\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 console.log('Готово:', Object.keys(languages).length, 'языка,', people.length, 'визитки')

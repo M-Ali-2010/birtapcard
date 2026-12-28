@@ -4,7 +4,9 @@ import type { NextConfig } from "next";
 const OUR_DOMAIN = { type: "host" as const, value: "(?:www\\.)?birtapcard\\.uz" };
 
 /** Каталог услуг: готовые страницы в public/site, их собирает site/build.mjs */
-const CATALOGUE = ["uz", "en", "ali", "alim"];
+const CATALOGUE = ["uz", "en", "ali", "alim", "otkritka", "tabrik"];
+/** Живые открытки: /otkritka/ng#…, имя и пожелание лежат в самой ссылке */
+const GREETINGS = "ng|dr|love|rahmat";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -12,6 +14,8 @@ const nextConfig: NextConfig = {
       { source: "/admin", destination: "/dashboard", permanent: false },
       // Старая презентация открывается по старому адресу, на домене её заменил каталог
       { source: "/info", has: [OUR_DOMAIN], destination: "/", permanent: false },
+      // Адрес открытки с опечаткой ведёт в конструктор, а не на страницу входа
+      ...["otkritka", "tabrik"].map((page) => ({ source: `/${page}/:style((?!(?:${GREETINGS})$)[^/]+)`, destination: `/${page}`, permanent: false })),
     ];
   },
   async rewrites() {
@@ -19,6 +23,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [{ source: "/", has: [OUR_DOMAIN], destination: "/site/index.html" }],
       afterFiles: [
         ...CATALOGUE.map((page) => ({ source: `/${page}`, destination: `/site/${page}.html` })),
+        ...["otkritka", "tabrik"].map((page) => ({ source: `/${page}/:style(${GREETINGS})`, destination: `/site/${page}-:style.html` })),
         // Презентация для клиентов лежит в public/info.html,
         // но открывается по короткому адресу /info
         { source: "/info", destination: "/info.html" },
