@@ -82,14 +82,16 @@ function home(t) {
   const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: 'BirTapCard', url: ORIGIN + '/', logo: ORIGIN + '/icon-512.png', description: t.desc, areaServed: 'UZ', sameAs: ['https://www.instagram.com/' + company.ig], founder: people.map((p) => ({ '@type': 'Person', name: p.name[t.lang], jobTitle: p.role[t.lang], telephone: p.tel })), contactPoint: people.map((p) => ({ '@type': 'ContactPoint', telephone: p.tel, contactType: 'sales', availableLanguage: ['ru', 'uz'] })) }
   const uzFirst = t.lang === 'ru' ? `<script>try{var l=localStorage.getItem('lang');if(!l&&/^uz/i.test(navigator.language)||l==='uz')location.replace('/uz'+location.search+location.hash)}catch(e){}</script>` : ''
   const objects = ['arch', 'qurutob', 'person', 'standart', 'hibaby', 'pdp']
-  const screens = { arch: 'm-plov', qurutob: 'm-qurutob', person: t.lang === 'ru' ? 'ali' : 'ali-' + t.lang, standart: 'r-mant', hibaby: 's-hibaby', pdp: 'l-pdp' }
+  // Живое меню снято на языке страницы: m-plov (узбекский), m-plov-ru, m-plov-en
+  const shot = (k) => (t.lang !== 'uz' && existsSync(join(assets, `${k}-${t.lang}.webp`)) ? `${k}-${t.lang}` : k)
+  const screens = { arch: shot('m-plov'), qurutob: shot('m-qurutob'), person: t.lang === 'ru' ? 'ali' : 'ali-' + t.lang, standart: 'r-mant', hibaby: 's-hibaby', pdp: 'l-pdp' }
   const R = t.restaurants, V = t.reviews, P = t.person, G = t.goods, W = t.sites, D = t.design, C = t.clients, S = t.services, Q = t.start, K = t.contacts, M = R.sim
   const chapters = ['restaurants', 'reviews', 'person', 'goods', 'sites', 'design', 'clients', 'services', 'contacts']
   const prices = [52000, 12000, 35000, 23000], dishPics = ['d-plov', 'd-somsa', 'd-mastava', 'd-kabob']
   const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ')
   const film = (id, name) => !existsSync(join(assets, id + '.mp4')) ? '' : `<button class="film" type="button" data-film="${a(id + '.mp4')}"><img src="${a(id + '.webp')}" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="film__p">${icon('play')}</span><span class="film__n">${name}</span><span class="sr">${W.play}</span></button>`
 
-  return `${head(t, { extra: alternates + uzFirst + `<link rel="preload" as="image" href="${a('m-qurutob.webp')}" fetchpriority="high">` })}
+  return `${head(t, { extra: alternates + uzFirst + `<link rel="preload" as="image" href="${a(shot('m-qurutob') + '.webp')}" fetchpriority="high">` })}
 <body class="home">${sprite}<a class="skip" href="#catalog">${t.skip}</a>
 <nav class="index" aria-label="${t.index}">${chapters.map((c) => `<a href="#${c}" class="t-${c}"><span>${t.tabs[c][0]}</span></a>`).join('')}</nav>
 
@@ -101,7 +103,7 @@ function home(t) {
     <div class="stage" id="stage"><div class="stage__in">
       ${objects.map((o) => `<button type="button" class="obj obj--${o}" data-scr="${a(screens[o] + '.webp')}" data-cap="${e(t.hero.obj[o])}" aria-label="${e(t.hero.obj[o])}">${img('obj-' + o, '', o === 'qurutob' || o === 'arch' || o === 'standart' ? 'fetchpriority="low"' : 'fetchpriority="low"')}</button>`).join('')}
       <div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="phone phone--hero"><span class="phone__scr"><img src="${a('m-qurutob.webp')}" width="520" height="1125" alt="" fetchpriority="high"></span></div>
+      <div class="phone phone--hero"><span class="phone__scr"><img src="${a(shot('m-qurutob') + '.webp')}" width="520" height="1125" alt="" fetchpriority="high"></span></div>
     </div><p class="stage__cap"><span aria-live="polite" data-cap-out>${t.hero.obj.qurutob}</span><small>${t.hero.hint}</small></p></div>
   </div>
 </header>
@@ -141,7 +143,7 @@ ${greetings[t.lang] ? `<a class="gift" href="${greetings[t.lang].path}"><span cl
   <p class="effect">${R.effect}</p>
   <div class="inside"><div><h3>${R.insideH}</h3><ul class="ticks">${R.inside.map((x) => `<li>${x}</li>`).join('')}</ul></div><figure>${img('photo-arch', R.photo)}<figcaption>${R.photo}</figcaption></figure></div>
   <h3>${R.menusH}</h3>
-  <div class="menus">${R.menus.map(([k, n, d]) => `<figure>${phone(k, n)}<figcaption><b>${n}</b>${d}</figcaption></figure>`).join('')}</div>
+  <div class="menus">${R.menus.map(([k, n, d]) => `<figure>${phone(shot(k), n)}<figcaption><b>${n}</b>${d}</figcaption></figure>`).join('')}</div>
 </div></section>
 
 <section class="ch ch--rev" id="reviews"><div class="wrap">

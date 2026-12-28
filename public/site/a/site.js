@@ -130,6 +130,8 @@
   const bar = $('.bar'), marks = $$('.index a')
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([x]) => { bar.hidden = x.isIntersecting }, { rootMargin: '-40% 0px 0px' }).observe($('.hero'))
+    /* В списке услуг внизу своя панель «Отправить», вторая только мешает */
+    if (pick) new IntersectionObserver(([x]) => document.documentElement.classList.toggle('is-picking', x.isIntersecting), { rootMargin: '0px 0px -84px' }).observe(pick)
     const io = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) marks.forEach((m) => m.classList.toggle('is-on', m.hash === '#' + x.target.id)) }), { rootMargin: '-49% 0px -50%' })
     marks.forEach((m) => { const s = $(m.hash); if (s) io.observe(s) })
   }

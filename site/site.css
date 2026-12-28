@@ -48,7 +48,7 @@ figcaption{margin-top:14px;font-size:15px;line-height:1.4}
 figcaption b{display:block;font-size:18px;font-weight:700}
 
 /* телефон */
-.phone{--w:100%;display:block;width:var(--w);aspect-ratio:390/844;container-type:inline-size;position:relative;border-radius:13.5%/6.24%;background:#05080b;padding:3%;box-shadow:inset 0 0 0 1px #33424a,0 34px 50px -26px rgb(2 12 20/.55)}
+.phone{--w:100%;display:block;width:var(--w);aspect-ratio:390/844;container-type:inline-size;position:relative;border-radius:13.5%/6.24%;background:#05080b;padding:calc(var(--w)*.03);box-shadow:inset 0 0 0 1px #33424a,0 34px 50px -26px rgb(2 12 20/.55)}
 .phone__scr{display:block;position:relative;height:100%;border-radius:11cqw;overflow:hidden;background:#0c1418}
 .phone__scr>img{width:100%;height:100%;object-fit:cover;object-position:top}
 
@@ -126,7 +126,7 @@ figcaption b{display:block;font-size:18px;font-weight:700}
 .file span{font-size:16px;line-height:1.35}
 :is(.file,.file>picture)>img,.file>.mini{position:absolute;right:-26px;top:-18px;width:210px;max-width:none;height:auto}
 .file .file__plov{width:210px;right:-74px;top:26px}
-.mini{display:flex;gap:8px;width:168px!important;right:-34px!important;top:26px!important;rotate:6deg}
+.mini{display:flex;gap:8px;width:168px!important;right:-34px!important;top:26px!important;rotate:6deg}.mini .phone{--w:calc(50% - 4px)}
 .t-restaurants{background:var(--saf)}.t-reviews{background:var(--blue);color:#fff}.t-person{background:var(--night);color:#fff}.t-goods{background:#e3151f;color:#fff}.t-sites{background:#fff}.t-design{background:#9be8d6}
 .files .t-design{border-radius:24px 24px 0 0}
 @media(hover:hover){.file:hover{transform:translateY(-14px)}}
@@ -364,7 +364,7 @@ main{overflow-x:clip}
 .bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:15px;text-decoration:none;font-weight:600;font-size:15px}
 .bar a:nth-child(2){background:var(--mint);color:var(--ink)}
 @media(min-width:900px){.bar{display:none!important}}
-@media(max-width:899px){.pickbar{bottom:calc(86px + env(safe-area-inset-bottom))}.end{padding-bottom:110px}}
+@media(max-width:899px){.pickbar{bottom:calc(12px + env(safe-area-inset-bottom))}.bar{transition:transform .35s var(--ease),opacity .2s}.is-picking .bar{transform:translateY(130%);opacity:0;pointer-events:none}.end{padding-bottom:110px}}
 dialog{border:0;padding:0;color:var(--ink);background:none;max-width:none;max-height:none}
 dialog::backdrop{background:rgb(2 10 16/.62);backdrop-filter:blur(5px)}
 #who{width:min(460px,calc(100vw - 24px));background:#fff;border-radius:26px;padding:22px;margin:auto}
