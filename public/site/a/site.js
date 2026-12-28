@@ -5,6 +5,10 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 40) : ms))
   $$('[data-lang]').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang) } catch {} a.hash = location.hash }))
 
+  /* Тяжёлое, чего не видно сразу, ждёт, пока откроется первый экран */
+  const loaded = () => { document.documentElement.classList.add('is-loaded'); $$('video[data-poster]').forEach((v) => { v.poster = v.dataset.poster }) }
+  document.readyState === 'complete' ? loaded() : addEventListener('load', loaded)
+
   /* Первый экран: телефон подносят к карточке, и открывается её настоящая страница */
   const stage = $('#stage'), phone = $('.phone--hero'), scr = $('.phone__scr', phone), waves = $('.waves'), cap = $('[data-cap-out]'), objs = $$('.obj')
   let busy = false, touched = false, seen = true, turn = 0

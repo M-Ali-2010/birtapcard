@@ -36,7 +36,9 @@ const sizes = JSON.parse(read('sizes.json'))
 const img = (name, alt = '', attrs = 'loading="lazy"') => {
   const [w, h] = sizes[name] ?? []
   if (!w) throw new Error('Нет размера картинки ' + name)
-  return `<img src="${a(name + '.webp')}" width="${w}" height="${h}" alt="${e(alt)}" decoding="async" ${attrs}>`
+  const tag = `<img src="${a(name + '.webp')}" width="${w}" height="${h}" alt="${e(alt)}" decoding="async" ${attrs}>`
+  // AVIF вдвое легче. Кто его не понимает, берёт WebP
+  return existsSync(join(assets, name + '.avif')) ? `<picture><source type="image/avif" srcset="${a(name + '.avif')}">${tag}</picture>` : tag
 }
 const icon = (id) => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`
 const phone = (name, alt, attrs) => `<span class="phone"><span class="phone__scr">${img(name, alt, attrs)}</span></span>`
@@ -104,7 +106,7 @@ function home(t) {
   </div>
 </header>
 
-${greetings[t.lang] ? `<a class="gift" href="${greetings[t.lang].path}"><span class="wrap"><span class="gift__t"><b>${greetings[t.lang].band[0]}</b><span>${greetings[t.lang].band[1]}</span><i class="btn">${greetings[t.lang].band[2]}</i></span><video muted loop playsinline preload="none" poster="${a('gift-ng-wait.webp')}" data-live="${a('gift-ng-wait.mp4')}" width="720" height="1280" aria-hidden="true" tabindex="-1"></video></span></a>` : ''}
+${greetings[t.lang] ? `<a class="gift" href="${greetings[t.lang].path}"><span class="wrap"><span class="gift__t"><b>${greetings[t.lang].band[0]}</b><span>${greetings[t.lang].band[1]}</span><i class="btn">${greetings[t.lang].band[2]}</i></span><video muted loop playsinline preload="none" data-poster="${a('gift-band.webp')}" data-live="${a('gift-ng-wait.mp4')}" width="720" height="1280" aria-hidden="true" tabindex="-1"></video></span></a>` : ''}
 <main>
 <section class="what" id="catalog"><div class="wrap">
   <p class="chosen">${t.chosen[0]} <a href="#clients">Plov City, Qurutob.uz, Mant.uz, PDP EcoSystem</a> ${t.chosen[1]}.</p>
