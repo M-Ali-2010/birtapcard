@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["icn1"],
+  "buildCommand": "npm run build || (sleep 5 && npm run build)",
   "crons": [
     {
       "path": "/api/cron/daily-report",
