@@ -389,3 +389,5 @@ dialog::backdrop{background:rgb(2 10 16/.62);backdrop-filter:blur(5px)}
 .me__save{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border-radius:18px;background:var(--fg);color:var(--bk,#0a0d0f);font-weight:700;font-size:18px;text-decoration:none;margin-top:14px}
 .me footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;font-size:15px}.me footer a{min-height:40px;display:grid;align-items:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Айфон в режиме энергосбережения рисует поверх видео свою кнопку: у нас её место занимает картинка */
+video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}

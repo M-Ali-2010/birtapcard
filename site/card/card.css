@@ -134,3 +134,5 @@ dialog .btn--copy{background:#00ddb1;color:#04121c}
 .m__top{position:relative;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+/* Айфон в режиме энергосбережения рисует поверх видео свою кнопку: у нас её место занимает картинка */
+video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
