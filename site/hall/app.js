@@ -7,7 +7,7 @@ let S, W, step = -1, tick = 0, ready = false
 
 /* ------------------------------------------------ звук */
 const Snd = (() => {
-  let ctx, master, room, low, voice, on = true, free = 0, src = null
+  let ctx, master, room, low, duck, voice, on = true, free = 0, src = null
   const buf = {}
   const get = async (k, url) => { if (buf[k]) return buf[k]; const b = await (await fetch(url)).arrayBuffer(); buf[k] = await new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); return buf[k] }
   const api = {
@@ -17,8 +17,8 @@ const Snd = (() => {
       const C = window.AudioContext || window.webkitAudioContext
       if (!C) return
       ctx = new C(); if (navigator.audioSession) navigator.audioSession.type = 'playback'
-      master = ctx.createGain(); master.gain.value = on ? 1 : 0; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 8; master.connect(lim).connect(ctx.destination)
-      room = ctx.createGain(); room.gain.value = 0; low = ctx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 6000; room.connect(low).connect(master)
+      master = ctx.createGain(); master.gain.value = on ? 1 : 0; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 8; const out = ctx.createGain(); out.gain.value = .86; master.connect(lim).connect(out).connect(ctx.destination)
+      room = ctx.createGain(); room.gain.value = 0; low = ctx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 6000; duck = ctx.createGain(); room.connect(low).connect(duck).connect(master)
       voice = ctx.createGain(); voice.gain.value = 1.5; voice.connect(master); ctx.resume()
       get('room', AUDIO.room).then((b) => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .06; s.loopEnd = b.duration - .06; s.connect(room); s.start(0, .1); room.gain.linearRampToValueAtTime(.55, ctx.currentTime + 3) }).catch(() => {})
       get(uz() ? 'uz' : 'ru', AUDIO[uz() ? 'uz' : 'ru']).catch(() => {})
@@ -34,6 +34,8 @@ const Snd = (() => {
       const k = uz() ? 'uz' : 'ru', ix = VOICE[k]
       let d = .34
       const at = parts.map((p) => { const o = [d, ...ix[p]]; d += ix[p][1] + .13; return o })
+      // пока зовут, зал звучит тише
+      if (ctx) { const T = ctx.currentTime, g = duck.gain; g.cancelScheduledValues(T); g.setTargetAtTime(.3, T, .07); g.setTargetAtTime(1, T + d + .1, .4) }
       if (ctx && ctx.state === 'running') get(k, AUDIO[k]).then((b) => { if (src) src.forEach((s) => { try { s.stop() } catch {} }); const T = ctx.currentTime; src = at.map(([w, o, l]) => { const s = ctx.createBufferSource(); s.buffer = b; s.connect(voice); s.start(T + Math.max(0, w - .34), Math.max(0, o - .02 + SHIFT), l + .06); return s }) }).catch(() => {})
       return d
     },
@@ -51,7 +53,7 @@ const low = () => innerHeight < 520 && !portrait()
 /** Где на экране свободно для зала: считаем по вёрстке без сдвигов появления */
 function measure() {
   const w = innerWidth, h = innerHeight, d = $('.dev.is-on'), right = $('.txt').offsetLeft + $('.txt').offsetWidth, dev = d && d.offsetWidth ? { x: d.offsetLeft, y: d.offsetTop - (low() ? 0 : d.offsetHeight / 2) } : null
-  if (portrait()) area = { x0: .01, x1: .99, y0: 52 / h, y1: Math.max(.26, ($('.dock').offsetTop + 10) / h) }
+  if (portrait()) area = { x0: .01, x1: .99, y0: (step === 6 ? 104 : 52) / h, y1: Math.max(.26, ($('.dock').offsetTop + 10) / h) }
   else if (low()) area = { x0: step % 6 ? (right + 10) / w : .335, x1: .99, y0: .06, y1: dev ? Math.max(.5, (dev.y - 4) / h) : .9 }
   else area = { x0: [.285, 0, 0, 0, 0, 0, clamp((w / h - 1.7) * .22, .03, .1), .5][step] || clamp((right + 24) / w, .2, .5), x1: dev ? (dev.x - 6) / w : 1, y0: step ? .05 : 0, y1: step ? .93 : .89 }
 }
@@ -159,20 +161,24 @@ const pins = {}, tags = [], says = []
 function overlay(c) {
   const box = $('#pins'), at = (el, p, dx = 0, dy = 0) => { const q = S.project(c, p); el.style.transform = `translate3d(${(q[0] + dx).toFixed(1)}px,${(q[1] + dy).toFixed(1)}px,0)`; return q }
   // стол зовёт
+  const put = []
   for (const n in D.live) { const k = D.live[n]; if (!kind(k) && !pins[n] && ['wait', 'ring'].includes(k.state)) { const e = document.createElement('div'); e.className = 'pin'; e.innerHTML = `<b>${n}</b><i></i>`; box.append(e); pins[n] = { e, k } } }
-  for (const n in pins) { const { e, k } = pins[n], off = !['wait', 'ring'].includes(k.state) || D.live[n] !== k; { const p = [TABLES[n][0], TABLES[n][1], 1.62]; at(e, p, portrait() ? clamp(S.project(c, p)[0], 46, S.w - 46) - S.project(c, p)[0] : 0) } const s = Math.floor(k.t); if (e.dataset.s !== String(s)) { e.dataset.s = s; $('i', e).textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` } if (off && !e.dataset.off) { e.dataset.off = 1; e.classList.add('is-off'); setTimeout(() => e.remove(), 300); delete pins[n] } }
-  // имена
+  for (const n in pins) { const { e, k } = pins[n], off = !['wait', 'ring'].includes(k.state) || D.live[n] !== k; { const p = [TABLES[n][0], TABLES[n][1], 1.62], q = S.project(c, p), x = portrait() ? clamp(q[0], 46, S.w - 46) : q[0]; at(e, p, x - q[0]); if (!off) put.push({ x, y: q[1], z: 76, h: 31 }) } const s = Math.floor(k.t); if (e.dataset.s !== String(s)) { e.dataset.s = s; $('i', e).textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` } if (off && !e.dataset.off) { e.dataset.off = 1; e.classList.add('is-off'); setTimeout(() => e.remove(), 300); delete pins[n] } }
+  // имена: если рядом тесно, одно поднимается над другим
   W.waiters.forEach((w, i) => {
-    const el = tags[i] ??= Object.assign(document.createElement('div'), { className: 'tag' }), mute = w.silent && w.state === 'hear' && W.t > w.call.end
-    let want = showTags === i || (showTags === true && (step !== 6 || w.state !== 'free'))
+    const el = tags[i] ??= Object.assign(document.createElement('div'), { className: 'tag', dy: 0 }), mute = w.silent && w.state === 'hear' && W.t > w.call.end, p = V3.add(w.top(), [0, 0, .07]), q = S.project(c, p)
+    const want = (showTags === i || (showTags === true && (step !== 6 || w.state !== 'free'))) && (portrait() || q[0] < area.x1 * S.w - 20)
     if (!el.parentNode) box.append(el)
-    if (want) { const q = at(el, V3.add(w.top(), [0, 0, .07]), 0, step === 6 && i % 2 && Math.hypot(w.at[0] - w.home[0], w.at[1] - w.home[1]) < 1.4 ? -24 : 0); if (q[0] > area.x1 * S.w - 20 && !portrait()) want = false }
     const txt = mute ? `${name(i)} ${t('silent')}` : name(i), key = want + txt + (w.state !== 'free')
-    if (el.dataset.k !== key) { el.dataset.k = key; el.textContent = txt; el.classList.toggle('is-on', !!want); el.classList.toggle('is-busy', w.state !== 'free') }
+    if (el.dataset.k !== key) { el.dataset.k = key; el.textContent = txt; if (want && !el.classList.contains('is-on')) el.dy = NaN; el.classList.toggle('is-on', want); el.classList.toggle('is-busy', w.state !== 'free'); el.z = el.offsetWidth }
+    if (!want) { el.dy = 0; at(el, p); return }
+    let y = q[1]
+    for (let k = 0; k < 3; k++) for (const r of put) if (Math.abs(q[0] - r.x) < (el.z + r.z) / 2 + 4 && y > r.y - r.h - 2 && y - 29 < r.y + 2) y = r.y - r.h - 3
+    put.push({ x: q[0], y, z: el.z, h: 29 }); el.dy = el.dy === el.dy ? el.dy + (y - q[1] - el.dy) * .2 : y - q[1]; at(el, p, 0, el.dy)
   })
   // слова у уха
   for (const n in D.live) { const k = D.live[n]; if (k.state === 'ring' && W.t > k.say - .25 && !says.some((s) => s.k === k && s.try === k.tries)) { const e = document.createElement('div'); e.className = 'say' + (kind(k) ? ' say--k' : ''); e.innerHTML = `<span class="wave"><i></i><i></i><i></i><i></i></span><span>${line(k)}</span>`; box.append(e); let p = null; if (near) { p = document.createElement('div'); p.className = 'ping'; p.innerHTML = '<i></i><i></i><i></i>'; box.append(p) } says.push({ e, k, try: k.tries, w: k.w, p }) } }
-  for (let i = says.length - 1; i >= 0; i--) { const s = says[i], off = s.k.state !== 'ring' || s.k.tries !== s.try || D.live[s.k.n] !== s.k; { const p = V3.add(s.w.top(), [0, 0, .07]), q = S.project(c, p), a = Math.max(area.x0, .004) * S.w + (s.z ??= s.e.offsetWidth / 2) + 6, b = area.x1 * S.w - s.z - 10; at(s.e, p, clamp(q[0], Math.min(a, b), b) - q[0], near ? 0 : showTags === true ? -38 : -2) } if (s.p) at(s.p, s.w.ear()); s.e.classList.toggle('say--near', near); s.e.classList.toggle('is-quiet', W.t > s.k.end); s.p?.classList.toggle('is-quiet', W.t > s.k.end); if (off) { s.e.classList.add('is-off'); const e = s.e; s.p?.remove(); setTimeout(() => e.remove(), 300); says.splice(i, 1) } }
+  for (let i = says.length - 1; i >= 0; i--) { const s = says[i], off = s.k.state !== 'ring' || s.k.tries !== s.try || D.live[s.k.n] !== s.k; { const p = V3.add(s.w.top(), [0, 0, .07]), q = S.project(c, p), a = Math.max(area.x0, .004) * S.w + (s.z ??= s.e.offsetWidth / 2) + 6, b = area.x1 * S.w - s.z - 10, x = clamp(q[0], Math.min(a, b), b), h = near ? 54 : 42; let y = q[1] + (near ? 0 : showTags === true ? -38 : -2); for (let k = 0; k < 3; k++) for (const r of put) if (Math.abs(x - r.x) < s.z + r.z / 2 + 4 && y > r.y - r.h - 4 && y - h < r.y + 4) y = r.y - r.h - 6; y = Math.max(y, h + (portrait() ? 58 : 8)); s.dy = s.dy === undefined ? y - q[1] : s.dy + (y - q[1] - s.dy) * .25; at(s.e, p, x - q[0], s.dy); put.push({ x, y, z: s.z * 2, h }) } if (s.p) at(s.p, s.w.ear()); s.e.classList.toggle('say--near', near); s.e.classList.toggle('is-quiet', W.t > s.k.end); s.p?.classList.toggle('is-quiet', W.t > s.k.end); if (off) { s.e.classList.add('is-off'); const e = s.e; s.p?.remove(); setTimeout(() => e.remove(), 300); says.splice(i, 1) } }
   const c14 = D.live[14]
   if (step === 1) { const s = c14 ? Math.floor(c14.state === 'here' ? c14.end_ ??= c14.t : c14.t) : 0, x = `0:${String(s).padStart(2, '0')}`; if ($('#w14').textContent !== x) $('#w14').textContent = x; $('#wait').classList.toggle('is-quiet', c14?.state === 'here') }
   // телефон в кармане
@@ -259,7 +265,7 @@ const STEPS = [
     }
     hooks.add(f); clearStep.push(() => hooks.delete(f))
   } },
-  { shot: () => ({ at: [-4.05, 1.75, .78], az: 9, el: 19, w: portrait() ? 5.4 : 5.0, h: 3.5 }), enter() {
+  { shot: () => (portrait() ? { at: [-4.1, 1.75, 1.6], az: 7, el: 19, w: 5.6, h: 4.4 } : { at: [-4.05, 1.75, .78], az: 9, el: 19, w: 5.0, h: 3.5 }), enter() {
     dev('queue'); showTags = true; settle(); queue(true)
     const list = [[8, 'call'], [5, 'call', { silent: [1] }], [3, 'water'], [7, 'call'], [9, 'bill'], [13, 'call']]
     let i = 0
@@ -372,15 +378,17 @@ const LEVELS = [{ dpr: 2, reflect: true, taps: 12, sh: 2048 }, { dpr: 1.5, refle
 let level = touch ? 1 : 0, slow = 0, seen = 0
 function size() { const q = LEVELS[level]; S.reflect = q.reflect; S.shadow = q.sh; S.quality(q.taps); S.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, q.dpr)) }
 
+/** Связь моргнула: пробуем ещё два раза и только потом говорим об этом */
+const again = async (f, n = 3) => { for (let i = 1; ; i++) try { return await f() } catch (e) { if (i >= n) { e.net = true; throw e } await new Promise((r) => setTimeout(r, i * 1500)) } }
 async function start() {
   const bar = $('#load i'), stepBar = (v) => { bar.style.transform = `scaleX(${v})` }
   S = createStage($('#c'))
   if (!S) { root.classList.add('no-gl', 'is-ready'); return }
   const pics = { marble: 'marble', wood: 'wood', granite: 'granite', paper: 'paper', atlas: 'atlas', floorSky: 'floorSky', floorSun: 'floorSun' }
   let done = 0
-  const imgs = Object.keys(pics).map((k) => loadImage(FILES[k]).then((i) => { done += .05; stepBar(done + part); return [k, i] }))
+  const imgs = Object.keys(pics).map((k) => again(() => loadImage(FILES[k])).then((i) => { done += .05; stepBar(done + part); return [k, i] }))
   let part = 0
-  const raw = await unzip(await fetchBytes(FILES.hall, (n) => { part = Math.min(1, n / FILES.size) * .6; stepBar(done + part) }))
+  const raw = await unzip(await again(() => fetchBytes(FILES.hall, (n) => { part = Math.min(1, n / FILES.size) * .6; stepBar(done + part) })))
   const pack = unpack(raw)
   for (const [k, i] of await Promise.all(imgs)) S.tex[k] = S.picture(i, { wrap: !/floor|atlas/.test(k), mips: !/floor/.test(k), flip: k === 'atlas' })
   hang(pack); S.load(pack); await document.fonts?.load('700 44px Onest').catch(() => {}); drawWall(false)
@@ -417,7 +425,8 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.lang) { lang(b.dataset.lang); try { const u = new URL(location.href); u.search = b.dataset.lang === 'uz' ? '?uz' : ''; history.replaceState(null, '', u) } catch {} }
   else if (b.id === 'full') full(); else if (b.id === 'snd') sound()
   else if (b.dataset.do === 'press') STEPS[step].press?.()
+  else if (b.dataset.do === 'reload') location.reload()
   else if (b.dataset.rev) rev(b.dataset.rev, true)
   else if (b.id === 'rush') { D.rush = !D.rush; D.nextCall = .1; root.classList.add('is-done'); owner() }
 })
-start().catch((e) => { console.error(e); root.classList.add('no-gl', 'is-ready') })
+start().catch((e) => { console.error(e); root.classList.add(e.net ? 'no-net' : 'no-gl', 'is-ready') })

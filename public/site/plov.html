@@ -247,10 +247,10 @@ h2{font-size:clamp(28px,min(3.15vw,6vh),58px);line-height:1.08;font-weight:700;l
 .tk--1 button,.tk--1 p{grid-column:2;grid-row:1/3;margin:0;height:60px;font-size:17px}
 .card{background:none;padding:0}
 .card h3,.card small,#ol,#ow{display:none}
-#q{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#q li{height:46px;padding:0 6px 0 14px;border:0;border-radius:13px;background:#0000000d;font-size:16px}
-#q li span{font-size:14px}
-#q [data-st=first] span,#q [data-st=busy] span{padding:5px 10px}
+#q{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#q li{height:46px;padding:0 5px 0 11px;gap:4px;border:0;border-radius:13px;background:#0000000d;font-size:15px}
+#q li span{font-size:12.5px;white-space:nowrap}
+#q [data-st=first] span,#q [data-st=busy] span{padding:5px 7px}
 .line{height:48px;margin-top:10px}
 #owner .card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .nums{margin:0;gap:16px;font-size:13px;grid-template-columns:auto auto;line-height:1.15}
@@ -296,7 +296,6 @@ h2,[data-step="6"] h2{font-size:min(7.3vw,46px);white-space:normal}
 .two li{font-size:16px;margin-top:7px}
 .price b{font-size:30px}
 .txt .who{flex-direction:column}
-.nogl{top:120px;left:20px;right:20px;bottom:auto}
 }
 @media (max-height:519px) and (min-aspect-ratio:21/20){
 .bar{padding-top:6px}
@@ -316,12 +315,44 @@ h2,[data-step="6"] h2{font-size:min(3.3vw,7.6vh);white-space:normal}
 .price b{font-size:22px}
 [data-step="7"] .txt{max-height:calc(100vh - 110px);overflow:auto;pointer-events:auto}
 }
+@media (max-aspect-ratio:21/20) and (max-height:610px){
+h1{font-size:8.4vw}
+h2,[data-step="6"] h2{font-size:6.4vw}
+.txt p,[data-step="6"] .txt p{margin-top:6px;font-size:3.8vw;line-height:1.32}
+.cta{margin-top:12px;gap:12px}
+.cta .pill{font-size:16px;padding:0 10px}
+.dev{margin-top:10px}
+.nav{padding-top:6px}
+.seg button{height:22px}
+.seg button::after{top:9px}
+.nav__b .pill,.nav__b .link,.cta .pill{min-height:46px}
+.ear{height:24px;margin:0}
+.scr{height:74px}
+.gold{height:46px}
+[data-step="5"] .scr{height:108px}
+.tog{margin-top:8px}
+#q{gap:6px}
+#q li{height:36px;font-size:14px}
+#q li span{font-size:12px}
+.line{height:40px;margin-top:8px}
+#rush{height:48px}
+[data-step="7"] .txt{max-height:calc(100svh - 210px)}
+}
 #load{position:absolute;z-index:9;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--soft);transition:opacity .5s .15s,visibility 0s .7s}
 #load div{width:180px;height:3px;border-radius:3px;background:#0000001a;overflow:hidden}
 #load div i{display:block;height:100%;background:#000;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
 .is-ready #load{opacity:0;visibility:hidden}
 .nogl{display:none}
-.no-gl .nogl{display:block;position:absolute;z-index:2;right:var(--pad);bottom:110px;max-width:360px;color:var(--soft)}
+.no-gl .nogl--3d,.no-net .nogl--net{display:block;position:absolute;z-index:4;right:var(--pad);bottom:clamp(40px,8vh,90px);max-width:360px;color:var(--soft)}
+.nogl--net .pill{margin-top:14px}
+.no-gl .cta,.no-gl .nav,.no-gl #snd,.no-net .cta,.no-net .nav,.no-net #snd{display:none}
+.no-gl #c{background:url(/site/a/ph-still.webp?v=8254a1ee) 100% 40%/66vw auto no-repeat}
+@media (max-aspect-ratio:21/20){
+.no-gl .nogl--3d,.no-net .nogl--net{position:fixed;left:20px;right:20px;bottom:24px;max-width:none}
+.no-gl .dock{padding-bottom:116px}
+.no-net .dock{padding-bottom:156px}
+.no-gl #c{background-position:50% 76px;background-size:100% auto}
+}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style><script>if(/[?&]uz\b/.test(location.search))document.documentElement.lang='uz'</script></head>
 <body><canvas id="c" aria-hidden="true"></canvas><div id="pins" aria-hidden="true"></div>
@@ -344,7 +375,7 @@ h2,[data-step="6"] h2{font-size:min(3.3vw,7.6vh);white-space:normal}
 <article class="tk tk--1"><header><b><span lang="ru">Стол 16</span><span lang="uz">16-stol</span></b><span>6 <span lang="ru">мин</span><span lang="uz">daq</span></span></header><ul><li><i>2</i><span lang="ru">Чайханский плов</span><span lang="uz">Choyxona oshi</span></li><li><i>1</i><span lang="ru">Ачик-чучук</span><span lang="uz">Achchiq-chuchuk</span></li></ul><button type="button" data-do="press"><span lang="ru">Готово</span><span lang="uz">Tayyor</span></button><p role="status"><span class="k-c"><span lang="ru">Зовём официанта</span><span lang="uz">Ofitsiantni chaqiryapmiz</span></span><span class="k-w" id="kw"></span><span class="k-d"><span lang="ru">На столе</span><span lang="uz">Stolda</span></span></p></article>
 <div><article class="tk "><header><b><span lang="ru">Стол 9</span><span lang="uz">9-stol</span></b><span>4 <span lang="ru">мин</span><span lang="uz">daq</span></span></header><ul><li><i>3</i><span lang="ru">Самаркандский плов</span><span lang="uz">Samarqand oshi</span></li><li><i>1</i><span lang="ru">Чайник чая</span><span lang="uz">Bir choynak choy</span></li></ul></article><article class="tk "><header><b><span lang="ru">Стол 5</span><span lang="uz">5-stol</span></b><span>2 <span lang="ru">мин</span><span lang="uz">daq</span></span></header><ul><li><i>4</i><span lang="ru">Самса с мясом</span><span lang="uz">Go‘shtli somsa</span></li></ul></article></div></div></div></div></section><section class="dev dev--q" id="queue"><div class="card"><h3><span lang="ru">Очередь официантов</span><span lang="uz">Ofitsiantlar navbati</span></h3><ol id="q"></ol><button type="button" class="line" data-do="press"><span lang="ru">Позвать ещё раз</span><span lang="uz">Yana chaqirish</span></button></div></section><section class="dev dev--ow" id="owner"><div class="card"><h3><span lang="ru">Экран владельца</span><span lang="uz">Egasining ekrani</span></h3><div class="nums"><p><b id="on">0</b><span lang="ru">вызовов</span><span lang="uz">chaqiruv</span></p><p><b id="oa">–</b><span lang="ru">в среднем до ответа</span><span lang="uz">javobgacha o‘rtacha</span></p></div><ul id="ol"></ul><p id="ow" role="status"></p><button type="button" id="rush" aria-pressed="false"><span lang="ru">Час пик</span><span lang="uz">Tig‘iz payt</span><i aria-hidden="true"></i></button><small><span lang="ru">Цифры этого показа</span><span lang="uz">Shu ko‘rsatuvdagi raqamlar</span></small></div></section></div>
 <nav class="nav" aria-label="Шаги показа"><ol class="seg"><li><button type="button" data-go="0"><span class="vh"><span lang="ru">Гость нажал.<br>Официант услышал.</span><span lang="uz">Mehmon bosdi.<br>Ofitsiant eshitdi.</span></span></button></li><li><button type="button" data-go="1"><span class="vh"><span lang="ru">Руки заняты, в телефон смотреть некогда</span><span lang="uz">Qo‘l band, telefonga vaqt yo‘q</span></span></button></li><li><button type="button" data-go="2"><span class="vh"><span lang="ru">Вызов приходит голосом в ухо</span><span lang="uz">Chaqiruv quloqqa ovoz bilan keladi</span></span></button></li><li><button type="button" data-go="3"><span class="vh"><span lang="ru">Кухня зовёт так же</span><span lang="uz">Oshxona ham xuddi shunday chaqiradi</span></span></button></li><li><button type="button" data-go="4"><span class="vh"><span lang="ru">Кого звать, решает система</span><span lang="uz">Kimni chaqirishni tizim hal qiladi</span></span></button></li><li><button type="button" data-go="5"><span class="vh"><span lang="ru">Отзывы прямо в меню</span><span lang="uz">Sharhlar menyuning o‘zida</span></span></button></li><li><button type="button" data-go="6"><span class="vh"><span lang="ru">Попробуйте сами</span><span lang="uz">O‘zingiz sinab ko‘ring</span></span></button></li><li><button type="button" data-go="7"><span class="vh"><span lang="ru">Что уже работает и что сделаем для вас</span><span lang="uz">Nima hozir ishlayapti va sizga nima qilamiz</span></span></button></li></ol><div class="nav__b"><button type="button" class="link" data-go="-"><span lang="ru">Назад</span><span lang="uz">Orqaga</span></button><button type="button" class="pill" data-go="+"><span lang="ru">Дальше</span><span lang="uz">Keyingisi</span></button><a class="pill live" href="https://www.birtapcard.uz/restaurant/plov-city/table/1" target="_blank" rel="noopener"><span lang="ru">Открыть ваше меню</span><span lang="uz">Menyungizni ochish</span></a></div><p class="ear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg><span lang="ru">Включите звук: официантов зовут голосом</span><span lang="uz">Ovozni yoqing: ofitsiantlar ovoz bilan chaqiriladi</span></p></nav></main>
-<div id="load" role="status"><img src="/site/a/ph-mark.webp?v=39e86573" width="64" height="64" alt="" decoding="async" ><p><span lang="ru">Открываем зал</span><span lang="uz">Zal ochilyapti</span></p><div><i></i></div></div><p class="nogl"><span lang="ru">Этот браузер не показывает объёмный зал. Откройте страницу в свежем Chrome или Safari.</span><span lang="uz">Bu brauzer hajmli zalni ko‘rsatmaydi. Sahifani yangi Chrome yoki Safari’da oching.</span></p>
+<div id="load" role="status"><img src="/site/a/ph-mark.webp?v=39e86573" width="64" height="64" alt="" decoding="async" ><p><span lang="ru">Открываем зал</span><span lang="uz">Zal ochilyapti</span></p><div><i></i></div></div><p class="nogl nogl--3d"><span lang="ru">Этот браузер не показывает объёмный зал. Откройте страницу в свежем Chrome или Safari.</span><span lang="uz">Bu brauzer hajmli zalni ko‘rsatmaydi. Sahifani yangi Chrome yoki Safari’da oching.</span></p><div class="nogl nogl--net"><p><span lang="ru">Зал не загрузился. Проверьте интернет.</span><span lang="uz">Zal yuklanmadi. Internetni tekshiring.</span></p><button type="button" class="pill" data-do="reload"><span lang="ru">Обновить</span><span lang="uz">Yangilash</span></button></div>
 <script>// This file is part of meshoptimizer library and is distributed under the terms of MIT License.
 // Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
 
@@ -1577,7 +1608,7 @@ let S, W, step = -1, tick = 0, ready = false
 
 /* ------------------------------------------------ звук */
 const Snd = (() => {
-  let ctx, master, room, low, voice, on = true, free = 0, src = null
+  let ctx, master, room, low, duck, voice, on = true, free = 0, src = null
   const buf = {}
   const get = async (k, url) => { if (buf[k]) return buf[k]; const b = await (await fetch(url)).arrayBuffer(); buf[k] = await new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); return buf[k] }
   const api = {
@@ -1587,8 +1618,8 @@ const Snd = (() => {
       const C = window.AudioContext || window.webkitAudioContext
       if (!C) return
       ctx = new C(); if (navigator.audioSession) navigator.audioSession.type = 'playback'
-      master = ctx.createGain(); master.gain.value = on ? 1 : 0; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 8; master.connect(lim).connect(ctx.destination)
-      room = ctx.createGain(); room.gain.value = 0; low = ctx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 6000; room.connect(low).connect(master)
+      master = ctx.createGain(); master.gain.value = on ? 1 : 0; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 8; const out = ctx.createGain(); out.gain.value = .86; master.connect(lim).connect(out).connect(ctx.destination)
+      room = ctx.createGain(); room.gain.value = 0; low = ctx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 6000; duck = ctx.createGain(); room.connect(low).connect(duck).connect(master)
       voice = ctx.createGain(); voice.gain.value = 1.5; voice.connect(master); ctx.resume()
       get('room', AUDIO.room).then((b) => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .06; s.loopEnd = b.duration - .06; s.connect(room); s.start(0, .1); room.gain.linearRampToValueAtTime(.55, ctx.currentTime + 3) }).catch(() => {})
       get(uz() ? 'uz' : 'ru', AUDIO[uz() ? 'uz' : 'ru']).catch(() => {})
@@ -1604,6 +1635,8 @@ const Snd = (() => {
       const k = uz() ? 'uz' : 'ru', ix = VOICE[k]
       let d = .34
       const at = parts.map((p) => { const o = [d, ...ix[p]]; d += ix[p][1] + .13; return o })
+      // пока зовут, зал звучит тише
+      if (ctx) { const T = ctx.currentTime, g = duck.gain; g.cancelScheduledValues(T); g.setTargetAtTime(.3, T, .07); g.setTargetAtTime(1, T + d + .1, .4) }
       if (ctx && ctx.state === 'running') get(k, AUDIO[k]).then((b) => { if (src) src.forEach((s) => { try { s.stop() } catch {} }); const T = ctx.currentTime; src = at.map(([w, o, l]) => { const s = ctx.createBufferSource(); s.buffer = b; s.connect(voice); s.start(T + Math.max(0, w - .34), Math.max(0, o - .02 + SHIFT), l + .06); return s }) }).catch(() => {})
       return d
     },
@@ -1621,7 +1654,7 @@ const low = () => innerHeight < 520 && !portrait()
 /** Где на экране свободно для зала: считаем по вёрстке без сдвигов появления */
 function measure() {
   const w = innerWidth, h = innerHeight, d = $('.dev.is-on'), right = $('.txt').offsetLeft + $('.txt').offsetWidth, dev = d && d.offsetWidth ? { x: d.offsetLeft, y: d.offsetTop - (low() ? 0 : d.offsetHeight / 2) } : null
-  if (portrait()) area = { x0: .01, x1: .99, y0: 52 / h, y1: Math.max(.26, ($('.dock').offsetTop + 10) / h) }
+  if (portrait()) area = { x0: .01, x1: .99, y0: (step === 6 ? 104 : 52) / h, y1: Math.max(.26, ($('.dock').offsetTop + 10) / h) }
   else if (low()) area = { x0: step % 6 ? (right + 10) / w : .335, x1: .99, y0: .06, y1: dev ? Math.max(.5, (dev.y - 4) / h) : .9 }
   else area = { x0: [.285, 0, 0, 0, 0, 0, clamp((w / h - 1.7) * .22, .03, .1), .5][step] || clamp((right + 24) / w, .2, .5), x1: dev ? (dev.x - 6) / w : 1, y0: step ? .05 : 0, y1: step ? .93 : .89 }
 }
@@ -1729,20 +1762,24 @@ const pins = {}, tags = [], says = []
 function overlay(c) {
   const box = $('#pins'), at = (el, p, dx = 0, dy = 0) => { const q = S.project(c, p); el.style.transform = `translate3d(${(q[0] + dx).toFixed(1)}px,${(q[1] + dy).toFixed(1)}px,0)`; return q }
   // стол зовёт
+  const put = []
   for (const n in D.live) { const k = D.live[n]; if (!kind(k) && !pins[n] && ['wait', 'ring'].includes(k.state)) { const e = document.createElement('div'); e.className = 'pin'; e.innerHTML = `<b>${n}</b><i></i>`; box.append(e); pins[n] = { e, k } } }
-  for (const n in pins) { const { e, k } = pins[n], off = !['wait', 'ring'].includes(k.state) || D.live[n] !== k; { const p = [TABLES[n][0], TABLES[n][1], 1.62]; at(e, p, portrait() ? clamp(S.project(c, p)[0], 46, S.w - 46) - S.project(c, p)[0] : 0) } const s = Math.floor(k.t); if (e.dataset.s !== String(s)) { e.dataset.s = s; $('i', e).textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` } if (off && !e.dataset.off) { e.dataset.off = 1; e.classList.add('is-off'); setTimeout(() => e.remove(), 300); delete pins[n] } }
-  // имена
+  for (const n in pins) { const { e, k } = pins[n], off = !['wait', 'ring'].includes(k.state) || D.live[n] !== k; { const p = [TABLES[n][0], TABLES[n][1], 1.62], q = S.project(c, p), x = portrait() ? clamp(q[0], 46, S.w - 46) : q[0]; at(e, p, x - q[0]); if (!off) put.push({ x, y: q[1], z: 76, h: 31 }) } const s = Math.floor(k.t); if (e.dataset.s !== String(s)) { e.dataset.s = s; $('i', e).textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` } if (off && !e.dataset.off) { e.dataset.off = 1; e.classList.add('is-off'); setTimeout(() => e.remove(), 300); delete pins[n] } }
+  // имена: если рядом тесно, одно поднимается над другим
   W.waiters.forEach((w, i) => {
-    const el = tags[i] ??= Object.assign(document.createElement('div'), { className: 'tag' }), mute = w.silent && w.state === 'hear' && W.t > w.call.end
-    let want = showTags === i || (showTags === true && (step !== 6 || w.state !== 'free'))
+    const el = tags[i] ??= Object.assign(document.createElement('div'), { className: 'tag', dy: 0 }), mute = w.silent && w.state === 'hear' && W.t > w.call.end, p = V3.add(w.top(), [0, 0, .07]), q = S.project(c, p)
+    const want = (showTags === i || (showTags === true && (step !== 6 || w.state !== 'free'))) && (portrait() || q[0] < area.x1 * S.w - 20)
     if (!el.parentNode) box.append(el)
-    if (want) { const q = at(el, V3.add(w.top(), [0, 0, .07]), 0, step === 6 && i % 2 && Math.hypot(w.at[0] - w.home[0], w.at[1] - w.home[1]) < 1.4 ? -24 : 0); if (q[0] > area.x1 * S.w - 20 && !portrait()) want = false }
     const txt = mute ? `${name(i)} ${t('silent')}` : name(i), key = want + txt + (w.state !== 'free')
-    if (el.dataset.k !== key) { el.dataset.k = key; el.textContent = txt; el.classList.toggle('is-on', !!want); el.classList.toggle('is-busy', w.state !== 'free') }
+    if (el.dataset.k !== key) { el.dataset.k = key; el.textContent = txt; if (want && !el.classList.contains('is-on')) el.dy = NaN; el.classList.toggle('is-on', want); el.classList.toggle('is-busy', w.state !== 'free'); el.z = el.offsetWidth }
+    if (!want) { el.dy = 0; at(el, p); return }
+    let y = q[1]
+    for (let k = 0; k < 3; k++) for (const r of put) if (Math.abs(q[0] - r.x) < (el.z + r.z) / 2 + 4 && y > r.y - r.h - 2 && y - 29 < r.y + 2) y = r.y - r.h - 3
+    put.push({ x: q[0], y, z: el.z, h: 29 }); el.dy = el.dy === el.dy ? el.dy + (y - q[1] - el.dy) * .2 : y - q[1]; at(el, p, 0, el.dy)
   })
   // слова у уха
   for (const n in D.live) { const k = D.live[n]; if (k.state === 'ring' && W.t > k.say - .25 && !says.some((s) => s.k === k && s.try === k.tries)) { const e = document.createElement('div'); e.className = 'say' + (kind(k) ? ' say--k' : ''); e.innerHTML = `<span class="wave"><i></i><i></i><i></i><i></i></span><span>${line(k)}</span>`; box.append(e); let p = null; if (near) { p = document.createElement('div'); p.className = 'ping'; p.innerHTML = '<i></i><i></i><i></i>'; box.append(p) } says.push({ e, k, try: k.tries, w: k.w, p }) } }
-  for (let i = says.length - 1; i >= 0; i--) { const s = says[i], off = s.k.state !== 'ring' || s.k.tries !== s.try || D.live[s.k.n] !== s.k; { const p = V3.add(s.w.top(), [0, 0, .07]), q = S.project(c, p), a = Math.max(area.x0, .004) * S.w + (s.z ??= s.e.offsetWidth / 2) + 6, b = area.x1 * S.w - s.z - 10; at(s.e, p, clamp(q[0], Math.min(a, b), b) - q[0], near ? 0 : showTags === true ? -38 : -2) } if (s.p) at(s.p, s.w.ear()); s.e.classList.toggle('say--near', near); s.e.classList.toggle('is-quiet', W.t > s.k.end); s.p?.classList.toggle('is-quiet', W.t > s.k.end); if (off) { s.e.classList.add('is-off'); const e = s.e; s.p?.remove(); setTimeout(() => e.remove(), 300); says.splice(i, 1) } }
+  for (let i = says.length - 1; i >= 0; i--) { const s = says[i], off = s.k.state !== 'ring' || s.k.tries !== s.try || D.live[s.k.n] !== s.k; { const p = V3.add(s.w.top(), [0, 0, .07]), q = S.project(c, p), a = Math.max(area.x0, .004) * S.w + (s.z ??= s.e.offsetWidth / 2) + 6, b = area.x1 * S.w - s.z - 10, x = clamp(q[0], Math.min(a, b), b), h = near ? 54 : 42; let y = q[1] + (near ? 0 : showTags === true ? -38 : -2); for (let k = 0; k < 3; k++) for (const r of put) if (Math.abs(x - r.x) < s.z + r.z / 2 + 4 && y > r.y - r.h - 4 && y - h < r.y + 4) y = r.y - r.h - 6; y = Math.max(y, h + (portrait() ? 58 : 8)); s.dy = s.dy === undefined ? y - q[1] : s.dy + (y - q[1] - s.dy) * .25; at(s.e, p, x - q[0], s.dy); put.push({ x, y, z: s.z * 2, h }) } if (s.p) at(s.p, s.w.ear()); s.e.classList.toggle('say--near', near); s.e.classList.toggle('is-quiet', W.t > s.k.end); s.p?.classList.toggle('is-quiet', W.t > s.k.end); if (off) { s.e.classList.add('is-off'); const e = s.e; s.p?.remove(); setTimeout(() => e.remove(), 300); says.splice(i, 1) } }
   const c14 = D.live[14]
   if (step === 1) { const s = c14 ? Math.floor(c14.state === 'here' ? c14.end_ ??= c14.t : c14.t) : 0, x = `0:${String(s).padStart(2, '0')}`; if ($('#w14').textContent !== x) $('#w14').textContent = x; $('#wait').classList.toggle('is-quiet', c14?.state === 'here') }
   // телефон в кармане
@@ -1829,7 +1866,7 @@ const STEPS = [
     }
     hooks.add(f); clearStep.push(() => hooks.delete(f))
   } },
-  { shot: () => ({ at: [-4.05, 1.75, .78], az: 9, el: 19, w: portrait() ? 5.4 : 5.0, h: 3.5 }), enter() {
+  { shot: () => (portrait() ? { at: [-4.1, 1.75, 1.6], az: 7, el: 19, w: 5.6, h: 4.4 } : { at: [-4.05, 1.75, .78], az: 9, el: 19, w: 5.0, h: 3.5 }), enter() {
     dev('queue'); showTags = true; settle(); queue(true)
     const list = [[8, 'call'], [5, 'call', { silent: [1] }], [3, 'water'], [7, 'call'], [9, 'bill'], [13, 'call']]
     let i = 0
@@ -1942,15 +1979,17 @@ const LEVELS = [{ dpr: 2, reflect: true, taps: 12, sh: 2048 }, { dpr: 1.5, refle
 let level = touch ? 1 : 0, slow = 0, seen = 0
 function size() { const q = LEVELS[level]; S.reflect = q.reflect; S.shadow = q.sh; S.quality(q.taps); S.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, q.dpr)) }
 
+/** Связь моргнула: пробуем ещё два раза и только потом говорим об этом */
+const again = async (f, n = 3) => { for (let i = 1; ; i++) try { return await f() } catch (e) { if (i >= n) { e.net = true; throw e } await new Promise((r) => setTimeout(r, i * 1500)) } }
 async function start() {
   const bar = $('#load i'), stepBar = (v) => { bar.style.transform = `scaleX(${v})` }
   S = createStage($('#c'))
   if (!S) { root.classList.add('no-gl', 'is-ready'); return }
   const pics = { marble: 'marble', wood: 'wood', granite: 'granite', paper: 'paper', atlas: 'atlas', floorSky: 'floorSky', floorSun: 'floorSun' }
   let done = 0
-  const imgs = Object.keys(pics).map((k) => loadImage(FILES[k]).then((i) => { done += .05; stepBar(done + part); return [k, i] }))
+  const imgs = Object.keys(pics).map((k) => again(() => loadImage(FILES[k])).then((i) => { done += .05; stepBar(done + part); return [k, i] }))
   let part = 0
-  const raw = await unzip(await fetchBytes(FILES.hall, (n) => { part = Math.min(1, n / FILES.size) * .6; stepBar(done + part) }))
+  const raw = await unzip(await again(() => fetchBytes(FILES.hall, (n) => { part = Math.min(1, n / FILES.size) * .6; stepBar(done + part) })))
   const pack = unpack(raw)
   for (const [k, i] of await Promise.all(imgs)) S.tex[k] = S.picture(i, { wrap: !/floor|atlas/.test(k), mips: !/floor/.test(k), flip: k === 'atlas' })
   hang(pack); S.load(pack); await document.fonts?.load('700 44px Onest').catch(() => {}); drawWall(false)
@@ -1987,8 +2026,9 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.lang) { lang(b.dataset.lang); try { const u = new URL(location.href); u.search = b.dataset.lang === 'uz' ? '?uz' : ''; history.replaceState(null, '', u) } catch {} }
   else if (b.id === 'full') full(); else if (b.id === 'snd') sound()
   else if (b.dataset.do === 'press') STEPS[step].press?.()
+  else if (b.dataset.do === 'reload') location.reload()
   else if (b.dataset.rev) rev(b.dataset.rev, true)
   else if (b.id === 'rush') { D.rush = !D.rush; D.nextCall = .1; root.classList.add('is-done'); owner() }
 })
-start().catch((e) => { console.error(e); root.classList.add('no-gl', 'is-ready') })
+start().catch((e) => { console.error(e); root.classList.add(e.net ? 'no-net' : 'no-gl', 'is-ready') })
 </script></body></html>

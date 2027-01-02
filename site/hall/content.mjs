@@ -23,6 +23,7 @@ export const s = {
   h7: ['Что уже работает и что сделаем для вас', 'Nima hozir ishlayapti va sizga nima qilamiz'],
   back: ['Назад', 'Orqaga'], next: ['Дальше', 'Keyingisi'], again: ['Ещё раз', 'Yana bir bor'], full: ['На весь экран', 'To‘liq ekran'], mute: ['Звук', 'Ovoz'], steps: ['Шаги показа', 'Ko‘rsatuv qadamlari'],
   load: ['Открываем зал', 'Zal ochilyapti'], nogl: ['Этот браузер не показывает объёмный зал. Откройте страницу в свежем Chrome или Safari.', 'Bu brauzer hajmli zalni ko‘rsatmaydi. Sahifani yangi Chrome yoki Safari’da oching.'],
+  nonet: ['Зал не загрузился. Проверьте интернет.', 'Zal yuklanmadi. Internetni tekshiring.'], reload: ['Обновить', 'Yangilash'],
   // телефон гостя
   tab: ['Стол', 'Stol'], tabN: ['Стол {n}', '{n}-stol'], callw: ['Позвать официанта', 'Ofitsiantni chaqirish'], calling: ['Зовём официанта', 'Ofitsiantni chaqiryapmiz'], goes: ['{w} идёт к вам', '{w} oldingizga kelyapti'], here: ['{w} у вашего стола', '{w} stolingiz yonida'], cur: ['сум', 'so‘m'], guest: ['Телефон гостя', 'Mehmon telefoni'], waits: ['ждёт', 'kutyapti'],
   cooking: ['Плов уже готовят', 'Osh tayyorlanyapti'], cooking2: ['Принесём на стол 14', '14-stolga olib boramiz'], follow: ['Пока ждёте, загляните к нам', 'Kutib turib, bizni kuzating'], ate: ['Как вам у нас?', 'Bizda yoqdimi?'], ate2: ['Расскажите другим', 'Boshqalarga ham ayting'], g1: ['Пока готовится', 'Tayyorlanayotganda'], g2: ['После еды', 'Ovqatdan keyin'], ya: ['Яндекс Карты', 'Yandeks Xaritalar'],

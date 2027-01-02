@@ -78,7 +78,7 @@ const html = `<!doctype html>
 <header class="bar"><button type="button" class="brand" data-go="0">${img('ph-mark.webp', 38)}<b>Plov City</b></button><div class="bar__r"><div class="lang"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="uz" aria-pressed="false">O‘Z</button></div><button type="button" class="ic" id="snd" aria-pressed="true"><span class="vh">${t('mute')}</span>${icon(I.snd)}</button><button type="button" class="ic" id="full"><span class="vh">${t('full')}</span>${icon(I.full)}</button></div></header>
 <main class="dock"><div class="txt">${text}</div><div class="devs">${phone}${kit}${queue}${owner}</div>
 <nav class="nav" aria-label="${e(s.steps[0])}"><ol class="seg">${[0, 1, 2, 3, 4, 5, 6, 7].map((n) => `<li><button type="button" data-go="${n}"><span class="vh">${t('h' + n)}</span></button></li>`).join('')}</ol><div class="nav__b"><button type="button" class="link" data-go="-">${t('back')}</button><button type="button" class="pill" data-go="+">${t('next')}</button><a class="pill live" href="${LIVE}" target="_blank" rel="noopener">${t('live')}</a></div><p class="ear">${icon(I.snd)}${t('sound')}</p></nav></main>
-<div id="load" role="status">${img('ph-mark.webp', 64)}<p>${t('load')}</p><div><i></i></div></div><p class="nogl">${t('nogl')}</p>
+<div id="load" role="status">${img('ph-mark.webp', 64)}<p>${t('load')}</p><div><i></i></div></div><p class="nogl nogl--3d">${t('nogl')}</p><div class="nogl nogl--net"><p>${t('nonet')}</p><button type="button" class="pill" data-do="reload">${t('reload')}</button></div>
 <script>${js}</script></body></html>
 `
 writeFileSync(one ?? join(out, 'plov.html'), html)
