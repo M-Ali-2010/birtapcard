@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ресторанная система для Plov City</title><meta name="description" content="Гость нажал, официант услышал. Живой мини-зал, который можно крутить и нажимать."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff"><meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Ресторанная система для Plov City"><meta property="og:description" content="Гость нажал, официант услышал. Живой мини-зал, который можно крутить и нажимать."><meta property="og:type" content="website"><meta property="og:image" content="https://www.birtapcard.uz/site/a/ph-og.jpg?v=5bbda144"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/site/a/ph-mark.webp?v=39e86573" type="image/webp"><link rel="preload" href="/site/a/onest.woff2?v=e8f1020b" as="font" type="font/woff2" crossorigin><link rel="preload" href="/site/a/ph-hall.bin?v=bc82e850" as="fetch" crossorigin>
+<style>@font-face{font-family:Onest;src:url(/site/a/onest.woff2?v=e8f1020b) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Co;src:url(/site/a/ph-c.woff2?v=87831670) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+2116}
+@font-face{font-family:Co;src:url(/site/a/ph-l.woff2?v=22daa952) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+02BB-02BC,U+2000-206F,U+2212}
+:root{--soft:#595959;--line:#dcdcdc;--mint:#00ddb1;--gold:#f0c56c;--pad:clamp(20px,4.6vw,88px);--ease:cubic-bezier(.2,.9,.25,1);color-scheme:light}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;overscroll-behavior:none}
+body{position:fixed;inset:0;color:#000;font:400 18px/1.42 Onest,system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+:root:lang(ru) [lang=uz],:root:lang(uz) [lang=ru],[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;list-style:none;font-weight:inherit;font-size:inherit}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+img{display:block}
+:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:8px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .7s}
+#c:active{cursor:grabbing!important}
+.is-ready #c{opacity:1}
+.bar{position:absolute;z-index:5;left:0;right:0;top:0;padding:clamp(12px,2.3vh,22px) var(--pad);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.bar button{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px}
+.brand img{border-radius:50%}
+.brand b{font-weight:700;letter-spacing:-.01em}
+.bar__r,.lang{display:flex;align-items:center}
+.bar__r{gap:2px;margin-right:-10px;padding:0 4px 0 8px;border-radius:99px;background:#fff}
+.lang button{min-width:44px;height:44px;font-size:16px;color:var(--soft)}
+.lang [aria-pressed=true]{color:#000;font-weight:700}
+.ic{width:46px;height:46px;display:grid;place-items:center}
+#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
+.ear .off{display:none}
+.dock::before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;--a:calc(var(--pad) + 26vw);--b:calc(var(--pad) + 43vw);--c:calc(var(--b) - var(--a));background:linear-gradient(90deg,#fff var(--a),#fffffff2 calc(var(--a) + var(--c)*.15),#ffffffc9 calc(var(--a) + var(--c)*.35),#ffffff80 calc(var(--a) + var(--c)*.56),#ffffff33 calc(var(--a) + var(--c)*.78),#fff0 var(--b));transition:opacity .7s}
+[data-step="0"] .dock::before,[data-step="6"] .dock::before{opacity:0}
+[data-step="7"] .dock::before{--a:calc(var(--pad) + 44vw);--b:calc(var(--pad) + 62vw)}
+.txt{position:absolute;z-index:3;left:var(--pad);top:50%;width:min(28vw,520px);transform:translateY(-50%);pointer-events:none}
+.txt a,.txt button{pointer-events:auto}
+.txt section{animation:in .5s .12s both var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:clamp(34px,min(3.55vw,6.9vh),74px);line-height:1.03;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
+h2{font-size:clamp(28px,min(3.15vw,6vh),58px);line-height:1.08;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.txt p{margin-top:clamp(12px,2.4vh,24px);font-size:clamp(16px,min(1.34vw,2.6vh),23px);color:var(--soft);text-wrap:pretty}
+.cta{display:flex;align-items:center;gap:26px;margin-top:clamp(20px,4vh,40px)}
+.pill{display:inline-grid;place-items:center;min-height:50px;padding:0 28px;border-radius:99px;background:#000;color:#fff;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.pill--l{min-height:58px;padding:0 32px;font-size:18px}
+.link{min-height:48px;font-weight:600;font-size:17px;white-space:nowrap;text-decoration:underline;text-decoration-color:#0000;text-underline-offset:5px;text-decoration-thickness:1.5px;transition:text-decoration-color .2s}
+@media (hover:hover){.pill:hover{background:#333}.link:hover,.again:hover{text-decoration-color:#000}}
+.ear{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:10px;height:44px;font-size:16px;color:var(--soft)}
+:root:not([data-step="0"]) .ear{display:none}
+.txt .wait,.txt .do{color:#000;font-weight:600}
+.wait{display:flex;align-items:center;gap:11px;font-variant-numeric:tabular-nums}
+.wait i,.do::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--mint);animation:live 1.3s infinite}
+.wait b{font-weight:700;font-size:1.5em;letter-spacing:-.02em;margin-left:3px}
+.do{display:flex;align-items:center;gap:11px}
+@keyframes live{50%{opacity:.25}}
+.again{display:none;min-height:48px;margin-top:clamp(8px,1.6vh,18px);font-weight:600;font-size:17px;text-decoration:underline;text-decoration-color:#0003;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.is-done .do{display:none}
+.is-after .again{display:block}
+.finger{display:none}
+[data-step="0"] .txt,[data-step="6"] .txt{top:auto;bottom:clamp(66px,10vh,112px);transform:none}
+[data-step="0"] .txt{width:min(33vw,560px)}
+[data-step="6"] .txt{width:min(23vw,380px)}
+[data-step="6"] h2{font-size:clamp(24px,min(2.15vw,4.4vh),40px);white-space:nowrap}
+[data-step="6"] .txt p{font-size:clamp(15px,1.16vw,20px);margin-top:8px}
+.nav{position:absolute;z-index:4;left:var(--pad);right:var(--pad);bottom:clamp(10px,2.6vh,26px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.seg{display:flex;gap:7px}
+.seg button{display:block;position:relative;width:clamp(26px,2.7vw,46px);height:44px;pointer-events:auto}
+.seg button::after{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:4px;background:#00000024;transition:background .3s}
+.seg li:has([aria-current=step]) button::after,.seg li:has(~li [aria-current=step]) button::after{background:#000}
+.nav__b{display:flex;align-items:center;gap:8px}
+.nav__b .link{padding:0 22px;min-height:50px;border-radius:99px;background:#fff;text-decoration:none}
+.nav__b button{pointer-events:auto}
+[data-step="0"] .nav__b{visibility:hidden}
+[data-step="7"] .nav__b [data-go="+"],.live{display:none}
+.dev{position:absolute;z-index:3;right:var(--pad);top:50%;transform:translate(36px,-50%);opacity:0;visibility:hidden;transition:transform .55s var(--ease),opacity .3s,visibility 0s .4s}
+.dev.is-on{transform:translate(0,-50%);opacity:1;visibility:visible;transition:transform .7s .25s var(--ease),opacity .4s .25s,visibility 0s}
+.dev--ph{--h:clamp(380px,73vh,640px);--d:calc(var(--h)/37)}
+.ph{width:calc(var(--h)*.49);height:var(--h);padding:calc(var(--d)*.5);border-radius:calc(var(--d)*2.9);background:#000;box-shadow:0 30px 60px -30px #0009}
+.scr{position:relative;height:100%;border-radius:calc(var(--d)*2.45);overflow:hidden;background:radial-gradient(130% 62% at 50% 0,#661826,#2b070f 72%);color:#fbeed9;font-size:calc(var(--d)*.95);line-height:1.25}
+.m__h{display:flex;align-items:center;gap:calc(var(--d)*.65);height:calc(var(--d)*4.3);padding:calc(var(--d)*.5) calc(var(--d)*1.1) 0;border-bottom:1px solid #e0b05a40}
+.m__h img{width:calc(var(--d)*2.2);height:auto;border-radius:50%}
+.m__h b{font:700 calc(var(--d)*1.45)/1 Co,Georgia,serif}
+.m__h>span{margin-left:auto;color:#efcf92}
+.m{position:absolute;inset:calc(var(--d)*4.3) 0 0;padding:calc(var(--d)*1) calc(var(--d)*1.1) calc(var(--d)*1.3);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+[data-s=menu] .m--menu,[data-s=calling] .m--st,[data-s=goes] .m--st,[data-s=here] .m--st,[data-s=cooking] .m--cook,[data-s=ate] .m--ate{opacity:1;visibility:visible;transition:opacity .35s .1s}
+.m--menu ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.m--menu li{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--d)*.75);align-items:center}
+.m--menu li img{grid-row:1/3;width:calc(var(--d)*3.5);height:auto;border-radius:calc(var(--d)*.8)}
+.m--menu li b{font:700 calc(var(--d)*1.3)/1.05 Co,Georgia,serif;align-self:end}
+.m--menu li>span{color:#efcf92;align-self:start}
+.gold{flex:none;display:flex;align-items:center;justify-content:center;gap:calc(var(--d)*.55);width:100%;height:calc(var(--d)*3.9);margin-top:calc(var(--d)*.6);border-radius:calc(var(--d)*1.1);background:linear-gradient(#f6da98,#dbab4c);color:#33040f;font-weight:700;font-size:calc(var(--d)*1.08);white-space:nowrap;animation:press 1.9s infinite var(--ease)}
+.gold svg{width:calc(var(--d)*1.6);height:calc(var(--d)*1.6)}
+@keyframes press{0%{box-shadow:0 0 0 0 #f0c56c99}70%,100%{box-shadow:0 0 0 calc(var(--d)*.9) #f0c56c00}}
+.m--st{align-items:center;justify-content:center;gap:calc(var(--d)*2.4);text-align:center}
+.m--st p{min-height:2.4em;font:700 calc(var(--d)*1.9)/1.1 Co,Georgia,serif;text-wrap:balance}
+.orb{position:relative;width:calc(var(--d)*7.4);height:calc(var(--d)*7.4);display:grid;place-items:center}
+.orb b{font-size:calc(var(--d)*3.1);font-weight:700;letter-spacing:-.03em}
+.orb i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);opacity:0}
+.orb i:first-child{opacity:1}
+.orb svg{position:absolute;right:calc(var(--d)*-.2);bottom:calc(var(--d)*-.2);width:calc(var(--d)*2.6);height:calc(var(--d)*2.6);padding:calc(var(--d)*.45);border-radius:50%;background:var(--gold);color:#33040f;stroke-width:3;transform:scale(0);transition:transform .5s var(--ease)}
+[data-s=calling] .orb i{animation:orb 1.8s infinite}
+[data-s=calling] .orb i:nth-child(2){animation-delay:.6s}
+[data-s=calling] .orb i:nth-child(3){animation-delay:1.2s}
+@keyframes orb{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(1.65)}}
+[data-s=here] .orb svg{transform:none}
+[data-s=calling] .st-w,[data-s=goes] .st-c,[data-s=here] .st-c{display:none}
+.m--cook,.m--ate{justify-content:center;text-align:center}
+.m--cook p,.m--ate p{font:700 calc(var(--d)*1.95)/1.08 Co,Georgia,serif}
+.m small{font-size:calc(var(--d)*.98);color:#efcf92;margin-top:calc(var(--d)*.45)}
+.m .ask{color:#fbeed9;margin-top:calc(var(--d)*3)}
+.m--ate .ask{margin-top:calc(var(--d)*.45);color:#efcf92}
+.go{height:calc(var(--d)*.4);margin:calc(var(--d)*1.5) calc(var(--d)*.6) 0;border-radius:9px;background:#fff2;overflow:hidden}
+.go i{display:block;height:100%;border-radius:9px;background:var(--gold);transform-origin:0 50%;transform:scaleX(.18)}
+[data-s=cooking] .go i{transform:scaleX(.72);transition:transform 9s linear}
+.soc{display:grid;gap:calc(var(--d)*.6);margin-top:calc(var(--d)*1)}
+.soc li{display:flex;align-items:center;gap:calc(var(--d)*.8);height:calc(var(--d)*3.7);padding:0 calc(var(--d)*1.1);border-radius:calc(var(--d)*1.1);background:#fbeed9;color:#33040f;font-weight:700;font-size:calc(var(--d)*1.12)}
+.soc svg{width:calc(var(--d)*1.7);height:calc(var(--d)*1.7)}
+.plate{align-self:center;margin-bottom:calc(var(--d)*1.3)}
+.plate img{width:calc(var(--d)*6.4);height:auto;border-radius:calc(var(--d)*1.6)}
+.tog{display:none;margin:14px 0 0 50%;translate:-50%;width:max-content;padding:4px;border-radius:99px;background:#fff;box-shadow:0 2px 14px #0002}
+[data-step="5"] .tog{display:flex}
+[data-step="5"] .dev--ph{--h:clamp(360px,64vh,600px)}
+.tog button{height:44px;padding:0 18px;border-radius:99px;font-size:16px;font-weight:600;color:var(--soft);transition:background .2s}
+.tog [aria-pressed=true]{background:#000;color:#fff}
+.tb{width:clamp(290px,22.5vw,380px);padding:9px;border-radius:30px;background:#000;box-shadow:0 30px 60px -30px #0009}
+.tb__s{border-radius:22px;background:#16191c;color:#fff;padding:14px;font-size:16px;line-height:1.3}
+.tb__s>header{padding:4px 6px 0}
+.tb__s>header b{font-size:20px;font-weight:700}
+.tb__g,.tb__g>div{display:grid;gap:10px}
+.tb__g{margin-top:14px}
+.tk{border-radius:14px;background:#262b2f;padding:12px 16px;color:#cfd3d6}
+.tk header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;white-space:nowrap}
+.tk header b{font-size:18px;color:#fff;font-weight:700}
+.tk:not(.tk--1) ul{display:none}
+.tk ul{margin-top:10px}
+.tk li{display:flex;gap:10px;margin-top:4px}
+.tk li i{font-style:normal;font-weight:700;min-width:.7em}
+.tk--1{display:flex;flex-direction:column;padding:16px;background:#fff;color:#000;transition:opacity .4s}
+.tk--1 header b{font-size:30px;letter-spacing:-.02em;color:#000}
+.tk--1 ul{font-size:17px;margin-bottom:auto}
+.tk--1 li i{color:#000}
+.tk--1 button{height:56px;margin-top:20px;border-radius:12px;background:var(--mint);color:#000;font-weight:700;font-size:19px;animation:ready 1.9s infinite var(--ease)}
+@keyframes ready{0%{box-shadow:0 0 0 0 #00ddb199}70%,100%{box-shadow:0 0 0 13px #00ddb100}}
+.tk--1 p{display:none;height:56px;margin-top:20px;place-items:center;border-radius:12px;background:#0000000f;font-weight:700;font-size:17px;text-align:center}
+#kit:not([data-s=idle]) .tk--1 button,#kit:not([data-s=calling]) .k-c,#kit:not([data-s=took]) .k-w,#kit:not([data-s=done]) .k-d{display:none}
+#kit:not([data-s=idle]) .tk--1 p{display:grid}
+.card{width:min(25vw,360px);min-width:290px;padding:24px;border-radius:24px;background:#fffffff0;box-shadow:0 0 0 1px #0000000f,0 30px 60px -34px #0007}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+#q{margin-top:14px}
+#q li{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px;font-size:19px;border-top:1px solid var(--line)}
+#q li:first-child{border-color:#0000}
+#q b{font-weight:600}
+#q span{font-size:16px;color:var(--soft)}
+#q [data-st=first] span{padding:5px 13px;border-radius:99px;background:var(--mint);color:#000;font-weight:600}
+#q [data-st=busy] span{padding:5px 13px;border-radius:99px;background:#000;color:#fff;font-weight:600}
+#q [data-st=silent] b{color:#9a9a9a;text-decoration:line-through}
+.line{width:100%;height:52px;margin-top:14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #000;font-weight:600;font-size:17px}
+.nums{display:grid;grid-template-columns:auto 1fr;gap:22px;margin-top:14px;font-size:15px;line-height:1.25;color:var(--soft)}
+.nums b{display:block;font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:#000;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ol{margin-top:14px}
+#ol li{display:grid;grid-template-columns:1fr auto 26px;align-items:center;gap:10px;height:42px;border-top:1px solid var(--line);font-size:17px}
+#ol b{font-weight:600}
+#ol span{font-size:15px}
+#ol [data-st=busy] span{padding:3px 11px;border-radius:99px;background:#000;color:#fff;font-weight:600}
+#ol i{font-style:normal;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+#ow{min-height:1.4em;margin:8px 0;font-size:15px;color:var(--soft)}
+#rush{display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;padding:0 8px 0 18px;border-radius:14px;background:#0000000d;font-weight:600;font-size:17px}
+#rush i{width:56px;height:36px;border-radius:99px;background:#b9b9b9;transition:background .25s}
+#rush i::after{content:"";display:block;width:30px;height:30px;margin:3px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+#rush[aria-pressed=true] i{background:#000}
+#rush[aria-pressed=true] i::after{transform:translateX(20px);background:var(--mint)}
+.card small{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
+#pins{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none;font-variant-numeric:tabular-nums}
+#pins>*{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.pin{translate:-50% -100%;display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:99px;background:var(--mint);font-size:16px;animation:pop .35s both var(--ease)}
+.pin b{font-weight:700}
+.pin i{font-style:normal;font-size:14px}
+@keyframes pop{from{opacity:0;scale:.4}}
+.is-off{opacity:0;transition:opacity .28s}
+.tag{translate:-50% -100%;height:29px;padding:0 11px;border-radius:99px;background:#fff;color:#000;font-size:15px;line-height:29px;font-weight:600;box-shadow:0 2px 10px #0003;opacity:0;transition:opacity .3s,background .25s,color .25s}
+.tag.is-on{opacity:1}
+.tag.is-busy{background:#000;color:#fff}
+.say{translate:-50% -100%;display:flex;align-items:center;gap:12px;height:46px;padding:0 18px;border-radius:99px;background:#000;color:#fff;font-size:18px;font-weight:600;animation:pop .4s both var(--ease)}
+.say--near{height:68px;padding:0 28px 0 22px;font-size:clamp(20px,1.9vw,30px);gap:16px}
+.wave{display:flex;align-items:center;gap:3px;height:1.2em}
+.wave i{width:4px;height:100%;border-radius:4px;background:var(--mint);transform:scaleY(.25);animation:wave .62s infinite alternate ease-in-out}
+.wave i:nth-child(2){animation-delay:-.38s}
+.wave i:nth-child(3){animation-delay:-.13s}
+.wave i:nth-child(4){animation-delay:-.5s}
+@keyframes wave{to{transform:scaleY(1)}}
+.is-quiet .wave i,.is-quiet svg,.is-quiet i{animation:none!important}
+.wait.is-quiet i{background:#000}
+.ping i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:3px solid var(--mint);animation:ping 1.5s infinite ease-out}
+.ping i:nth-child(2){animation-delay:.5s}
+.ping i:nth-child(3){animation-delay:1s}
+.ping.is-quiet{opacity:0;transition:opacity .3s}
+@keyframes ping{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(3.4)}}
+.buzz{translate:0 -50%;display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 14px;border-radius:99px;background:#fff;box-shadow:0 6px 24px #0004;font-size:18px;font-weight:600;animation:pop .4s both var(--ease)}
+.buzz svg{animation:buzz .5s infinite linear}
+@keyframes buzz{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+[data-step="7"] .txt{width:min(47vw,720px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:clamp(14px,3vh,32px)}
+.two h3{font-size:clamp(18px,1.3vw,24px);font-weight:700}
+.two li{display:flex;gap:10px;margin-top:10px;font-size:clamp(15px,1.15vw,21px);line-height:1.32}
+.two li svg{flex:none;width:20px;height:20px;margin-top:1px;stroke-width:2.6}
+.two li i{flex:none;width:12px;height:12px;margin:5px 4px 0;border-radius:50%;box-shadow:inset 0 0 0 2.5px #000}
+.txt .price{font-size:clamp(16px,1.12vw,20px);margin-top:clamp(14px,3.2vh,34px)}
+.price b{display:block;font-size:clamp(26px,min(2.5vw,5vh),44px);line-height:1.15;letter-spacing:-.03em;font-weight:700;color:#000;margin-bottom:5px}
+.txt .who{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:clamp(16px,1.12vw,20px);margin-top:clamp(10px,2vh,20px)}
+.who a{color:#000;font-weight:600;text-decoration:none;white-space:nowrap}
+@media (hover:none){.mouse{display:none}.finger{display:block}#full{display:none}}
+@media (max-aspect-ratio:21/20),(max-height:519px){
+.dev{top:auto;transform:translateY(18px)}
+.dev.is-on{transform:none}
+.dev--ph,.dev[data-s]{--d:16px}
+.ph,.tb,.card{width:100%;min-width:0;height:auto;padding:0;border-radius:22px;box-shadow:none}
+.ph{background:none}
+.scr{height:86px;border-radius:22px;background:radial-gradient(120% 130% at 50% 0,#661826,#2b070f 80%);font-size:15px}
+.m__h,.m--menu ul,.m--cook>p,.m--cook>small:not(.ask),.go,.plate,.m--ate>p{display:none}
+.m{inset:0;padding:14px}
+.gold{height:58px;margin:0;border-radius:15px;font-size:18px}
+.m--st{flex-direction:row;gap:18px;justify-content:flex-start;text-align:left;padding:0 20px}
+.m--st p{min-height:0;font-size:25px}
+.orb{flex:none;width:50px;height:50px}
+.orb b{font-size:21px}
+.orb svg{width:24px;height:24px;padding:4px;right:-7px;bottom:-5px}
+@keyframes orb{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(1.4)}}
+[data-step="5"] .scr{height:118px}
+.m--cook,.m--ate{padding:12px 14px 14px}
+.m .ask,.m--ate .ask{margin:0;font-size:15px;color:#fbeed9}
+.soc{grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.soc li{height:56px;padding:0 14px;gap:10px;border-radius:14px;font-size:16px;line-height:1.1}
+.soc svg{width:24px;height:24px;flex:none}
+.tog{margin:10px 0 0;translate:none;width:100%;background:#0000000f;box-shadow:none}
+.tog button{flex:1;padding:0 8px}
+.tb__s{padding:10px;border-radius:22px}
+.tb__s>header,.tb__g>div{display:none}
+.tb__g{margin:0}
+.tk--1{display:grid;grid-template-columns:1fr 46%;column-gap:12px;align-items:center;padding:12px 12px 12px 16px;min-height:86px}
+.tk--1 header b{font-size:22px}
+.tk--1 header>span{display:none}
+.tk--1 ul{grid-column:1;font-size:14px;margin:2px 0 0}
+.tk--1 li{margin:0;gap:7px}
+.tk--1 button,.tk--1 p{grid-column:2;grid-row:1/3;margin:0;height:60px;font-size:17px}
+.card{background:none;padding:0}
+.card h3,.card small,#ol,#ow{display:none}
+#q{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#q li{height:46px;padding:0 6px 0 14px;border:0;border-radius:13px;background:#0000000d;font-size:16px}
+#q li span{font-size:14px}
+#q [data-st=first] span,#q [data-st=busy] span{padding:5px 10px}
+.line{height:48px;margin-top:10px}
+#owner .card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.nums{margin:0;gap:16px;font-size:13px;grid-template-columns:auto auto;line-height:1.15}
+.nums b{font-size:27px}
+.nums p:last-child{max-width:96px}
+#rush{height:56px;padding:0 6px 0 14px;font-size:16px}
+#rush i{width:52px}
+#rush[aria-pressed=true] i::after{transform:translateX(16px)}
+.say--near{height:52px;padding:0 20px 0 16px;font-size:18px;gap:12px}
+}
+@media (max-aspect-ratio:21/20){
+body{font-size:16px}
+.bar{padding:6px 10px 6px 16px}
+.brand{font-size:17px;gap:9px;background:#fff;border-radius:99px;padding:3px 14px 3px 4px;margin-left:-4px}
+.brand img{width:34px;height:34px}
+.bar__r{margin:0}
+.dock{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 20px calc(10px + env(safe-area-inset-bottom));background:#fff}
+.dock::before,[data-step] .dock::before{inset:-46px 0 auto;height:47px;opacity:1!important;background:linear-gradient(0deg,#fff,#ffffffb0 35%,#ffffff40 70%,#fff0)}
+.txt,[data-step] .txt{position:static;width:auto!important;transform:none;max-width:620px;margin:0 auto}
+.dev,.nav{position:static}
+.dev{display:none;margin:16px auto 0;max-width:620px}
+.dev.is-on{display:block;animation:in .5s .15s both var(--ease)}
+h1{font-size:min(9.1vw,58px)}
+h2,[data-step="6"] h2{font-size:min(7.3vw,46px);white-space:normal}
+.txt p,[data-step="6"] .txt p{margin-top:9px;font-size:min(4.15vw,21px);line-height:1.38}
+.cta{margin-top:18px;gap:16px}
+.cta .pill{flex:1;padding:0 12px;font-size:17px}
+[data-step="7"] .cta .pill{display:none}
+[data-step="7"] .nav__b .live{display:inline-grid}
+.again{margin:2px 0 -14px}
+.nav{display:block;padding-top:12px;max-width:620px;margin:0 auto}
+.seg{gap:5px}
+.seg li{flex:1}
+.seg button{width:100%;height:30px}
+.seg button::after{top:13px}
+.nav__b .pill{flex:1;min-height:54px}
+.nav__b .link{min-height:54px;padding:0 20px 0 0}
+[data-step="0"] .nav__b{display:none}
+.ear{position:static;height:30px;margin:2px 0 4px;font-size:14px;gap:8px}
+.ear svg{width:20px;height:20px}
+[data-step="7"] .txt{max-height:calc(100svh - 300px);overflow:auto;pointer-events:auto;overscroll-behavior:contain;padding-bottom:22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),#0000);mask-image:linear-gradient(#000 calc(100% - 30px),#0000)}
+.two{grid-template-columns:1fr;gap:18px;margin-top:14px}
+.two li{font-size:16px;margin-top:7px}
+.price b{font-size:30px}
+.txt .who{flex-direction:column}
+.nogl{top:120px;left:20px;right:20px;bottom:auto}
+}
+@media (max-height:519px) and (min-aspect-ratio:21/20){
+.bar{padding-top:6px}
+h1{font-size:min(3.5vw,10vh)}
+h2,[data-step="6"] h2{font-size:min(3.3vw,7.6vh);white-space:normal}
+.txt p,[data-step] .txt p{font-size:14px;line-height:1.35;margin-top:8px}
+.txt{width:30vw}
+.cta{margin-top:12px;gap:16px}
+.pill,.pill--l,.nav__b .link{min-height:44px;font-size:15px;padding:0 20px}
+.nav{bottom:6px}
+.seg{gap:4px}
+.seg button{width:22px}
+.dev{width:min(38vw,330px);bottom:58px}
+[data-step="0"] .txt,[data-step="6"] .txt{bottom:58px}
+.two{gap:14px;margin-top:10px}
+.two li{font-size:13px;margin-top:4px}
+.price b{font-size:22px}
+[data-step="7"] .txt{max-height:calc(100vh - 110px);overflow:auto;pointer-events:auto}
+}
+#load{position:absolute;z-index:9;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--soft);transition:opacity .5s .15s,visibility 0s .7s}
+#load div{width:180px;height:3px;border-radius:3px;background:#0000001a;overflow:hidden}
+#load div i{display:block;height:100%;background:#000;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.is-ready #load{opacity:0;visibility:hidden}
+.nogl{display:none}
+.no-gl .nogl{display:block;position:absolute;z-index:2;right:var(--pad);bottom:110px;max-width:360px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style><script>if(/[?&]uz\b/.test(location.search))document.documentElement.lang='uz'</script></head>
+<body><canvas id="c" aria-hidden="true"></canvas><div id="pins" aria-hidden="true"></div>
+<header class="bar"><button type="button" class="brand" data-go="0"><img src="/site/a/ph-mark.webp?v=39e86573" width="38" height="38" alt="" decoding="async" ><b>Plov City</b></button><div class="bar__r"><div class="lang"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="uz" aria-pressed="false">O‘Z</button></div><button type="button" class="ic" id="snd" aria-pressed="true"><span class="vh"><span lang="ru">Звук</span><span lang="uz">Ovoz</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><button type="button" class="ic" id="full"><span class="vh"><span lang="ru">На весь экран</span><span lang="uz">To‘liq ekran</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></header>
+<main class="dock"><div class="txt"><section data-s="0"><h1><span lang="ru">Гость нажал.<br>Официант услышал.</span><span lang="uz">Mehmon bosdi.<br>Ofitsiant eshitdi.</span></h1><p><span lang="ru">Ресторанная система для Plov City. Зал живой: его можно крутить и нажимать.</span><span lang="uz">Plov City uchun restoran tizimi. Zal jonli: uni aylantirib, bosib ko‘ring.</span></p><div class="cta"><button type="button" class="pill pill--l" data-go="1"><span lang="ru">Показать, как работает</span><span lang="uz">Qanday ishlashini ko‘rish</span></button><button type="button" class="link" data-go="6"><span lang="ru">Сразу в зал</span><span lang="uz">Birdan zalga</span></button></div></section>
+<section data-s="1" hidden><h2><span lang="ru">Руки заняты, в телефон смотреть некогда</span><span lang="uz">Qo‘l band, telefonga vaqt yo‘q</span></h2><p><span lang="ru">Гость зовёт с 14 стола. Официант узнает об этом, только когда освободит руки и достанет телефон.</span><span lang="uz">14-stoldagi mehmon chaqiryapti. Ofitsiant buni faqat qo‘li bo‘shab, telefonini olganda biladi.</span></p><p class="wait" id="wait"><i></i><span lang="ru">Стол 14</span><span lang="uz">14-stol</span> <span lang="ru">ждёт</span><span lang="uz">kutyapti</span><b id="w14">0:00</b></p></section>
+<section data-s="2" hidden><h2><span lang="ru">Вызов приходит голосом в ухо</span><span lang="uz">Chaqiruv quloqqa ovoz bilan keladi</span></h2><p><span lang="ru">Официант слышит номер стола, касается наушника и идёт. Ничего доставать не надо.</span><span lang="uz">Ofitsiant stol raqamini eshitadi, quloqchinga tegadi va boradi. Hech narsa olish shart emas.</span></p><p class="do"><span lang="ru">Нажмите кнопку на телефоне гостя</span><span lang="uz">Mehmon telefonidagi tugmani bosing</span></p><button type="button" class="again" data-do="press"><span lang="ru">Ещё раз</span><span lang="uz">Yana bir bor</span></button></section>
+<section data-s="3" hidden><h2><span lang="ru">Кухня зовёт так же</span><span lang="uz">Oshxona ham xuddi shunday chaqiradi</span></h2><p><span lang="ru">Повар нажал «Готово». Официант сразу слышит, на какой стол нести.</span><span lang="uz">Oshpaz «Tayyor» tugmasini bosdi. Ofitsiant qaysi stolga olib borishni darhol eshitadi.</span></p><p class="do"><span lang="ru">Нажмите «Готово» на экране кухни</span><span lang="uz">Oshxona ekranida «Tayyor» tugmasini bosing</span></p><button type="button" class="again" data-do="press"><span lang="ru">Ещё раз</span><span lang="uz">Yana bir bor</span></button></section>
+<section data-s="4" hidden><h2><span lang="ru">Кого звать, решает система</span><span lang="uz">Kimni chaqirishni tizim hal qiladi</span></h2><p><span lang="ru">Официанты стоят в очереди. Кого позвали, тот уходит в её конец. Не ответил за 15 секунд, зовут следующего.</span><span lang="uz">Ofitsiantlar navbatda turadi. Kim chaqirilsa, navbat oxiriga o‘tadi. 15 soniyada javob bermasa, keyingisi chaqiriladi.</span></p></section>
+<section data-s="5" hidden><h2><span lang="ru">Отзывы прямо в меню</span><span lang="uz">Sharhlar menyuning o‘zida</span></h2><p><span lang="ru">Пока заказ готовится, гость видит ваши Instagram и Telegram. Когда поел, Google и Яндекс. Отдельная карточка не нужна.</span><span lang="uz">Buyurtma tayyorlanayotganda mehmon Instagram va Telegramingizni ko‘radi. Ovqatdan keyin esa Google va Yandeksni. Alohida kartochka kerak emas.</span></p></section>
+<section data-s="6" hidden><h2><span lang="ru">Попробуйте сами</span><span lang="uz">O‘zingiz sinab ko‘ring</span></h2><p class="mouse"><span lang="ru">Нажмите на любой стол. Система сама найдёт, кому идти.</span><span lang="uz">Istalgan stolni bosing. Kim borishini tizim o‘zi topadi.</span></p><p class="finger"><span lang="ru">Коснитесь любого стола. Система сама найдёт, кому идти.</span><span lang="uz">Istalgan stolga teging. Kim borishini tizim o‘zi topadi.</span></p></section>
+<section data-s="7" hidden><h2><span lang="ru">Что уже работает и что сделаем для вас</span><span lang="uz">Nima hozir ishlayapti va sizga nima qilamiz</span></h2><div class="two"><div><h3><span lang="ru">Работает сейчас</span><span lang="uz">Hozir ishlayapti</span></h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span lang="ru">Меню Plov City на телефоне гостя</span><span lang="uz">Mehmon telefonida Plov City menyusi</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span lang="ru">Заказ прямо со стола</span><span lang="uz">Stolning o‘zidan buyurtma</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span lang="ru">Экран заказов на кухне</span><span lang="uz">Oshxonada buyurtmalar ekrani</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span lang="ru">Кнопка вызова официанта</span><span lang="uz">Ofitsiantni chaqirish tugmasi</span></span></li></ul></div><div><h3><span lang="ru">Сделаем для Plov City</span><span lang="uz">Plov City uchun qilamiz</span></h3><ul class="w"><li><i></i><span><span lang="ru">Голос в наушник для зала и кухни</span><span lang="uz">Zal va oshxona uchun quloqchinga ovoz</span></span></li><li><i></i><span><span lang="ru">Очередь: система сама выбирает, кого звать</span><span lang="uz">Navbat: kimni chaqirishni tizim tanlaydi</span></span></li><li><i></i><span><span lang="ru">Отзывы внутри меню</span><span lang="uz">Menyu ichida sharhlar</span></span></li><li><i></i><span><span lang="ru">Экран владельца</span><span lang="uz">Egasi uchun ekran</span></span></li></ul></div></div>
+<p class="price"><b><span lang="ru">1 200 000 сум в год</span><span lang="uz">Yiliga 1 200 000 so‘m</span></b><span lang="ru">Ресторанная система. Голос в наушник посчитаем отдельно, после проверки в вашем зале.</span><span lang="uz">Restoran tizimi. Quloqchinga ovozni zalingizda sinab ko‘rgach, alohida hisoblaymiz.</span></p><p class="who"><span><span lang="ru">Мухаммад Али</span><span lang="uz">Muhammad Ali</span> <a href="tel:+998337573333">+998 33 757 33 33</a></span><span><span lang="ru">Алим Ибрагимов</span><span lang="uz">Alim Ibragimov</span> <a href="tel:+998975791551">+998 97 579 15 51</a></span></p><div class="cta"><a class="pill pill--l" href="https://www.birtapcard.uz/restaurant/plov-city/table/1" target="_blank" rel="noopener"><span lang="ru">Открыть ваше меню</span><span lang="uz">Menyungizni ochish</span></a><button type="button" class="link" data-go="0"><span lang="ru">Показать сначала</span><span lang="uz">Boshidan ko‘rsatish</span></button></div></section></div><div class="devs"><section class="dev dev--ph" id="phone" data-s="menu" aria-label="Телефон гостя"><div class="ph"><div class="scr">
+<header class="m__h"><img src="/site/a/ph-mark.webp?v=39e86573" width="36" height="36" alt="" decoding="async" ><b>Plov City</b><span><span lang="ru">Стол 14</span><span lang="uz">14-stol</span></span></header>
+<div class="m m--menu"><ul><li><img src="/site/a/ph-d-choyxona.webp?v=251dbb9a" width="48" height="48" alt="" decoding="async" ><b><span lang="ru">Чайханский плов</span><span lang="uz">Choyxona oshi</span></b><span>52 000 <span lang="ru">сум</span><span lang="uz">so‘m</span></span></li><li><img src="/site/a/ph-d-samarqand.webp?v=0a2b3dac" width="48" height="48" alt="" decoding="async" ><b><span lang="ru">Самаркандский плов</span><span lang="uz">Samarqand oshi</span></b><span>52 000 <span lang="ru">сум</span><span lang="uz">so‘m</span></span></li><li><img src="/site/a/ph-d-somsa.webp?v=019350fb" width="48" height="48" alt="" decoding="async" ><b><span lang="ru">Самса с мясом</span><span lang="uz">Go‘shtli somsa</span></b><span>12 000 <span lang="ru">сум</span><span lang="uz">so‘m</span></span></li><li><img src="/site/a/ph-d-achichuk.webp?v=1ff44995" width="48" height="48" alt="" decoding="async" ><b><span lang="ru">Ачик-чучук</span><span lang="uz">Achchiq-chuchuk</span></b><span>15 000 <span lang="ru">сум</span><span lang="uz">so‘m</span></span></li></ul><button type="button" class="gold" data-do="press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 12V9M10 9h4"/></svg><span lang="ru">Позвать официанта</span><span lang="uz">Ofitsiantni chaqirish</span></button></div>
+<div class="m m--st"><div class="orb" aria-hidden="true"><i></i><i></i><i></i><b>14</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p role="status"><span class="st-c"><span lang="ru">Зовём официанта</span><span lang="uz">Ofitsiantni chaqiryapmiz</span></span><span class="st-w" id="pw"></span></p></div>
+<div class="m m--cook"><p><span lang="ru">Плов уже готовят</span><span lang="uz">Osh tayyorlanyapti</span></p><small><span lang="ru">Принесём на стол 14</span><span lang="uz">14-stolga olib boramiz</span></small><div class="go" aria-hidden="true"><i></i></div><small class="ask"><span lang="ru">Пока ждёте, загляните к нам</span><span lang="uz">Kutib turib, bizni kuzating</span></small><ul class="soc"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><path d="M16.6 7.4v.01"/></svg><span>Instagram</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5L3.6 11.2c-.8.3-.8 1.1 0 1.3l4.3 1.4 1.7 5.1c.2.7.9.8 1.3.3l2.4-2.5 4.3 3.1c.6.4 1.3.1 1.4-.6l2.5-13.6c.2-.9-.4-1.500-1-1.200zM8 13.800l8.400-5.400"/></svg><span>Telegram</span></li></ul></div>
+<div class="m m--ate"><div class="plate"><img src="/site/a/ph-d-choyxona.webp?v=251dbb9a" width="96" height="96" alt="" decoding="async" ></div><p><span lang="ru">Как вам у нас?</span><span lang="uz">Bizda yoqdimi?</span></p><small class="ask"><span lang="ru">Расскажите другим</span><span lang="uz">Boshqalarga ham ayting</span></small><ul class="soc"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.500 5.100 5.600.800-4 4 .900 5.600L12 16.900 7 19.500l.900-5.600-4-4 5.600-.800z"/></svg><span>Google</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11.200A7 7 0 0 0 5 9.800C5 15 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.500"/></svg><span><span lang="ru">Яндекс Карты</span><span lang="uz">Yandeks Xaritalar</span></span></li></ul></div>
+</div></div><div class="tog"><button type="button" data-rev="cooking" aria-pressed="true"><span lang="ru">Пока готовится</span><span lang="uz">Tayyorlanayotganda</span></button><button type="button" data-rev="ate" aria-pressed="false"><span lang="ru">После еды</span><span lang="uz">Ovqatdan keyin</span></button></div></section><section class="dev dev--kit" id="kit" data-s="idle" aria-label="Экран кухни"><div class="tb"><div class="tb__s"><header><b><span lang="ru">Заказы</span><span lang="uz">Buyurtmalar</span></b></header><div class="tb__g">
+<article class="tk tk--1"><header><b><span lang="ru">Стол 16</span><span lang="uz">16-stol</span></b><span>6 <span lang="ru">мин</span><span lang="uz">daq</span></span></header><ul><li><i>2</i><span lang="ru">Чайханский плов</span><span lang="uz">Choyxona oshi</span></li><li><i>1</i><span lang="ru">Ачик-чучук</span><span lang="uz">Achchiq-chuchuk</span></li></ul><button type="button" data-do="press"><span lang="ru">Готово</span><span lang="uz">Tayyor</span></button><p role="status"><span class="k-c"><span lang="ru">Зовём официанта</span><span lang="uz">Ofitsiantni chaqiryapmiz</span></span><span class="k-w" id="kw"></span><span class="k-d"><span lang="ru">На столе</span><span lang="uz">Stolda</span></span></p></article>
+<div><article class="tk "><header><b><span lang="ru">Стол 9</span><span lang="uz">9-stol</span></b><span>4 <span lang="ru">мин</span><span lang="uz">daq</span></span></header><ul><li><i>3</i><span lang="ru">Самаркандский плов</span><span lang="uz">Samarqand oshi</span></li><li><i>1</i><span lang="ru">Чайник чая</span><span lang="uz">Bir choynak choy</span></li></ul></article><article class="tk "><header><b><span lang="ru">Стол 5</span><span lang="uz">5-stol</span></b><span>2 <span lang="ru">мин</span><span lang="uz">daq</span></span></header><ul><li><i>4</i><span lang="ru">Самса с мясом</span><span lang="uz">Go‘shtli somsa</span></li></ul></article></div></div></div></div></section><section class="dev dev--q" id="queue"><div class="card"><h3><span lang="ru">Очередь официантов</span><span lang="uz">Ofitsiantlar navbati</span></h3><ol id="q"></ol><button type="button" class="line" data-do="press"><span lang="ru">Позвать ещё раз</span><span lang="uz">Yana chaqirish</span></button></div></section><section class="dev dev--ow" id="owner"><div class="card"><h3><span lang="ru">Экран владельца</span><span lang="uz">Egasining ekrani</span></h3><div class="nums"><p><b id="on">0</b><span lang="ru">вызовов</span><span lang="uz">chaqiruv</span></p><p><b id="oa">–</b><span lang="ru">в среднем до ответа</span><span lang="uz">javobgacha o‘rtacha</span></p></div><ul id="ol"></ul><p id="ow" role="status"></p><button type="button" id="rush" aria-pressed="false"><span lang="ru">Час пик</span><span lang="uz">Tig‘iz payt</span><i aria-hidden="true"></i></button><small><span lang="ru">Цифры этого показа</span><span lang="uz">Shu ko‘rsatuvdagi raqamlar</span></small></div></section></div>
+<nav class="nav" aria-label="Шаги показа"><ol class="seg"><li><button type="button" data-go="0"><span class="vh"><span lang="ru">Гость нажал.<br>Официант услышал.</span><span lang="uz">Mehmon bosdi.<br>Ofitsiant eshitdi.</span></span></button></li><li><button type="button" data-go="1"><span class="vh"><span lang="ru">Руки заняты, в телефон смотреть некогда</span><span lang="uz">Qo‘l band, telefonga vaqt yo‘q</span></span></button></li><li><button type="button" data-go="2"><span class="vh"><span lang="ru">Вызов приходит голосом в ухо</span><span lang="uz">Chaqiruv quloqqa ovoz bilan keladi</span></span></button></li><li><button type="button" data-go="3"><span class="vh"><span lang="ru">Кухня зовёт так же</span><span lang="uz">Oshxona ham xuddi shunday chaqiradi</span></span></button></li><li><button type="button" data-go="4"><span class="vh"><span lang="ru">Кого звать, решает система</span><span lang="uz">Kimni chaqirishni tizim hal qiladi</span></span></button></li><li><button type="button" data-go="5"><span class="vh"><span lang="ru">Отзывы прямо в меню</span><span lang="uz">Sharhlar menyuning o‘zida</span></span></button></li><li><button type="button" data-go="6"><span class="vh"><span lang="ru">Попробуйте сами</span><span lang="uz">O‘zingiz sinab ko‘ring</span></span></button></li><li><button type="button" data-go="7"><span class="vh"><span lang="ru">Что уже работает и что сделаем для вас</span><span lang="uz">Nima hozir ishlayapti va sizga nima qilamiz</span></span></button></li></ol><div class="nav__b"><button type="button" class="link" data-go="-"><span lang="ru">Назад</span><span lang="uz">Orqaga</span></button><button type="button" class="pill" data-go="+"><span lang="ru">Дальше</span><span lang="uz">Keyingisi</span></button><a class="pill live" href="https://www.birtapcard.uz/restaurant/plov-city/table/1" target="_blank" rel="noopener"><span lang="ru">Открыть ваше меню</span><span lang="uz">Menyungizni ochish</span></a></div><p class="ear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg><span lang="ru">Включите звук: официантов зовут голосом</span><span lang="uz">Ovozni yoqing: ofitsiantlar ovoz bilan chaqiriladi</span></p></nav></main>
+<div id="load" role="status"><img src="/site/a/ph-mark.webp?v=39e86573" width="64" height="64" alt="" decoding="async" ><p><span lang="ru">Открываем зал</span><span lang="uz">Zal ochilyapti</span></p><div><i></i></div></div><p class="nogl"><span lang="ru">Этот браузер не показывает объёмный зал. Откройте страницу в свежем Chrome или Safari.</span><span lang="uz">Bu brauzer hajmli zalni ko‘rsatmaydi. Sahifani yangi Chrome yoki Safari’da oching.</span></p>
+<script>// This file is part of meshoptimizer library and is distributed under the terms of MIT License.
+// Copyright (C) 2016-2026, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
+
+// This is the reference decoder implementation by Jasper St. Pierre.
+// It follows the decoder interface and should be a drop-in replacement for the actual decoder from meshopt_decoder module
+// It is provided for educational value and is not recommended for use in production because it's not performance-optimized.
+
+const MeshoptDecoder = {};
+MeshoptDecoder.supported = true;
+MeshoptDecoder.ready = Promise.resolve();
+
+function assert(cond) {
+	if (!cond) {
+		throw new Error('Assertion failed');
+	}
+}
+
+function dezig(v) {
+	// Equivalent to (v & 1) !== 0 ? ~(v >>> 1) : v >>> 1
+	return (v >>> 1) ^ -(v & 1);
+}
+
+MeshoptDecoder.decodeVertexBuffer = (target, elementCount, byteStride, source, filter) => {
+	assert(source[0] === 0xa0 || source[0] === 0xa1);
+	const version = source[0] & 0x0f;
+
+	const maxBlockElements = Math.min((0x2000 / byteStride) & ~0x000f, 0x100);
+
+	const deltas = new Uint8Array(maxBlockElements * byteStride);
+
+	const tailSize = version === 0 ? byteStride : byteStride + byteStride / 4;
+	const tailDataOffs = source.length - tailSize;
+
+	// What deltas are stored relative to
+	const tempData = source.slice(tailDataOffs, tailDataOffs + byteStride);
+
+	// Channel modes for v1
+	const channels = version === 0 ? null : source.slice(tailDataOffs + byteStride, tailDataOffs + tailSize);
+
+	let srcOffs = 1; // Skip header byte
+
+	const headerModes = [
+		[0, 2, 4, 8], // v0
+		[0, 1, 2, 4], // v1, when control is 0
+		[1, 2, 4, 8], // v1, when control is 1
+	];
+
+	// Attribute blocks
+	for (let dstElemBase = 0; dstElemBase < elementCount; dstElemBase += maxBlockElements) {
+		const attrBlockElementCount = Math.min(elementCount - dstElemBase, maxBlockElements);
+		const groupCount = ((attrBlockElementCount + 0x0f) & ~0x0f) >>> 4;
+		const headerByteCount = ((groupCount + 0x03) & ~0x03) >>> 2;
+
+		// Control modes for v1
+		const controlBitsOffs = srcOffs;
+		srcOffs += version === 0 ? 0 : byteStride / 4;
+
+		// Zero out deltas to simplify logic
+		deltas.fill(0x00);
+
+		// Data blocks
+		for (let byte = 0; byte < byteStride; byte++) {
+			const deltaBase = byte * attrBlockElementCount;
+
+			// Control mode for current byte for v1
+			const controlMode = version === 0 ? 0 : (source[controlBitsOffs + (byte >>> 2)] >>> ((byte & 0x03) << 1)) & 0x03;
+
+			if (controlMode === 2) {
+				// All byte deltas are 0; no data is stored for this byte
+				continue;
+			} else if (controlMode === 3) {
+				// Byte deltas are stored uncompressed with no header bits
+				deltas.set(source.subarray(srcOffs, srcOffs + attrBlockElementCount), deltaBase);
+				srcOffs += attrBlockElementCount;
+				continue;
+			}
+
+			// Header bits are omitted for v1 when using control modes 2/3
+			const headerBitsOffs = srcOffs;
+			srcOffs += headerByteCount;
+
+			for (let group = 0; group < groupCount; group++) {
+				const mode = (source[headerBitsOffs + (group >>> 2)] >>> ((group & 0x03) << 1)) & 0x03;
+				const modeBits = headerModes[version === 0 ? 0 : controlMode + 1][mode];
+
+				const deltaOffs = deltaBase + (group << 4);
+
+				if (modeBits === 0) {
+					// All 16 byte deltas are 0; the size of the encoded block is 0 bytes
+				} else if (modeBits === 1) {
+					// Deltas are using 1-bit sentinel encoding; the size of the encoded block is [2..18] bytes
+					const srcBase = srcOffs;
+					srcOffs += 0x02;
+					for (let m = 0; m < 0x10; m++) {
+						// Bits are stored from least significant to most significant for 1-bit encoding
+						const shift = m & 0x07;
+						let delta = (source[srcBase + (m >>> 3)] >>> shift) & 0x01;
+						if (delta === 1) delta = source[srcOffs++];
+						deltas[deltaOffs + m] = delta;
+					}
+				} else if (modeBits === 2) {
+					// Deltas are using 2-bit sentinel encoding; the size of the encoded block is [4..20] bytes
+					const srcBase = srcOffs;
+					srcOffs += 0x04;
+					for (let m = 0; m < 0x10; m++) {
+						// 0 = >>> 6, 1 = >>> 4, 2 = >>> 2, 3 = >>> 0
+						const shift = 6 - ((m & 0x03) << 1);
+						let delta = (source[srcBase + (m >>> 2)] >>> shift) & 0x03;
+						if (delta === 3) delta = source[srcOffs++];
+						deltas[deltaOffs + m] = delta;
+					}
+				} else if (modeBits === 4) {
+					// Deltas are using 4-bit sentinel encoding; the size of the encoded block is [8..24] bytes
+					const srcBase = srcOffs;
+					srcOffs += 0x08;
+					for (let m = 0; m < 0x10; m++) {
+						// 0 = >>> 6, 1 = >>> 4, 2 = >>> 2, 3 = >>> 0
+						const shift = 4 - ((m & 0x01) << 2);
+						let delta = (source[srcBase + (m >>> 1)] >>> shift) & 0x0f;
+						if (delta === 0xf) delta = source[srcOffs++];
+						deltas[deltaOffs + m] = delta;
+					}
+				} else {
+					// All 16 byte deltas are stored verbatim; the size of the encoded block is 16 bytes
+					deltas.set(source.subarray(srcOffs, srcOffs + 0x10), deltaOffs);
+					srcOffs += 0x10;
+				}
+			}
+		}
+
+		// Go through and apply deltas to data
+		for (let elem = 0; elem < attrBlockElementCount; elem++) {
+			const dstElem = dstElemBase + elem;
+
+			for (let byteGroup = 0; byteGroup < byteStride; byteGroup += 4) {
+				let channelMode = version === 0 ? 0 : channels[byteGroup >>> 2] & 0x03;
+				assert(channelMode !== 0x03);
+
+				if (channelMode === 0) {
+					// Channel 0 (byte deltas): Byte deltas are stored as zigzag-encoded differences between the byte values of the element and the byte values of the previous element in the same position.
+					for (let byte = byteGroup; byte < byteGroup + 4; byte++) {
+						const delta = dezig(deltas[byte * attrBlockElementCount + elem]);
+						const temp = (tempData[byte] + delta) & 0xff; // wrap around
+
+						const dstOffs = dstElem * byteStride + byte;
+						target[dstOffs] = tempData[byte] = temp;
+					}
+				} else if (channelMode === 1) {
+					// Channel 1 (2-byte deltas): 2-byte deltas are computed as zigzag-encoded differences between 16-bit values of the element and the previous element in the same position.
+					for (let byte = byteGroup; byte < byteGroup + 4; byte += 2) {
+						const delta = dezig(deltas[byte * attrBlockElementCount + elem] + (deltas[(byte + 1) * attrBlockElementCount + elem] << 8));
+						let temp = tempData[byte] + (tempData[byte + 1] << 8);
+
+						temp = (temp + delta) & 0xffff; // wrap around
+
+						const dstOffs = dstElem * byteStride + byte;
+						target[dstOffs] = tempData[byte] = temp & 0xff;
+						target[dstOffs + 1] = tempData[byte + 1] = temp >>> 8;
+					}
+				} else if (channelMode === 2) {
+					// Channel 2 (4-byte XOR deltas): 4-byte deltas are computed as XOR between 32-bit values of the element and the previous element in the same position, with an additional rotation applied based on the high 4 bits of the channel mode byte.
+					const byte = byteGroup;
+					const delta =
+						deltas[byte * attrBlockElementCount + elem] +
+						(deltas[(byte + 1) * attrBlockElementCount + elem] << 8) +
+						(deltas[(byte + 2) * attrBlockElementCount + elem] << 16) +
+						(deltas[(byte + 3) * attrBlockElementCount + elem] << 24);
+					let temp = tempData[byte] + (tempData[byte + 1] << 8) + (tempData[byte + 2] << 16) + (tempData[byte + 3] << 24);
+
+					const rot = channels[byteGroup >>> 2] >>> 4;
+					temp = temp ^ ((delta >>> rot) | (delta << (32 - rot))); // rotate and XOR
+
+					const dstOffs = dstElem * byteStride + byte;
+					target[dstOffs] = tempData[byte] = temp & 0xff;
+					target[dstOffs + 1] = tempData[byte + 1] = (temp >>> 8) & 0xff;
+					target[dstOffs + 2] = tempData[byte + 2] = (temp >>> 16) & 0xff;
+					target[dstOffs + 3] = tempData[byte + 3] = temp >>> 24;
+				}
+			}
+		}
+	}
+
+	const tailSizePadded = Math.max(tailSize, version === 0 ? 32 : 24);
+	assert(srcOffs == source.length - tailSizePadded);
+
+	// Filters - only applied if filter isn't undefined or NONE
+	if (filter === 'OCTAHEDRAL') {
+		assert(byteStride === 4 || byteStride === 8);
+
+		const dst = new (byteStride === 4 ? Int8Array : Int16Array)(target.buffer, target.byteOffset, elementCount * 4);
+		const maxInt = byteStride === 4 ? 127 : 32767;
+
+		for (let i = 0; i < elementCount * 4; i += 4) {
+			let x = dst[i + 0],
+				y = dst[i + 1],
+				one = dst[i + 2];
+			x /= one;
+			y /= one;
+			const z = 1.0 - Math.abs(x) - Math.abs(y);
+			const t = Math.max(-z, 0.0);
+			x -= x >= 0 ? t : -t;
+			y -= y >= 0 ? t : -t;
+			const h = maxInt / Math.sqrt(x * x + y * y + z * z);
+			dst[i + 0] = Math.round(x * h);
+			dst[i + 1] = Math.round(y * h);
+			dst[i + 2] = Math.round(z * h);
+			// keep dst[i + 3] as is
+		}
+	} else if (filter === 'QUATERNION') {
+		assert(byteStride === 8);
+
+		const dst = new Int16Array(target.buffer, target.byteOffset, elementCount * 4);
+
+		for (let i = 0; i < elementCount * 4; i += 4) {
+			const inputW = dst[i + 3];
+			const maxComponent = inputW & 0x03;
+			const s = Math.SQRT1_2 / (inputW | 0x03);
+			let x = dst[i + 0] * s;
+			let y = dst[i + 1] * s;
+			let z = dst[i + 2] * s;
+			let w = Math.sqrt(Math.max(0.0, 1.0 - x * x - y * y - z * z));
+			dst[i + ((maxComponent + 1) % 4)] = Math.round(x * 32767);
+			dst[i + ((maxComponent + 2) % 4)] = Math.round(y * 32767);
+			dst[i + ((maxComponent + 3) % 4)] = Math.round(z * 32767);
+			dst[i + ((maxComponent + 0) % 4)] = Math.round(w * 32767);
+		}
+	} else if (filter === 'EXPONENTIAL') {
+		assert((byteStride & 0x03) === 0x00);
+
+		const expBits = new Uint32Array(1);
+		const expFloat = new Float32Array(expBits.buffer);
+
+		const src = new Int32Array(target.buffer, target.byteOffset, elementCount * (byteStride / 4));
+		const dst = new Float32Array(target.buffer, target.byteOffset, elementCount * (byteStride / 4));
+		for (let i = 0; i < elementCount * (byteStride / 4); i++) {
+			const v = src[i];
+			const exp = v >> 24,
+				mantissa = (v << 8) >> 8;
+			expBits[0] = (exp + 127) << 23; // Equivalent to 2**exp
+			dst[i] = expFloat[0] * mantissa;
+		}
+	} else if (filter === 'COLOR') {
+		assert(byteStride === 4 || byteStride === 8);
+
+		const maxInt = (1 << (byteStride * 2)) - 1;
+
+		const data = new (byteStride === 4 ? Uint8Array : Uint16Array)(target.buffer, target.byteOffset, elementCount * 4);
+		const dataSigned = new (byteStride === 4 ? Int8Array : Int16Array)(target.buffer, target.byteOffset, elementCount * 4);
+
+		for (let i = 0; i < elementCount * 4; i += 4) {
+			const y = data[i + 0];
+			const co = dataSigned[i + 1];
+			const cg = dataSigned[i + 2];
+			const alphaInput = data[i + 3];
+
+			// Recover scale from alpha high bit - find highest bit set
+			const alphaBit = 31 - Math.clz32(alphaInput);
+			const as = (1 << (alphaBit + 1)) - 1;
+
+			// YCoCg to RGB conversion
+			const r = y + co - cg;
+			const g = y + cg;
+			const b = y - co - cg;
+
+			// Expand alpha by one bit, replicating last bit
+			let a = alphaInput & (as >> 1);
+			a = (a << 1) | (a & 1);
+
+			// Scale to full range
+			const ss = maxInt / as;
+
+			// Store result
+			data[i + 0] = Math.round(r * ss);
+			data[i + 1] = Math.round(g * ss);
+			data[i + 2] = Math.round(b * ss);
+			data[i + 3] = Math.round(a * ss);
+		}
+	}
+};
+
+function readfifo(fifo, n) {
+	return fifo[(fifo.offset - 1 - n) & (fifo.length - 1)];
+}
+
+function pushfifo(fifo, n) {
+	const offset = fifo.offset;
+	fifo[offset] = n;
+	fifo.offset = (offset + 1) & (fifo.length - 1);
+}
+
+MeshoptDecoder.decodeIndexBuffer = (target, count, byteStride, source) => {
+	assert(source[0] === 0xe1);
+	assert(count % 3 === 0);
+	assert(byteStride === 2 || byteStride === 4);
+
+	let dst;
+	if (byteStride === 2) dst = new Uint16Array(target.buffer);
+	else dst = new Uint32Array(target.buffer);
+
+	const triCount = count / 3;
+
+	let codeOffs = 0x01;
+	let dataOffs = codeOffs + triCount;
+	let codeauxOffs = source.length - 0x10;
+
+	function readLEB128() {
+		let n = 0;
+		for (let i = 0; ; i += 7) {
+			const b = source[dataOffs++];
+			n |= (b & 0x7f) << i;
+
+			if (b < 0x80) return n;
+		}
+	}
+
+	let next = 0,
+		last = 0;
+	const edgefifo = new Uint32Array(32);
+	const vertexfifo = new Uint32Array(16);
+	edgefifo.offset = 0;
+	vertexfifo.offset = 0;
+
+	function decodeIndex(v) {
+		return (last += dezig(v));
+	}
+
+	let dstOffs = 0;
+	for (let i = 0; i < triCount; i++) {
+		const code = source[codeOffs++];
+		const b0 = code >>> 4,
+			b1 = code & 0x0f;
+
+		if (b0 < 0x0f) {
+			const a = readfifo(edgefifo, (b0 << 1) + 0),
+				b = readfifo(edgefifo, (b0 << 1) + 1);
+			let c = -1;
+
+			if (b1 === 0x00) {
+				c = next++;
+				pushfifo(vertexfifo, c);
+			} else if (b1 < 0x0d) {
+				c = readfifo(vertexfifo, b1);
+			} else if (b1 === 0x0d) {
+				c = --last;
+				pushfifo(vertexfifo, c);
+			} else if (b1 === 0x0e) {
+				c = ++last;
+				pushfifo(vertexfifo, c);
+			} else if (b1 === 0x0f) {
+				const v = readLEB128();
+				c = decodeIndex(v);
+				pushfifo(vertexfifo, c);
+			}
+
+			// fifo pushes happen backwards
+			pushfifo(edgefifo, b);
+			pushfifo(edgefifo, c);
+			pushfifo(edgefifo, c);
+			pushfifo(edgefifo, a);
+
+			dst[dstOffs++] = a;
+			dst[dstOffs++] = b;
+			dst[dstOffs++] = c;
+		} else {
+			// b0 === 0x0F
+			let a = -1,
+				b = -1,
+				c = -1;
+
+			if (b1 < 0x0e) {
+				const e = source[codeauxOffs + b1];
+				const z = e >>> 4,
+					w = e & 0x0f;
+
+				a = next++;
+
+				if (z === 0x00) b = next++;
+				else b = readfifo(vertexfifo, z - 1);
+
+				if (w === 0x00) c = next++;
+				else c = readfifo(vertexfifo, w - 1);
+
+				pushfifo(vertexfifo, a);
+				if (z === 0x00) pushfifo(vertexfifo, b);
+				if (w === 0x00) pushfifo(vertexfifo, c);
+			} else {
+				const e = source[dataOffs++];
+				if (e === 0x00) next = 0;
+
+				const z = e >>> 4,
+					w = e & 0x0f;
+
+				if (b1 === 0x0e) a = next++;
+				else a = decodeIndex(readLEB128());
+
+				if (z === 0x00) b = next++;
+				else if (z === 0x0f) b = decodeIndex(readLEB128());
+				else b = readfifo(vertexfifo, z - 1);
+
+				if (w === 0x00) c = next++;
+				else if (w === 0x0f) c = decodeIndex(readLEB128());
+				else c = readfifo(vertexfifo, w - 1);
+
+				pushfifo(vertexfifo, a);
+				if (z === 0x00 || z === 0x0f) pushfifo(vertexfifo, b);
+				if (w === 0x00 || w === 0x0f) pushfifo(vertexfifo, c);
+			}
+
+			pushfifo(edgefifo, a);
+			pushfifo(edgefifo, b);
+			pushfifo(edgefifo, b);
+			pushfifo(edgefifo, c);
+			pushfifo(edgefifo, c);
+			pushfifo(edgefifo, a);
+
+			dst[dstOffs++] = a;
+			dst[dstOffs++] = b;
+			dst[dstOffs++] = c;
+		}
+	}
+};
+
+MeshoptDecoder.decodeIndexSequence = (target, count, byteStride, source) => {
+	assert(source[0] === 0xd1);
+	assert(byteStride === 2 || byteStride === 4);
+
+	let dst;
+	if (byteStride === 2) dst = new Uint16Array(target.buffer);
+	else dst = new Uint32Array(target.buffer);
+
+	let dataOffs = 0x01;
+
+	function readLEB128() {
+		let n = 0;
+		for (let i = 0; ; i += 7) {
+			const b = source[dataOffs++];
+			n |= (b & 0x7f) << i;
+
+			if (b < 0x80) return n;
+		}
+	}
+
+	const last = new Uint32Array(2);
+
+	for (let i = 0; i < count; i++) {
+		const v = readLEB128();
+		const b = v & 0x01;
+		const delta = dezig(v >>> 1);
+		dst[i] = last[b] += delta;
+	}
+};
+
+MeshoptDecoder.decodeGltfBuffer = (target, count, size, source, mode, filter) => {
+	const table = {
+		ATTRIBUTES: MeshoptDecoder.decodeVertexBuffer,
+		TRIANGLES: MeshoptDecoder.decodeIndexBuffer,
+		INDICES: MeshoptDecoder.decodeIndexSequence,
+	};
+	assert(table[mode] !== undefined);
+	table[mode](target, count, size, source, filter);
+};
+
+MeshoptDecoder.decodeGltfBufferAsync = (count, size, source, mode, filter) => {
+	const target = new Uint8Array(count * size);
+	MeshoptDecoder.decodeGltfBuffer(target, count, size, source, mode, filter);
+	return Promise.resolve(target);
+};
+
+// node.js interface:
+// for (let k in MeshoptDecoder) exports[k] = MeshoptDecoder[k];
+
+
+
+/* Рисует зал: свой небольшой движок на WebGL2. Свет неба и солнца запечён в вершины, живые тени только от тех, кто ходит. */
+const V3 = {
+  add: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k],
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: (a) => Math.hypot(a[0], a[1], a[2]),
+  norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l] },
+  mix: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t],
+}
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x) }
+/** Матрицы 4×4 по столбцам */
+const mul4 = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s } return o }
+const view4 = (eye, at, up = [0, 0, 1]) => {
+  const z = V3.norm(V3.sub(eye, at)), x = V3.norm(V3.cross(up, z)), y = V3.cross(z, x)
+  return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -V3.dot(x, eye), -V3.dot(y, eye), -V3.dot(z, eye), 1])
+}
+/** Перспектива со сдвигом кадра: ox, oy в долях полуэкрана */
+const persp4 = (fov, asp, n, f, ox = 0, oy = 0) => { const t = 1 / Math.tan(fov / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, -ox, -oy, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]) }
+const ortho4 = (w, h, n, f) => new Float32Array([1 / w, 0, 0, 0, 0, 1 / h, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1])
+
+const SUN = V3.norm([-.42, -.62, 1]), MAXC = 16, MAXF = 8, BONES = 45
+
+const VERT = `#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+layout(location=0) in vec3 aP;layout(location=1) in uvec2 aB;layout(location=2) in vec2 aN;layout(location=3) in vec2 aT;layout(location=4) in vec4 aL;
+uniform mat4 uVP;uniform vec4 uC;uniform int uFig,uRow;uniform float uMir;uniform sampler2D uBones,uMats;
+out vec3 vP,vN,vC,vG;out vec4 vO;out vec2 vT;
+vec3 lin(vec3 c){return c*(c*(c*.305306011+.682171111)+.012522878);}
+void main(){
+ vec3 p=aP*uC.w+uC.xyz,n=vec3(aN,1.-abs(aN.x)-abs(aN.y));
+ if(n.z<0.)n.xy=(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);
+ if(uFig>=0){int b=int(aB.x)*3;vec4 a=texelFetch(uBones,ivec2(b,uFig),0),c=texelFetch(uBones,ivec2(b+1,uFig),0),d=texelFetch(uBones,ivec2(b+2,uFig),0),q=vec4(p,1.);
+  p=vec3(dot(a,q),dot(c,q),dot(d,q));n=vec3(dot(a.xyz,n),dot(c.xyz,n),dot(d.xyz,n));}
+ n/=max(length(n),1e-6);
+#ifdef DEPTH
+ p-=n*.004;
+#endif
+ vP=p;vN=n;gl_Position=uVP*vec4(p.xy,p.z*uMir,1.);
+#ifndef DEPTH
+ int m=int(aB.y)*2;vec4 c0=texelFetch(uMats,ivec2(m,uRow),0);vO=texelFetch(uMats,ivec2(m+1,uRow),0);
+ vC=lin(c0.rgb);vG=aL.rgb*aL.rgb*1.25;vO.w=aL.a*aL.a;vO.z*=4.;vT=aT;
+#endif
+}`
+
+const LIGHT = `
+uniform vec3 uEye,uSun,uSkyC,uSunC;uniform highp sampler2DShadow uSh;uniform mat4 uShM;uniform float uShR,uExp,uMir,uFade;
+float shade(vec3 p,vec3 n){
+ vec3 s=(uShM*vec4(p+n*.018,1.)).xyz*.5+.5;
+ if(s.x<.0||s.y<.0||s.x>1.||s.y>1.)return 1.;
+ float v=0.;
+ for(int i=0;i<TAPS;i++){float r=sqrt((float(i)+.5)/float(TAPS)),a=float(i)*2.39996;v+=texture(uSh,vec3(s.xy+vec2(cos(a),sin(a))*r*uShR,s.z-.0006));}
+ return v/float(TAPS);
+}
+vec3 env(vec3 r,float k){
+ vec3 c=mix(vec3(.40,.37,.34),vec3(.92,.95,1.),smoothstep(-.5-k*.3,.45+k*.5,r.z));
+ float a=max(dot(r,uSun),0.);
+ c+=vec3(1.5,1.4,1.25)*smoothstep(.955-k*.75,.975+k*.02,a)*mix(1.9,.16,sqrt(k));
+ float w=smoothstep(.10+k*.5,.02,abs(r.x*.75-r.y*.66-.25))*smoothstep(.05,.3,r.z);
+ return c+vec3(.55)*w*(1.-k);
+}
+vec3 tone(vec3 c){
+ c*=uExp;float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;
+ float p=max(c.r,max(c.g,c.b));const float s=.76;
+ if(p>s){float d=1.-s,q=1.-d*d/(p+d-s);c*=q/p;float g=1.-1./(.15*(p-q)+1.);c=mix(c,vec3(q),g);}
+ return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));
+}
+vec3 surface(vec3 al,vec3 n,vec3 gi,float su,float ro,float me,float em){
+ vec3 v=normalize(uEye-vP);float nv=clamp(dot(n,v),.02,1.);
+ vec3 f0=mix(vec3(.04),al,me),d=al*(1.-me)*(gi*uSkyC+su*uSunC);
+ vec3 f=f0+(max(vec3(1.-ro),f0)-f0)*pow(1.-nv,5.);
+ float oc=clamp(dot(gi,vec3(.4))+.08,0.,1.);
+ vec3 h=normalize(v+uSun);float a=max(ro*ro,.01),nh=max(dot(n,h),0.),q=nh*nh*(a*a-1.)+1.;
+ vec3 sp=env(reflect(-v,n),ro)*f*oc+f*min(a*a/(q*q)*.06,6.)*su*uSunC;
+ return d+sp+al*em;
+}`
+
+const FRAG = `#version 300 es
+precision highp float;precision highp int;
+in vec3 vP,vN,vC,vG;in vec4 vO;in vec2 vT;out vec4 o;
+uniform sampler2D uTex;uniform float uDyn;uniform vec3 uAmb;uniform vec4 uGlow;
+${LIGHT}
+vec3 lin(vec3 c){return c*(c*(c*.305306011+.682171111)+.012522878);}
+void main(){
+ vec3 n=normalize(vN),al=vC;float ro=vO.x,me=vO.y,em=vO.z,su=vO.w;vec3 gi=vG;
+#ifdef ATLAS
+ al*=lin(texture(uTex,vT).rgb);
+#endif
+#ifdef WOOD
+ al=lin(texture(uTex,vP.xy*vec2(.55,.9)+floor(vP.yx/2.6)*.37).rgb)*1.25;
+#endif
+#ifdef GRANITE
+ {vec3 w=abs(n);vec2 q=w.z>.5?vP.xy:w.y>.5?vP.xz:vP.yz;al=lin(texture(uTex,q*.9).rgb)*.75;}
+#endif
+#ifdef PAPER
+ al=lin(texture(uTex,vP.yz*vec2(.55,.55)).rgb)*1.05;
+#endif
+#ifdef TILE
+ {vec2 q=(abs(n.y)>.5?vP.xz:vP.yz)/vec2(.15),w=fwidth(q),g=abs(fract(q)-.5);float l=max(smoothstep(.5-.045-w.x,.5-.02,g.x),smoothstep(.5-.045-w.y,.5-.02,g.y));
+  vec2 c=floor(q);float r=fract(sin(dot(c,vec2(12.9,78.2)))*437.5);al*=mix(.97,1.03,r);al*=1.-.20*l*clamp(1.-w.x*1.2,0.,1.);}
+#endif
+#ifdef SCREEN
+ {vec3 c=lin(texture(uTex,vT).rgb);o=vec4(tone(c*.86/uExp+env(reflect(normalize(vP-uEye),n),.15)*.03),1.)*uFade;return;}
+#endif
+ if(uDyn>0.){gi*=mix(vec3(1.),uAmb,.55);su*=pow(clamp((dot(n,uSun)+.12)/1.12,0.,1.),1.1);}
+ su*=uMir<0.?1.:shade(vP,n);
+ vec3 c=surface(al,n,gi,su,ro,me,em);
+ c+=uGlow.rgb*uGlow.a*pow(1.-clamp(dot(n,normalize(uEye-vP)),0.,1.),2.2);
+ c=tone(c);
+ if(uMir<0.){if(vP.z<.0)discard;o=vec4(mix(vec3(.93,.925,.91),c,exp(-vP.z*1.7)),1.);}
+ else o=vec4(c,1.)*uFade;
+}`
+
+/* Пол: мраморная плитка, запечённый свет, круги вызова под столами */
+const FLOORV = `#version 300 es
+precision highp float;layout(location=0) in vec2 aQ;uniform mat4 uVP;uniform vec4 uRect;uniform float uZ;out vec3 vP;out vec2 vQ;
+void main(){vQ=aQ;vP=vec3(mix(uRect.xy,uRect.zw,aQ),uZ);gl_Position=uVP*vec4(vP,1.);}`
+const FLOORF = `#version 300 es
+precision highp float;precision highp int;in vec3 vP;in vec2 vQ;out vec4 o;
+uniform sampler2D uTex,uSkyT,uSunT;uniform vec4 uCall[${MAXC}],uFeet[${MAXF}];uniform int uNC,uNF;uniform float uRef;
+${LIGHT}
+vec3 lin(vec3 c){return c*(c*(c*.305306011+.682171111)+.012522878);}
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){
+ vec2 t=vP.xy/.6,id=floor(t),f=t-id,dx=dFdx(t)*.25,dy=dFdy(t)*.25;
+ float h=fract(sin(dot(id,vec2(127.1,311.7)))*43758.5),h2=fract(h*57.31),h3=fract(h*133.7);
+ if(h2>.5)f.x=1.-f.x;if(h3>.5)f.y=1.-f.y;
+ vec2 c=vec2(floor(h*4.),floor(fract(h*17.)*4.));
+ vec3 al=lin(textureGrad(uTex,(c+clamp(f,.002,.998))*.25,dx,dy).rgb);
+ vec3 g=texture(uSkyT,vec2(vQ.x,1.-vQ.y)).rgb;g=g*g*1.25;float su=texture(uSunT,vec2(vQ.x,1.-vQ.y)).r;su*=su;
+ float ao=1.;
+ for(int i=0;i<uNF;i++){vec2 d=vP.xy-uFeet[i].xy;ao*=1.-uFeet[i].z*exp(-dot(d,d)/(uFeet[i].w*uFeet[i].w));}
+ g*=ao;su*=shade(vP,vec3(0,0,1));
+ vec3 k=surface(al,vec3(0,0,1),g,su,.30,0.,0.);
+ float m=0.,w=0.;
+ for(int i=0;i<uNC;i++){vec4 q=uCall[i];float d=box(vP.xy-q.xy,vec2(.98,1.16),.42);
+  m=max(m,q.w*(.20*smoothstep(.50,-.30,d)+.85*smoothstep(.022,.008,abs(d-.02))));
+  float r=fract(q.z);w=max(w,q.w*(1.-r)*(1.-r)*smoothstep(.030,.004,abs(d-.06-r*.75)));}
+ vec3 mint=vec3(0.,.723,.440);
+ k=mix(k,mint*(.45+.55*clamp(dot(g,vec3(.4))+su*.5,0.,1.)),clamp(m,0.,.92));k=mix(k,mint,w*.75);
+ o=vec4(tone(k),1.);o*=mix(1.,1.-uRef,clamp(1.-m*.6,0.,1.))*uFade;
+}`
+/* Мягкая тень плиты на белой странице */
+const GROUNDF = `#version 300 es
+precision highp float;in vec3 vP;out vec4 o;uniform vec4 uBox;uniform float uFade;
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){vec2 p=vP.xy-uBox.xy;float a=box(p,uBox.zw,.3),b=box(p-vec2(.55,.8),uBox.zw,.9);
+ float s=.17*exp(-max(a,0.)*3.6)+.11*smoothstep(2.8,-.9,b);o=vec4(vec3(.10,.085,.07)*s,s)*uFade;}`
+/* Дорожка на полу: точки бегут туда, куда идёт человек */
+const PATHV = `#version 300 es
+precision highp float;layout(location=0) in vec4 aQ;uniform mat4 uVP;out vec2 vQ;void main(){vQ=aQ.zw;gl_Position=uVP*vec4(aQ.xy,.006,1.);}`
+const PATHF = `#version 300 es
+precision highp float;in vec2 vQ;out vec4 o;uniform vec4 uCol;uniform vec3 uRun;
+void main(){if(vQ.x<uRun.x||vQ.x>uRun.y)discard;float u=fract((vQ.x-uRun.z)/.24)-.5;vec2 d=vec2(u*.24,vQ.y*.07);float r=length(d),w=fwidth(r);
+ float a=smoothstep(.040+w,.040-w,r)*uCol.a*smoothstep(0.,.25,vQ.x-uRun.x)*smoothstep(0.,.2,uRun.y-vQ.x);o=vec4(uCol.rgb*a,a);}`
+const DEPTHF = `#version 300 es
+precision mediump float;void main(){}`
+
+function unpack(buf) {
+  const u8 = new Uint8Array(buf), n = new DataView(u8.buffer, u8.byteOffset).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(u8.subarray(4, 4 + n))), body = u8.subarray(4 + n), out = {}
+  for (const k in head) {
+    const d = head[k], cut = ([o, l]) => body.subarray(o, o + l)
+    d.streams = d.v.map(([s, o, l]) => { const t = new Uint8Array(d.n * s); MeshoptDecoder.decodeVertexBuffer(t, d.n, s, cut([o, l])); return t })
+    const ix = new Uint8Array(d.t * 12)
+    MeshoptDecoder.decodeIndexBuffer(ix, d.t * 3, 4, cut(d.i))
+    d.index = new Uint32Array(ix.buffer); out[k] = d
+  }
+  return out
+}
+
+function createStage(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, stencil: true, powerPreference: 'high-performance' })
+  if (!gl) return null
+  const progs = {}
+  const compile = (name, vs, fs, def = []) => {
+    const d = def.map((x) => `#define ${x}\n`).join(''), put = (s) => s.replace('#version 300 es\n', `#version 300 es\n${d}`)
+    const p = gl.createProgram()
+    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, put(s)); gl.compileShader(h); gl.attachShader(p, h); p['s' + t] = h }
+    gl.linkProgram(p)
+    progs[name] = { p, u: {}, name }
+  }
+  const use = (name) => {
+    const g = progs[name]
+    if (!g.ok) {
+      if (!gl.getProgramParameter(g.p, gl.LINK_STATUS)) throw new Error(name + ': ' + gl.getProgramInfoLog(g.p) + gl.getShaderInfoLog(g.p['s' + gl.VERTEX_SHADER]) + gl.getShaderInfoLog(g.p['s' + gl.FRAGMENT_SHADER]))
+      const n = gl.getProgramParameter(g.p, gl.ACTIVE_UNIFORMS)
+      for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(g.p, i); g.u[a.name.replace('[0]', '')] = gl.getUniformLocation(g.p, a.name) }
+      g.ok = true
+    }
+    gl.useProgram(g.p)
+    return g.u
+  }
+  const KINDS = { solid: [], atlas: ['ATLAS'], wood: ['WOOD'], granite: ['GRANITE'], paper: ['PAPER'], tile: ['TILE'], screen: ['SCREEN'] }
+  const build = (taps) => {
+    for (const k in KINDS) compile(k, VERT, FRAG, [...KINDS[k], `TAPS ${taps}`])
+    compile('floor', FLOORV, FLOORF, [`TAPS ${taps}`])
+  }
+  compile('depth', VERT, DEPTHF, ['DEPTH']), compile('ground', FLOORV, GROUNDF), compile('path', PATHV, PATHF)
+
+  const texture = (w, h, fmt, type, data, filter = gl.NEAREST) => {
+    const t = gl.createTexture()
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt[0], w, h, 0, fmt[1], type, data)
+    for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b)
+    return t
+  }
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic')
+  const picture = (img, { wrap = true, mips = true, flip = false } = {}) => {
+    const t = gl.createTexture()
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, flip)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false)
+    const w = wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, w); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, w)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR)
+    if (mips) { gl.generateMipmap(gl.TEXTURE_2D); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))) }
+    return t
+  }
+
+  const S = { gl, tex: {}, parts: {}, items: [], dyn: [], rows: 0, mats: new Uint8Array(256 * 4 * 128), dpr: 1, reflect: true, shadow: 2048, calls: [], feet: [], paths: [], exp: 1, fade: 1 }
+  const buffer = (data, target = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b }
+
+  /** Раскладывает набор по видеопамяти; у сидящих свой свет для каждого места */
+  S.load = (pack) => {
+    for (const k in pack) {
+      const d = pack[k], g = { c: [...d.c, d.s], m: d.m, x: d.x, count: d.t * 3, vao: [] }, v = d.streams.map((s) => buffer(s)), idx = d.n < 65536 ? new Uint16Array(d.index) : d.index
+      g.type = d.n < 65536 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT; g.lights = d.l
+      const ib = buffer(idx, gl.ELEMENT_ARRAY_BUFFER), first = d.uv ? 3 : 2
+      for (let i = first; i < v.length; i++) {
+        const a = gl.createVertexArray()
+        gl.bindVertexArray(a)
+        gl.bindBuffer(gl.ARRAY_BUFFER, v[0]); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 8, 0); gl.enableVertexAttribArray(1); gl.vertexAttribIPointer(1, 2, gl.UNSIGNED_BYTE, 8, 6)
+        gl.bindBuffer(gl.ARRAY_BUFFER, v[1]); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.SHORT, true, 4, 0)
+        if (d.uv) { gl.bindBuffer(gl.ARRAY_BUFFER, v[2]); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.UNSIGNED_SHORT, true, 4, 0) }
+        gl.bindBuffer(gl.ARRAY_BUFFER, v[i]); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.UNSIGNED_BYTE, true, 4, 0)
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bindVertexArray(null); g.vao.push(a)
+      }
+      S.parts[k] = g
+      d.streams = d.index = null
+    }
+  }
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+  /** Строка красок для предмета; swap меняет отдельные цвета */
+  S.paint = (part, swap = {}) => {
+    const row = S.rows++
+    S.parts[part].m.forEach(([n, c, r, m, e], i) => { const o = (row * 256 + i * 2) * 4; S.mats.set([...hex(swap[n] ?? swap[n.split(':')[0]] ?? c), 255, r * 255, m * 255, Math.min(255, e * 64), 255], o) })
+    S.matsDirty = true
+    return row
+  }
+  /** Предмет в кадре: fig — строка костей или −1 */
+  S.item = (part, { kind = 'solid', fig = -1, swap, light = 0, dyn = 0, cast = false, mirror = true, visible = true } = {}) => {
+    const it = { part: S.parts[part], kind, fig, row: S.paint(part, swap), light, dyn, cast, mirror, visible, amb: [1, 1, 1], glow: [0, 0, 0, 0] }
+    S.items.push(it)
+    return it
+  }
+  S.bones = (n) => { S.nf = n; S.bone = new Float32Array(n * BONES * 12); S.boneTex = texture(BONES * 3, n, [gl.RGBA32F, gl.RGBA], gl.FLOAT, null) }
+
+  const quad = gl.createVertexArray()
+  gl.bindVertexArray(quad); buffer(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+  const ribbon = gl.createVertexArray(), rb = gl.createBuffer()
+  gl.bindVertexArray(ribbon); gl.bindBuffer(gl.ARRAY_BUFFER, rb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null)
+
+  let shTex, shFb, shSize = 0
+  const shadowMap = () => {
+    if (shSize === S.shadow) return
+    shSize = S.shadow
+    if (shTex) gl.deleteTexture(shTex), gl.deleteFramebuffer(shFb)
+    shTex = texture(shSize, shSize, [gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT], gl.UNSIGNED_INT, null, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL)
+    shFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, shFb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shTex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE)
+  }
+  const shM = mul4(ortho4(9.6, 8.2, 1, 40), view4(V3.add([0, 0, 0], SUN, 20), [0, 0, .4], [0, 1, 0]))
+  const bind = (unit, t, loc) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); if (loc) gl.uniform1i(loc, unit) }
+
+  const common = (u, cam, mir) => {
+    gl.uniformMatrix4fv(u.uVP, false, cam.vp); gl.uniform3fv(u.uEye, cam.eye); gl.uniform3fv(u.uSun, SUN); gl.uniform3fv(u.uSkyC, S.sky); gl.uniform3fv(u.uSunC, S.sun)
+    gl.uniformMatrix4fv(u.uShM, false, shM); gl.uniform1f(u.uShR, .0042); gl.uniform1f(u.uExp, S.exp); gl.uniform1f(u.uMir, mir); gl.uniform1f(u.uFade, S.fade)
+    gl.uniform1i(u.uSh, 2)
+  }
+  const draw = (cam, mir) => {
+    for (const k in KINDS) {
+      let u = null
+      for (const it of S.items) {
+        if (it.kind !== k || !it.visible || (mir < 0 && !it.mirror)) continue
+        if (!u) { u = use(k); common(u, cam, mir); gl.uniform1i(u.uBones, 0); gl.uniform1i(u.uMats, 1); if (k !== 'solid' && k !== 'tile') bind(3, S.tex[k], u.uTex) }
+        gl.uniform4fv(u.uC, it.part.c); gl.uniform1i(u.uFig, it.fig); gl.uniform1i(u.uRow, it.row); gl.uniform1f(u.uDyn, it.dyn); gl.uniform3fv(u.uAmb, it.amb); gl.uniform4fv(u.uGlow, it.glow)
+        gl.bindVertexArray(it.part.vao[it.light]); gl.drawElements(gl.TRIANGLES, it.part.count, it.part.type, 0)
+      }
+    }
+  }
+  S.sky = [.60, .615, .64]; S.sun = [.62, .575, .50]
+  const rect = [-7, -6.2, 7, 6.2]
+  const calls = new Float32Array(MAXC * 4), feet = new Float32Array(MAXF * 4)
+
+  S.size = (w, h, dpr) => { S.w = w; S.h = h; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); S.dpr = dpr }
+  S.camera = ({ eye, at, fov, ox = 0, oy = 0, near = .15, far = 90 }) => { const P = persp4(fov, S.w / S.h, near, far, ox, oy), v = view4(eye, at); return { eye, at, fov, vp: mul4(P, v) } }
+  S.render = (cam) => {
+    shadowMap()
+    if (S.matsDirty) { S.matTex ??= texture(256, 128, [gl.RGBA8, gl.RGBA], gl.UNSIGNED_BYTE, S.mats); gl.bindTexture(gl.TEXTURE_2D, S.matTex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 128, gl.RGBA, gl.UNSIGNED_BYTE, S.mats); S.matsDirty = false }
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S.boneTex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, BONES * 3, S.nf, gl.RGBA, gl.FLOAT, S.bone)
+    bind(1, S.matTex)
+    // тени идущих
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shFb); gl.viewport(0, 0, shSize, shSize); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(gl.CCW)
+    let u = use('depth')
+    gl.uniformMatrix4fv(u.uVP, false, shM); gl.uniform1f(u.uMir, 1); gl.uniform1i(u.uBones, 0)
+    for (const it of S.items) if (it.cast && it.visible) { gl.uniform4fv(u.uC, it.part.c); gl.uniform1i(u.uFig, it.fig); gl.bindVertexArray(it.part.vao[it.light]); gl.drawElements(gl.TRIANGLES, it.part.count, it.part.type, 0) }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
+    bind(2, shTex)
+    // тень плиты на странице
+    u = use('ground'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.bindVertexArray(quad)
+    gl.uniformMatrix4fv(u.uVP, false, cam.vp); gl.uniform4f(u.uRect, -12, -11, 13, 13); gl.uniform1f(u.uZ, -.3); gl.uniform4f(u.uBox, 0, 0, 7.34, 6.54); gl.uniform1f(u.uFade, S.fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    u = use('floor'); common(u, cam, 1); gl.uniform4fv(u.uRect, rect); gl.uniform1f(u.uZ, 0)
+    bind(3, S.tex.marble, u.uTex); bind(4, S.tex.floorSky, u.uSkyT); bind(5, S.tex.floorSun, u.uSunT)
+    if (S.reflect) {
+      gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.ALWAYS, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE); gl.colorMask(false, false, false, false); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      gl.colorMask(true, true, true, true); gl.stencilFunc(gl.EQUAL, 1, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.frontFace(gl.CW)
+      draw(cam, -1)
+      gl.frontFace(gl.CCW); gl.disable(gl.STENCIL_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND)
+      u = use('floor'); gl.bindVertexArray(quad); bind(3, S.tex.marble)
+    }
+    gl.enable(gl.DEPTH_TEST)
+    calls.fill(0); S.calls.slice(0, MAXC).forEach((c, i) => calls.set(c, i * 4)); feet.fill(0); S.feet.slice(0, MAXF).forEach((c, i) => feet.set(c, i * 4))
+    gl.uniform1f(u.uRef, S.reflect ? .085 : 0); gl.uniform4fv(u.uCall, calls); gl.uniform1i(u.uNC, Math.min(MAXC, S.calls.length)); gl.uniform4fv(u.uFeet, feet); gl.uniform1i(u.uNF, Math.min(MAXF, S.feet.length))
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE)
+    draw(cam, 1)
+    // дорожки
+    if (S.paths.length) {
+      u = use('path'); gl.enable(gl.BLEND); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.uniformMatrix4fv(u.uVP, false, cam.vp); gl.bindVertexArray(ribbon); gl.bindBuffer(gl.ARRAY_BUFFER, rb)
+      for (const p of S.paths) { gl.bufferData(gl.ARRAY_BUFFER, p.v, gl.DYNAMIC_DRAW); gl.uniform4fv(u.uCol, p.c); gl.uniform3f(u.uRun, p.from, p.to, p.shift); gl.drawArrays(gl.TRIANGLE_STRIP, 0, p.v.length / 4) }
+      gl.depthMask(true)
+    }
+    gl.bindVertexArray(null)
+  }
+  S.quality = (taps) => { if (S.taps !== taps) { S.taps = taps; build(taps) } }
+  S.picture = picture
+  S.updateScreen = (cv) => { if (!S.tex.screen) S.tex.screen = picture(cv, { wrap: false, flip: true }); else { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, S.tex.screen); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D) } }
+  /** Точка зала на экране: x, y в пикселях страницы, z > 0 если впереди */
+  S.project = (cam, p) => { const m = cam.vp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * .5 + .5) * S.w, (.5 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * .5) * S.h, w] }
+  return S
+}
+
+/* Загрузка: сжатая геометрия, картинки, ход загрузки */
+/** Распаковка gzip для старых браузеров без DecompressionStream */
+function gunzip(src) {
+  let p = 10, bit = 0, buf = 0
+  const f = src[3]
+  if (f & 4) p += 2 + src[p] + (src[p + 1] << 8)
+  if (f & 8) while (src[p++]);
+  if (f & 16) while (src[p++]);
+  if (f & 2) p += 2
+  const out = new Uint8Array(new DataView(src.buffer, src.byteOffset).getUint32(src.length - 4, true))
+  let o = 0
+  const bits = (n) => { while (bit < n) { buf |= src[p++] << bit; bit += 8 } const v = buf & ((1 << n) - 1); buf >>>= n; bit -= n; return v }
+  const tree = (l) => { const c = new Uint16Array(16), s = new Uint16Array(l.length), at = new Uint16Array(16); for (const x of l) c[x]++; c[0] = 0; for (let i = 1; i < 16; i++) at[i] = at[i - 1] + c[i - 1]; l.forEach((x, i) => { if (x) s[at[x]++] = i }); return { c, s } }
+  const sym = ({ c, s }) => { let code = 0, first = 0, ix = 0; for (let l = 1; l < 16; l++) { code |= bits(1); const n = c[l]; if (code - n < first) return s[ix + (code - first)]; ix += n; first = (first + n) << 1; code <<= 1 } throw new Error('gzip') }
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], DE = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13]
+  for (let last = 0; !last;) {
+    last = bits(1)
+    const type = bits(2)
+    if (!type) { buf = bit = 0; const n = src[p] | (src[p + 1] << 8); p += 4; out.set(src.subarray(p, p + n), o); p += n; o += n; continue }
+    let L, D
+    if (type === 1) { const l = Array.from({ length: 288 }, (_, i) => i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8); L = tree(l); D = tree(Array(30).fill(5)) } else {
+      const hl = bits(5) + 257, hd = bits(5) + 1, hc = bits(4) + 4, cl = Array(19).fill(0), ord = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
+      for (let i = 0; i < hc; i++) cl[ord[i]] = bits(3)
+      const c = tree(cl), l = []
+      while (l.length < hl + hd) { const s = sym(c); if (s < 16) l.push(s); else { const v = s === 16 ? l[l.length - 1] : 0; let n = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (n--) l.push(v) } }
+      L = tree(l.slice(0, hl)); D = tree(l.slice(hl))
+    }
+    for (;;) { const s = sym(L); if (s < 256) out[o++] = s; else if (s === 256) break; else { const n = LB[s - 257] + bits(LE[s - 257]), d = sym(D), q = DB[d] + bits(DE[d]); for (let i = 0; i < n; i++, o++) out[o] = out[o - q] } }
+  }
+  return out
+}
+async function fetchBytes(url, tick) {
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(url + ' ' + r.status)
+  if (!r.body?.getReader) { const b = new Uint8Array(await r.arrayBuffer()); tick?.(b.length); return b }
+  const rd = r.body.getReader(), got = []
+  let n = 0
+  for (;;) { const { done, value } = await rd.read(); if (done) break; got.push(value); n += value.length; tick?.(n) }
+  const all = new Uint8Array(n)
+  n = 0
+  for (const g of got) { all.set(g, n); n += g.length }
+  return all
+}
+async function unzip(u8) {
+  if (u8[0] !== 31 || u8[1] !== 139) return u8.slice()
+  if (typeof DecompressionStream === 'function') try { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) } catch {}
+  return gunzip(u8)
+}
+const loadImage = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => no(new Error('картинка ' + url.slice(0, 60))); i.src = url })
+
+/* Люди зала: кости, походка, руки, и кто кому пошёл. Формулы поз те же, что в модели (figs.py). */
+const HIPS = 0, TORSO = 1, HEAD = 2, EYES = 3, ARM = [4, 14], HAND = 24, LEG = [29, 36], FOOT = [43, 44], AR = 10, LR = 7, TAU = Math.PI * 2
+const COLS = [-5.35, -2.68, 0, 2.68, 5.35], ROWS = [.95, -1.95, -4.85], TOP = .68
+const TABLES = { 1: [2.55, 3.95], 2: [5.25, 3.95] }
+COLS.slice(0, 4).forEach((x, i) => { TABLES[3 + i] = [x, ROWS[0]] }); COLS.forEach((x, i) => { TABLES[7 + i] = [x, ROWS[1]]; TABLES[12 + i] = [x, ROWS[2]] })
+const SEATS = [[-.30, .63, 0], [.30, .63, 0], [-.30, -.63, Math.PI], [.30, -.63, Math.PI]]
+
+/** Кость i фигурки: оси x, y, z и начало; строки 3×4 */
+function bone(B, j, x, y, z, o, k = 1) {
+  B[j] = x[0] * k; B[j + 1] = y[0] * k; B[j + 2] = z[0] * k; B[j + 3] = o[0]; B[j + 4] = x[1] * k; B[j + 5] = y[1] * k; B[j + 6] = z[1] * k; B[j + 7] = o[1]; B[j + 8] = x[2] * k; B[j + 9] = y[2] * k; B[j + 10] = z[2] * k; B[j + 11] = o[2]
+}
+const turn = (B, t, v) => [B[t] * v[0] + B[t + 1] * v[1] + B[t + 2] * v[2], B[t + 4] * v[0] + B[t + 5] * v[1] + B[t + 6] * v[2], B[t + 8] * v[0] + B[t + 9] * v[1] + B[t + 10] * v[2]]
+const spot = (B, t, v) => { const r = turn(B, t, v); return [r[0] + B[t + 3], r[1] + B[t + 7], r[2] + B[t + 11]] }
+/** Кость внутри другой кости */
+const under = (B, t, j, x, y, z, o, k = 1) => bone(B, j, turn(B, t, x), turn(B, t, y), turn(B, t, z), spot(B, t, o), k)
+/** Поворот: вокруг вертикали, наклон вперёд, набок */
+function axes(yaw, pitch = 0, roll = 0) {
+  const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), d = Math.sin(pitch), e = Math.cos(roll), f = Math.sin(roll)
+  const m = (v) => { const x = v[0] * e + v[2] * f, z = -v[0] * f + v[2] * e, y = v[1] * c - z * d, w = v[1] * d + z * c; return [x * a - y * b, x * b + y * a, w] }
+  return [m([1, 0, 0]), m([0, 1, 0]), m([0, 0, 1])]
+}
+function tube(B, t, j, S, C, E, r0, r1, n) {
+  let up = null
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u
+    const p = [a * S[0] + b * C[0] + c * E[0], a * S[1] + b * C[1] + c * E[1], a * S[2] + b * C[2] + c * E[2]]
+    const d = V3.norm([(1 - u) * (C[0] - S[0]) + u * (E[0] - C[0]), (1 - u) * (C[1] - S[1]) + u * (E[1] - C[1]), (1 - u) * (C[2] - S[2]) + u * (E[2] - C[2])])
+    if (!up) up = V3.cross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0])
+    up = V3.norm(V3.add(up, d, -V3.dot(up, d)))
+    under(B, t, j + i * 12, up, V3.cross(d, up), d, p, r0 + (r1 - r0) * u)
+  }
+}
+
+/** Руки: куда кисть, какая кисть, куда пальцы, куда ладонь, куда локоть. Для левой; правая зеркальна */
+const ARMS = {
+  hang: [[.225, 0, -.10], 'hold', [0, -.1, -1], [-1, 0, 0], [.35, .9, 0]],
+  back: [[.215, .015, -.10], 'hold', [-.06, -.14, -1], [-1, 0, 0], [.22, 1, 0]],
+  tray: [[.265, -.235, .31], 'flat', [.25, -1, .05], [0, 0, 1], [.7, .5, -1]],
+  ear: [[.228, -.045, .530], 'point', [-.35, .10, .9], [-1, 0, 0], [1, .25, -.7]],
+  front: [[.070, -.205, .020], 'hold', [-.95, -.30, -.25], [0, .9, -.3], [.55, .75, -.3]],
+  give: [[.15, -.400, .085], 'flat', [-.1, -1, -.10], [0, 0, 1], [.6, .3, -1]],
+  carry: [[.100, -.330, .155], 'flat', [-.55, -1, .05], [0, 0, 1], [.7, .4, -1]],
+  sit: [[.15, -.31, .215], 'flat', [-.5, -1, -.05], [0, 0, -1], [.55, .5, -1]],
+  spoon: [[.14, -.29, .27], 'hold', [-.4, -1, .1], [0, 0, -1], [.55, .5, -1]],
+  mouth: [[.055, -.235, .520], 'hold', [-.5, -.15, .85], [-.5, .9, 0], [.9, .2, -.5]],
+  phone: [[.060, -.265, .225], 'hold', [-.35, -.55, .75], [-.3, .5, .6], [.7, .4, -1]],
+  tap: [[.030, -.275, .345], 'open', [-.25, -.75, -.35], [0, .3, -1], [.8, .5, -.8]],
+  up: [[.27, -.10, .66], 'open', [.1, -.1, 1], [0, -1, 0], [1, 0, -.3]],
+  chop: [[.19, -.27, .205], 'hold', [-.3, -1, -.15], [0, 0, -1], [.7, .5, -1]],
+  rest: [[.19, -.27, .190], 'flat', [-.3, -1, -.10], [0, 0, -1], [.7, .5, -1]],
+}
+const KIND = [{ flat: 0, hold: 1, point: 0, open: 0 }, { hold: 2, point: 3, open: 3, flat: 4 }]
+const armVec = (n) => { const a = ARMS[n]; return [...a[0], ...a[2], ...a[3], ...a[4]] }
+
+class Person {
+  constructor(S, row, x, at, yaw) {
+    Object.assign(this, { B: S.bone, j: row * BONES * 12, row, x, at: [at[0], at[1]], yaw, lean: 0, twist: 0, roll: 0, bob: 0, head: [0, 0, 0], want: { lean: 0, twist: 0, head: [0, 0, 0] }, blink: 0, next: Math.random() * 4, u: Math.random(), speed: 0, stride: 0, sway: Math.random() * 9 })
+    this.kid = x.kind === 'kid'
+    this.arms = [0, 1].map(() => ({ n: '', v: null, d: new Float64Array(12), k: 0, off: [0, 0, 0] }))
+  }
+  arm(s, n, now = false) {
+    const a = this.arms[s]
+    if (a.n === n) return
+    a.n = n; a.goal = armVec(n); a.kind = KIND[s][ARMS[n][1]]; a.wait = .16
+    if (now || !a.v) { a.v = Float64Array.from(a.goal); a.d.fill(0); a.k = a.kind }
+  }
+  /** Плавно тянет руки, голову и корпус к нужной позе */
+  ease(dt) {
+    for (const a of this.arms) {
+      const k = a.rate ?? 9
+      for (let i = 0; i < 12; i++) { const g = a.goal[i] + (i < 3 ? a.off[i] : 0); a.d[i] += (k * k * (g - a.v[i]) - 2 * k * a.d[i]) * dt; a.v[i] += a.d[i] * dt }
+      if (a.k !== a.kind && (a.wait -= dt) < 0) a.k = a.kind
+    }
+    const q = 1 - Math.exp(-dt * 6)
+    for (let i = 0; i < 3; i++) this.head[i] += (this.want.head[i] - this.head[i]) * q
+    this.lean += (this.want.lean - this.lean) * q; this.twist += (this.want.twist - this.twist) * q
+    this.next -= dt
+    if (this.next < 0) { this.blink = .15; this.next = 2 + Math.random() * 4 }
+    this.blink = Math.max(0, this.blink - dt)
+  }
+  pose(z, root) {
+    const { B, j, x } = this, k = this.kid ? .7 : 1, t = j + TORSO * 12
+    const [X, Y, Z] = axes(this.twist, this.lean, this.roll)
+    under(B, root, t, X, Y, Z, [0, 0, z])
+    const h = j + HEAD * 12, [a, b, c] = axes(this.head[0], this.head[1], this.head[2])
+    under(B, t, h, a, b, c, [0, 0, x.neckz])
+    const e = this.blink > 0 ? Math.max(.08, Math.abs(this.blink - .075) / .075) : 1, ez = x.ez ?? .12
+    under(B, h, j + EYES * 12, [1, 0, 0], [0, 1, 0], [0, 0, e], [0, 0, ez * (1 - e)])
+    for (let s = 0; s < 2; s++) this.limb(s, t, k)
+  }
+  limb(s, t, k) {
+    const { B, j, x } = this, a = this.arms[s], v = a.v, m = s ? -1 : 1, w = x.shx / (this.kid ? .164 : .160)
+    const to = [v[0] * m * k * (this.kid ? 1 : w), v[1] * k, v[2] * k], L = (x.sit ? .225 : .25) * (this.kid ? .7 : 1), S0 = [m * x.shx, 0, x.shz], d = V3.sub(to, S0), q = V3.len(d)
+    const h = q < 2 * L ? Math.sqrt(Math.max(.0004, L * L - q * q / 4)) : .02
+    let b = [v[9] * m, v[10], v[11]]
+    b = V3.norm(V3.add(b, d, -V3.dot(b, d) / (q * q + 1e-9)))
+    const E = [(S0[0] + to[0]) / 2 + b[0] * h, (S0[1] + to[1]) / 2 + b[1] * h, (S0[2] + to[2]) / 2 + b[2] * h], C = [2 * E[0] - (S0[0] + to[0]) / 2, 2 * E[1] - (S0[1] + to[1]) / 2, 2 * E[2] - (S0[2] + to[2]) / 2]
+    tube(B, t, j + ARM[s] * 12, [S0[0] - m * .012, 0, x.shz], C, to, x.ar * 1.10, x.ar * .74, AR)
+    const z = V3.norm([v[3] * m, v[4], v[5]])
+    let y = [-v[6] * m, -v[7], -v[8]]
+    y = V3.norm(V3.add(y, z, -V3.dot(y, z)))
+    const ax = V3.cross(y, z), o = V3.add(to, z, -.008)
+    for (let i = s ? 2 : 0; i < (s ? 5 : 2); i++) under(B, t, j + (HAND + i) * 12, ax, y, z, o, i === a.k ? 1 : 0)
+    this['w' + s] = V3.add(to, z, .055 * k)
+  }
+  /** Стоит или идёт */
+  stand(dt) {
+    const { B, j } = this, root = j + HIPS * 12, c = Math.cos(this.yaw), s = Math.sin(this.yaw), L = this.stride, go = clamp(L / .2), u = this.u
+    const hz = .815 - .020 * go + .014 * go * Math.cos(2 * TAU * u) + .002 * Math.sin(this.sway * 1.3), sx = .014 * go * Math.sin(TAU * u + .6) + (1 - go) * .010 * Math.sin(this.sway * .45)
+    bone(B, root, [c, s, 0], [-s, c, 0], [0, 0, 1], [this.at[0], this.at[1], 0])
+    const R = B.slice(root, root + 12)
+    R0.set(R)
+    under(R0, 0, 24, [1, 0, 0], [0, 1, 0], [0, 0, 1], [sx, 0, hz])
+    B.set(R0.subarray(24, 36), root)
+    for (let i = 0; i < 2; i++) {
+      const m = i ? -1 : 1
+      let p = (u + (i ? .5 : 0)) % 1, fy, fz = 0, th
+      if (p < .56) { const q = p / .56; fy = mix(-L, L, q); th = q < .16 ? mix(-.26, 0, q / .16) : q > .70 ? mix(0, .55, smooth((q - .70) / .30)) : 0 }
+      else { const q = (p - .56) / .44; fy = mix(L, -L, smooth(q)); fz = .075 * Math.sin(Math.PI * q) * go; th = mix(.55, -.26, smooth(q)) }
+      th *= go
+      fz += th > 0 ? .135 * Math.sin(th) : .05 * Math.sin(-th)
+      const x = m * (.082 - .018 * go), cs = Math.cos(th), sn = Math.sin(th), f = [x, fy, fz], an = [x, fy - .075 * sn, fz + .075 * cs]
+      under(R0, 0, j0(36), [1, 0, 0], [0, cs, sn], [0, -sn, cs], f); B.set(R0.subarray(36, 48), j + FOOT[i] * 12)
+      const hip = [m * .070 + sx, 0, hz - .04], dd = V3.len(V3.sub(hip, an)), mid = [(hip[0] + an[0]) / 2, (hip[1] + an[1]) / 2 - Math.max(0, .745 - dd) * 1.0 - .012, (hip[2] + an[2]) / 2], C = [2 * mid[0] - (hip[0] + an[0]) / 2, 2 * mid[1] - (hip[1] + an[1]) / 2, 2 * mid[2] - (hip[2] + an[2]) / 2]
+      R0.copyWithin(48, 0, 12)
+      tube2(B, R0, j + LEG[i] * 12, hip, C, an, .070, .046, LR)
+    }
+    this.roll = .022 * go * Math.sin(TAU * u)
+    this.twistGo = .10 * go * Math.sin(TAU * u - 1.2)
+    const tw = this.twist
+    this.twist += this.twistGo; this.pose(0, root); this.twist = tw
+    if (go > .01) for (let r = root; r < root + 12; r += 4) { B[r + 2] += .34 * go * B[r + 1]; B[r + 1] *= 1 + .06 * go }
+  }
+  /** Сидит */
+  seat() {
+    const { B, j } = this, root = j + HIPS * 12, c = Math.cos(this.yaw), s = Math.sin(this.yaw), z = .42 + (this.kid ? .10 : .045)
+    bone(B, root, [c, s, 0], [-s, c, 0], [0, 0, 1], [this.at[0], this.at[1], z])
+    this.pose(.02 * (this.kid ? .72 : 1), root)
+  }
+  place(v) { return spot(this.B, this.j + TORSO * 12, v) }
+  top() { return spot(this.B, this.j + HEAD * 12, [0, 0, .36]) }
+  ear() { return spot(this.B, this.j + HEAD * 12, this.x.ear) }
+}
+const R0 = new Float32Array(64), j0 = (n) => n
+function tube2(B, R, j, S, C, E, r0, r1, n) { const T = B.subarray(j, j + n * 12); tubeTo(T, R, S, C, E, r0, r1, n) }
+const Rb = new Float32Array(12 + 10 * 12)
+function tubeTo(T, R, S, C, E, r0, r1, n) { Rb.set(R.subarray(0, 12)); tube(Rb, 0, 12, S, C, E, r0, r1, n); T.set(Rb.subarray(12, 12 + n * 12)) }
+
+/* ---------------------------------------------------------------- проходы между столами */
+const LX = [-4.015, -1.34, 1.34, 4.015], LY = [2.42, -.5, -3.4]
+/** Место у стола: сбоку, ближе к идущему */
+function side(n, from) {
+  const [x, y] = TABLES[n]
+  if (n === 1) return { p: [3.50, 3.95], gate: [3.90, 3.95], yaw: -Math.PI / 2 }
+  if (n === 2) return { p: [4.30, 3.95], gate: [3.90, 3.95], yaw: Math.PI / 2 }
+  const c = COLS.findIndex((v) => Math.abs(v - x) < .1), right = c === 0 ? true : c === 4 ? false : from ? from[0] >= x : x <= 0
+  const lane = LX[right ? c : c - 1]
+  return { p: [x + (right ? .90 : -.90), y], gate: [lane, y], yaw: right ? -Math.PI / 2 : Math.PI / 2 }
+}
+function lanes(a, b) {
+  // узлы сетки проходов и две точки, которые на ней лежат
+  const N = [], key = (p) => p[0].toFixed(2) + ',' + p[1].toFixed(2), put = (p) => { const k = key(p); let i = N.findIndex((q) => q.k === k); if (i < 0) { N.push({ k, p, e: [] }); i = N.length - 1 } return i }
+  const V = LX.map((x) => [x, LY.map((y) => y)]), H = LY.map((y) => [y, [...LX]])
+  V.forEach(([x, l]) => { if (Math.abs(x - LX[3]) < .01) l.push(-4.85); else l.push(-4.85) })
+  const up = [3.90, [2.42, 3.95]]
+  H[0][1].push(3.90)
+  for (const q of [a, b]) {
+    const h = H.find(([y]) => Math.abs(y - q[1]) < .01), v = V.find(([x]) => Math.abs(x - q[0]) < .01)
+    if (h) h[1].push(q[0]); else if (v) v[1].push(q[1])
+  }
+  const join = (i, j) => { const d = Math.hypot(N[i].p[0] - N[j].p[0], N[i].p[1] - N[j].p[1]); N[i].e.push([j, d]); N[j].e.push([i, d]) }
+  const line = (pts) => { const ids = pts.map(put); for (let i = 1; i < ids.length; i++) if (ids[i] !== ids[i - 1]) join(ids[i - 1], ids[i]) }
+  const uniq = (l) => [...new Set(l.map((x) => +x.toFixed(3)))].sort((x, y) => x - y)
+  V.forEach(([x, l]) => line(uniq(l).map((y) => [x, y]))); H.forEach(([y, l]) => line(uniq(l).map((x) => [x, y]))); line(up[1].map((y) => [up[0], y]))
+  const s = put(a), t = put(b), D = N.map(() => 1e9), P = [], done = []
+  D[s] = 0
+  for (;;) {
+    let i = -1
+    D.forEach((d, k) => { if (!done[k] && d < 1e9 && (i < 0 || d < D[i])) i = k })
+    if (i < 0 || i === t) break
+    done[i] = 1
+    for (const [k, d] of N[i].e) { const pr = P[i] === undefined ? null : N[P[i]].p, tn = pr && Math.abs((N[i].p[0] - pr[0]) * (N[k].p[1] - N[i].p[1]) - (N[i].p[1] - pr[1]) * (N[k].p[0] - N[i].p[0])) > .001 ? .35 : 0; if (D[i] + d + tn < D[k]) { D[k] = D[i] + d + tn; P[k] = i } }
+  }
+  const r = []
+  for (let i = t; i !== undefined; i = P[i]) r.unshift(N[i].p)
+  return r
+}
+/** Ближайшая точка прохода: откуда бы человек ни пошёл */
+function snap(p) {
+  let b = null, m = 1e9
+  const put = (q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < m) { m = d; b = q } }
+  LX.forEach((x) => put([x, clamp(p[1], -4.85, LY[0])])); LY.forEach((y, i) => put([clamp(p[0], i ? LX[0] : -5.95, i ? LX[3] : 3.9), y])); put([3.9, clamp(p[1], LY[0], 3.95)])
+  return b
+}
+/** Ровная линия с закруглёнными углами, чуть правее середины прохода: встречные не сталкиваются */
+function trail(pts, keep = .20) {
+  const c = pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > .02), o = [c[0]]
+  for (let i = 1; i < c.length - 1; i++) {
+    const a = c[i - 1], b = c[i], d = c[i + 1], la = Math.hypot(b[0] - a[0], b[1] - a[1]), lb = Math.hypot(d[0] - b[0], d[1] - b[1]), r = Math.min(.5, la * .48, lb * .48)
+    const p = [b[0] + (a[0] - b[0]) / la * r, b[1] + (a[1] - b[1]) / la * r], q = [b[0] + (d[0] - b[0]) / lb * r, b[1] + (d[1] - b[1]) / lb * r]
+    for (let k = 0; k <= 8; k++) { const u = k / 8; o.push([(1 - u) * (1 - u) * p[0] + 2 * u * (1 - u) * b[0] + u * u * q[0], (1 - u) * (1 - u) * p[1] + 2 * u * (1 - u) * b[1] + u * u * q[1]]) }
+  }
+  if (c.length > 1) o.push(c[c.length - 1])
+  // шаг 6 см
+  let L = [0]
+  for (let i = 1; i < o.length; i++) L.push(L[i - 1] + Math.hypot(o[i][0] - o[i - 1][0], o[i][1] - o[i - 1][1]))
+  const T = L[L.length - 1], n = Math.max(2, Math.round(T / .06)), q = []
+  for (let i = 0, k = 0; i <= n; i++) { const s = T * i / n; while (k < L.length - 2 && L[k + 1] < s) k++; const u = (s - L[k]) / (L[k + 1] - L[k] || 1); q.push([mix(o[k][0], o[k + 1][0], u), mix(o[k][1], o[k + 1][1], u)]) }
+  const w = q.map((p, i) => { const a = q[Math.max(0, i - 4)], b = q[Math.min(n, i + 4)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, e = Math.min(i, n - i) * T / n, k = keep * smooth(e / .8); return [p[0] + (b[1] - a[1]) / l * k, p[1] - (b[0] - a[0]) / l * k] })
+  const s = [0]
+  for (let i = 1; i < w.length; i++) s.push(s[i - 1] + Math.hypot(w[i][0] - w[i - 1][0], w[i][1] - w[i - 1][1]))
+  return { p: w, s, len: s[s.length - 1] }
+}
+const along = (t, s) => { s = clamp(s, 0, t.len); let a = 0, b = t.s.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (t.s[m] <= s) a = m; else b = m } const u = (s - t.s[a]) / (t.s[b] - t.s[a] || 1); return [mix(t.p[a][0], t.p[b][0], u), mix(t.p[a][1], t.p[b][1], u)] }
+const ribbonOf = (t, w = .07) => { const v = new Float32Array(t.p.length * 8); t.p.forEach((p, i) => { const a = t.p[Math.max(0, i - 1)], b = t.p[Math.min(t.p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * w, ny = (b[0] - a[0]) / l * w; v.set([p[0] + nx, p[1] + ny, t.s[i], 1, p[0] - nx, p[1] - ny, t.s[i], -1], i * 8) }); return v }
+
+/* ---------------------------------------------------------------- зал */
+const SWAP = { // спокойные цвета одежды: у соседей одинаковых нет
+  g0: [{}, { top: '#c4b08c' }, { top: '#7d8f80', bottom: '#3d3a36' }, { top: '#b9c3cc' }],
+  g1: [{}, { top: '#3f5468' }, { top: '#a9633f', bottom: '#33302e' }, { top: '#d9d3c4' }, { top: '#4a4f57', bottom: '#5a5348' }],
+  g2: [{}, { jacket: '#6a5a4a' }],
+  g3: [{}, { jacket: '#3c3f46' }, { jacket: '#5a4a3e', bottom: '#2c2724' }, { jacket: '#274a4f' }, { jacket: '#33405e' }],
+  g4: [{}, { top: '#39505f' }, { top: '#6b6f5a' }, { top: '#8a6a3c' }],
+  g5: [{}, { top: '#3f6f73', bottom: '#3f6f73' }, { top: '#7d5a6e', bottom: '#7d5a6e' }, { top: '#c79a4b', bottom: '#c79a4b' }, { top: '#5a6f4e', bottom: '#5a6f4e' }, { top: '#a24b4b', bottom: '#a24b4b' }],
+  g6: [{}, { top: '#b9c4c9' }, { top: '#d8b4a0' }, { top: '#8a9a86' }, { top: '#e4d3b4' }],
+  g7: [{}, { top: '#7a4e58', bottom: '#7a4e58', scarf: '#d9b9b0' }, { top: '#48587a', bottom: '#48587a', scarf: '#b9c6dc' }],
+  g8: [{}, { top: '#c46f6a', bottom: '#c46f6a' }], g9: [{}, { top: '#7d9a5b' }],
+}
+const STAFF = ['aziz', 'dilshod', 'kamila', 'sardor'], HOME = [[-5.95, 2.66], [-4.75, 2.66], [-3.55, 2.66], [-2.35, 2.66]], PICK = [[-5.35, 2.74], [-4.15, 2.74], [-2.95, 2.74]]
+
+/** Фартук висит на бёдрах, а не на груди: при ходьбе его отводит колено */
+function hang(pack) {
+  for (const id of STAFF) { const d = pack['fig-' + id], s = d.streams[0], v = new Uint8Array(s.buffer, s.byteOffset, s.byteLength), m = d.m.findIndex((x) => x[0] === 'apron'); for (let i = 0; i < v.length; i += 8) if (v[i + 7] === m && v[i + 6] === TORSO) v[i + 6] = HIPS }
+}
+
+function createWorld(S, pack) {
+  const W = { S, t: 0, guests: [], cooks: [], waiters: [], props: [], calls: {}, seats: {}, timers: [], on: {}, slow: 1 }
+  const fire = (k, ...a) => (W.on[k] || []).forEach((f) => f(...a))
+  W.listen = (k, f) => { (W.on[k] ??= []).push(f) }
+  for (const k of ['solid', 'atlas', 'wood', 'granite', 'paper', 'tile', 'screen']) S.item('hall-' + k, { kind: k, mirror: k !== 'tile', swap: k === 'atlas' ? { plovfood: '#ffffff', non: '#ffffff' } : undefined })
+  // сколько фигурок, столько строк костей
+  const figs = Object.keys(pack).filter((k) => k.startsWith('fig-')), SLOTS = { tray: 4, stack: 2, dish: 12, salad: 4, phone: 4 }
+  let n = 0
+  const rows = figs.reduce((a, k) => a + Math.max(1, pack[k].l.length), 0) + Object.values(SLOTS).reduce((a, b) => a + b, 0)
+  S.bones(rows)
+  for (const k of figs) {
+    const g = S.parts[k], id = k.slice(4)
+    if (STAFF.includes(id)) continue
+    g.lights.forEach(([tab, seat, v], i) => {
+      const cook = id.startsWith('cook'), at = cook ? [[-5.45, 4.40], [-3.45, 4.40]][seat] : [TABLES[tab][0] + SEATS[seat][0], TABLES[tab][1] + SEATS[seat][1]]
+      const p = new Person(S, n++, g.x, at, cook ? 0 : SEATS[seat][2])
+      p.item = S.item(k, { fig: p.row, light: i, swap: cook ? undefined : SWAP[id]?.[v] }); p.table = tab; p.seat = seat; p.id = id
+      if (cook) { p.arm(0, 'rest', true); p.arm(1, 'chop', true); W.cooks.push(p) } else { p.arm(0, 'sit', true); p.arm(1, 'spoon', true); W.guests.push(p); (W.seats[tab] ??= [])[seat] = p; p.mood = Math.random() * 9; p.bite = 2 + Math.random() * 8 }
+    })
+  }
+  STAFF.forEach((id, i) => {
+    const g = S.parts['fig-' + id], p = new Person(S, n++, g.x, HOME[i], 0)
+    Object.assign(p, { id, i, home: HOME[i], state: 'free', hold: null, since: -i, item: S.item('fig-' + id, { fig: p.row, dyn: 1, cast: true }), cargo: null, jobs: 0 })
+    p.arm(0, 'back', true); p.arm(1, 'back', true); W.waiters.push(p)
+  })
+  // предметы: поднос, тарелки, телефоны
+  const pool = {}
+  for (const k in SLOTS) pool[k] = Array.from({ length: SLOTS[k] }, () => {
+    const row = n++, o = { k, row, j: row * BONES * 12, on: false, items: [S.item('prop-' + k, { swap: k === 'phone' ? { phonecase: '#e7e8ea' } : undefined, fig: row, dyn: k === 'tray' || k === 'stack' ? 1 : .6, cast: k === 'tray' || k === 'stack', visible: false })] }
+    if (pack['prop-' + k + '-atlas']) o.items.push(S.item('prop-' + k + '-atlas', { kind: 'atlas', fig: row, dyn: .6, visible: false }))
+    return o
+  })
+  const show = (o, v) => { o.on = v; o.items.forEach((i) => { i.visible = v }) }
+  W.take = (k) => { const o = pool[k].find((x) => !x.on) ?? pool[k][0]; show(o, true); o.k0 = 1; return o }
+  W.drop = (o) => o && show(o, false)
+  W.put = (o, p, yaw = 0, k = 1) => { const c = Math.cos(yaw), s = Math.sin(yaw); bone(S.bone, o.j, [c, s, 0], [-s, c, 0], [0, 0, 1], p, k) }
+  W.clear = () => { for (const k in pool) pool[k].forEach((o) => show(o, false)) }
+
+  /* часы сцены: отложенные дела отменяются вместе с шагом показа */
+  W.after = (s, f) => { const o = { at: W.t + s, f }; W.timers.push(o); return o }
+  W.cancel = () => { W.timers.length = 0 }
+
+  /* ---- официант */
+  W.walk = (w, pts, then, { speed = 1.5, yaw = null, keep } = {}) => { w.trail = trail([w.at.slice(), ...pts], keep); w.s = 0; w.v = w.speed; w.top_ = speed; w.end = yaw; w.then = then; w.ribbon = null }
+  const gateOf = (w) => snap(w.at)
+  W.toTable = (w, n, then, o = {}) => { const q = side(n, w.at), g = gateOf(w); W.walk(w, [...lanes(g, q.gate), q.p], then, { yaw: q.yaw, ...o }) }
+  W.toHome = (w, then, o = {}) => { const g = gateOf(w); W.walk(w, [...lanes(g, [w.home[0], LY[0]]), w.home], then, { yaw: 0, speed: 1.25, ...o }) }
+  W.toPass = (w, i, then, o = {}) => { const g = gateOf(w), p = PICK[i % 3]; W.walk(w, [...lanes(g, [p[0], LY[0]]), p], then, { yaw: Math.PI, ...o }) }
+  W.place = (w, at, yaw) => { w.at = [...at]; w.yaw = w.face = yaw; w.trail = null; w.speed = w.stride = 0 }
+  W.stop = (w) => { w.trail = null; w.then = null }
+  W.arms = (w, l, r) => { w.armL = l; w.armR = r }
+  W.carry = (w, k) => { if (w.cargo) W.drop(w.cargo); w.cargo = k ? W.take(k) : null; w.cargoK = k }
+  W.hear = (w, on = true) => { w.hearing = on }
+
+  W.ring = (n, on = true) => { if (on) W.calls[n] ??= { t: 0, a: 0, on: true }; if (W.calls[n]) W.calls[n].on = on }
+  W.unring = () => { for (const n in W.calls) W.calls[n].on = false }
+
+  const step = (w, dt) => {
+    if (w.trail) {
+      const left = w.trail.len - w.s, v = Math.min(w.top_, Math.sqrt(2 * 2.1 * Math.max(0, left)) + .10)
+      w.speed += clamp(v - w.speed, -4 * dt, 2.6 * dt)
+      const ds = w.speed * dt
+      w.s += ds
+      const p = along(w.trail, w.s), q = along(w.trail, w.s + .22)
+      if (Math.hypot(q[0] - p[0], q[1] - p[1]) > .02) w.face = Math.atan2(q[0] - p[0], -(q[1] - p[1]))
+      w.at = p
+      w.stride += (clamp(.10 + .145 * w.speed, 0, .32) * clamp(w.speed / .5) - w.stride) * (1 - Math.exp(-dt * 9))
+      w.u = (w.u + ds / Math.max(.25, 3.57 * w.stride)) % 1
+      if (w.s >= w.trail.len - .012) { const f = w.then; w.trail = null; w.then = null; w.speed = 0; if (w.end !== null) w.face = w.end; w.ribbon = null; f?.() }
+    } else { w.stride *= Math.exp(-dt * 10); w.speed = 0; if (w.stride > .01) w.u = (w.u + dt * .5) % 1 }
+    const d = ((w.face ?? w.yaw) - w.yaw + Math.PI * 3) % TAU - Math.PI
+    w.yaw += d * (1 - Math.exp(-dt * 8))
+    w.want.lean = w.trail ? .045 + .03 * w.speed : w.bow ?? .0
+    w.want.head = w.hearing ? [.10, .10, .16] : w.look ?? (w.trail ? [0, .04, 0] : [.12 * Math.sin(w.sway * .31), .05, 0])
+    const go = clamp(w.stride / .2), sw = Math.sin(TAU * w.u) * .15 * go
+    w.arm(0, w.cargo ? (w.cargoK === 'stack' ? 'carry' : 'tray') : w.armL ?? (w.trail ? 'hang' : 'back'))
+    w.arm(1, w.hearing ? 'ear' : w.cargoK === 'stack' && w.cargo ? 'carry' : w.armR ?? (w.trail || w.cargo ? 'hang' : 'back'))
+    w.arms[0].off = w.arms[0].n === 'hang' ? [0, -sw - .02 * go, Math.abs(sw) * .25] : [0, 0, .004 * Math.sin(w.sway * 2)]
+    w.arms[1].off = w.arms[1].n === 'hang' ? [0, sw - .02 * go, Math.abs(sw) * .25] : [0, 0, 0]
+    w.sway += dt
+    w.ease(dt); w.stand(dt)
+    if (w.cargo) { const st = w.cargoK === 'stack', p = st ? w.place([0, -.375, .190]) : w.place(V3.add(w.w0, [0, 0, 1], .034)); W.put(w.cargo, p, w.yaw) }
+  }
+  const sit = (g, dt) => {
+    g.mood += dt
+    const m = g.mood, o = g.act
+    g.want.head = o ? o.head : [.34 * Math.sin(m * .23 + g.seat) * Math.sin(m * .11), .13 + .06 * Math.sin(m * .5), .04 * Math.sin(m * .37)]
+    g.want.twist = o ? 0 : .07 * Math.sin(m * .17); g.want.lean = (o?.lean ?? .03) + .012 * Math.sin(m * .8)
+    if (o) { g.arm(0, o.l); g.arm(1, o.r); g.arms[1].off = o.off?.(g, m) ?? [0, 0, 0]; g.arms[0].off = [0, 0, 0] } else {
+      g.bite -= dt
+      if (g.bite < 0) g.bite = 4 + Math.random() * 9
+      g.arm(0, 'sit'); g.arm(1, g.bite < 1.15 ? 'mouth' : 'spoon'); g.arms[1].rate = 6; g.arms[1].off = g.bite > 1.15 && g.bite < 2.2 ? [0, -.03, -.045] : [0, 0, 0]
+      if (g.bite < 1.15) g.want.head = [g.want.head[0] * .3, .20, 0]
+    }
+    g.ease(dt); g.seat_()
+    if (g.phone) {
+      const c = g.kid ? .7 : 1, z = V3.norm([0, .62, .78]), y = V3.norm([0, -.78, .62]), x = V3.cross(y, z)
+      under(S.bone, g.j + TORSO * 12, g.phone.j, x, y, z, [.028, -.335 * c, .300 * c], 1)
+    }
+  }
+  Person.prototype.seat_ = Person.prototype.seat
+  /** Гость с телефоном: держит, нажимает */
+  W.phone = (n, seat, on = true) => { const g = W.seats[n]?.[seat]; if (!g) return; if (on) { g.act = { l: 'phone', r: 'tap', head: [0, .42, 0], lean: .07, off: (q, m) => q.tapping > 0 ? [0, -.012, -.012 - .016 * Math.abs(Math.sin(m * 9))] : [0, .02, .03] }; g.phone ??= W.take('phone') } else { g.act = null; if (g.phone) W.drop(g.phone); g.phone = null } return g }
+
+  W.update = (dt) => {
+    dt = Math.min(dt, .05) * W.slow; W.t += dt
+    for (let i = 0; i < W.timers.length; i++) { const o = W.timers[i]; if (W.t >= o.at) { W.timers.splice(i--, 1); o.f() } }
+    for (const g of W.guests) { if (g.tapping > 0) g.tapping -= dt; sit(g, dt) }
+    for (const c of W.cooks) { const m = (c.sway += dt); c.want.head = [.16 * Math.sin(m * .4), .26, 0]; c.want.lean = .07; c.arms[1].off = [.0, .012 * Math.sin(m * 9), Math.abs(Math.sin(m * 9)) * .035]; c.arms[1].rate = 16; c.ease(dt); c.stand(dt) }
+    for (const w of W.waiters) step(w, dt)
+    S.feet = W.waiters.map((w) => [w.at[0], w.at[1], .42, .26])
+    S.calls = []
+    for (const n in W.calls) { const c = W.calls[n]; c.t += dt * .62; c.a += ((c.on ? 1 : 0) - c.a) * (1 - Math.exp(-dt * 7)); if (!c.on && c.a < .01) { delete W.calls[n]; continue } S.calls.push([TABLES[n][0], TABLES[n][1], c.t, c.a]) }
+    S.paths = []
+    for (const w of W.waiters) if (w.trail && w.line) { w.ribbon ??= ribbonOf(w.trail); S.paths.push({ v: w.ribbon, c: [0, .867, .694, 1], from: w.s + .25, to: w.trail.len, shift: W.t * .0 }) }
+  }
+  W.fire = fire
+  return W
+}
+
+const TXT={"title":["Ресторанная система для Plov City","Plov City uchun restoran tizimi"],"silent":["не ответил","javob bermadi"],"busy":["стол {n}","{n}-stol"],"first":["следующий","navbatdagi"],"sec":["с","s"],"wait":["ждёт свободного","bo‘shini kutyapti"],"empty":["Нажмите на стол в зале","Zaldagi stolni bosing"],"tabN":["Стол {n}","{n}-stol"],"phone":["Стол 14 зовёт","14-stol chaqiryapti"],"goes":["{w} идёт к вам","{w} oldingizga kelyapti"],"here":["{w} у вашего стола","{w} stolingiz yonida"],"took":["{w} несёт","{w} olib boryapti"],"orders":["Заказы","Buyurtmalar"],"w0":["Азиз","Aziz"],"w1":["Дилшод","Dilshod"],"w2":["Камила","Kamila"],"w3":["Сардор","Sardor"],"vcall":["{n} стол. Вас зовут.","{n}-stol. Sizni chaqirishyapti."],"vbill":["{n} стол. Просят счёт.","{n}-stol. Hisob so‘rashyapti."],"vwater":["{n} стол. Просят воду.","{n}-stol. Suv so‘rashyapti."],"vkitchen":["Кухня. {n} стол. Заказ готов.","Oshxona. {n}-stol. Buyurtma tayyor."],"choy":["Чайханский плов","Choyxona oshi"],"sam":["Самаркандский плов","Samarqand oshi"],"somsa":["Самса с мясом","Go‘shtli somsa"],"achi":["Ачик-чучук","Achchiq-chuchuk"],"choyq":["Чайник чая","Bir choynak choy"]}
+const VOICE={"ru":{"t1f":[0.3,0.788],"t1m":[1.388,0.682],"t2f":[2.37,0.808],"t2m":[3.478,0.738],"t3f":[4.516,0.803],"t3m":[5.619,0.694],"t4f":[6.613,1.031],"t4m":[7.944,0.851],"t5f":[9.095,0.803],"t5m":[10.198,0.678],"t6f":[11.176,0.925],"t6m":[12.401,0.754],"t7f":[13.455,0.935],"t7m":[14.69,0.765],"t8f":[15.755,0.921],"t8m":[16.976,0.784],"t9f":[18.061,0.991],"t9m":[19.352,0.824],"t10f":[20.476,0.97],"t10m":[21.746,0.822],"t11f":[22.868,1.27],"t11m":[24.438,0.991],"t12f":[25.729,1.164],"t12m":[27.193,0.989],"t13f":[28.482,1.126],"t13m":[29.908,0.912],"t14f":[31.12,1.322],"t14m":[32.742,1.066],"t15f":[34.108,1.136],"t15m":[35.544,0.908],"t16f":[36.752,1.227],"t16m":[38.279,0.98],"callf":[39.559,0.772],"billf":[40.631,0.854],"waterf":[41.784,0.883],"kitchenm":[42.967,0.498],"readym":[43.765,0.886]},"uz":{"t1f":[0.3,1.106],"t1m":[1.706,0.926],"t2f":[2.932,1.105],"t2m":[4.337,0.906],"t3f":[5.543,1.095],"t3m":[6.938,0.894],"t4f":[8.133,1.203],"t4m":[9.636,0.977],"t5f":[10.913,1.351],"t5m":[12.563,0.99],"t6f":[13.853,1.256],"t6m":[15.409,1.029],"t7f":[16.739,1.385],"t7m":[18.424,1.006],"t8f":[19.73,1.589],"t8m":[21.619,1.211],"t9f":[23.129,1.288],"t9m":[24.717,1.08],"t10f":[26.098,1.213],"t10m":[27.61,0.931],"t11f":[28.841,1.604],"t11m":[30.745,1.204],"t12f":[32.249,1.794],"t12m":[34.343,1.175],"t13f":[35.818,1.507],"t13m":[37.624,1.11],"t14f":[39.035,1.662],"t14m":[40.997,1.241],"t15f":[42.538,1.596],"t15m":[44.433,1.22],"t16f":[45.954,1.683],"t16m":[47.936,1.292],"callf":[49.528,2.405],"billf":[52.233,1.677],"waterf":[54.211,1.798],"kitchenm":[56.308,0.743],"readym":[57.351,1.211]}}
+const FILES={"hall":"/site/a/ph-hall.bin?v=bc82e850","size":1992843,"marble":"/site/a/ph-marble.webp?v=68273aa6","wood":"/site/a/ph-wood.webp?v=bfea4be4","granite":"/site/a/ph-granite.webp?v=ece57804","paper":"/site/a/ph-paper.webp?v=584884e1","atlas":"/site/a/ph-atlas.webp?v=fb8c25c1","floorSky":"/site/a/ph-floor-sky.webp?v=ce2208ef","floorSun":"/site/a/ph-floor-sun.webp?v=660119da"}
+const AUDIO={"room":"/site/a/ph-room.m4a?v=bed98c5a","ru":"/site/a/ph-voice-ru.m4a?v=6bf7b385","uz":"/site/a/ph-voice-uz.m4a?v=68b7a321"}
+/* Показ: камера, шаги, кто кого зовёт, телефон гостя, кухня, очередь, звук */
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement
+const uz = () => root.lang === 'uz' ? 1 : 0, t = (k, v = {}) => TXT[k][uz()].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? ''), name = (i) => t('w' + i)
+const html = (k, v) => t(k, v).replace(/(\d) /g, '$1\u00a0'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches
+const q0 = new URLSearchParams(location.search), LAST = 7
+let S, W, step = -1, tick = 0, ready = false
+
+/* ------------------------------------------------ звук */
+const Snd = (() => {
+  let ctx, master, room, low, voice, on = true, free = 0, src = null
+  const buf = {}
+  const get = async (k, url) => { if (buf[k]) return buf[k]; const b = await (await fetch(url)).arrayBuffer(); buf[k] = await new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); return buf[k] }
+  const api = {
+    get on() { return on },
+    unlock() {
+      if (ctx) { if (ctx.state !== 'running') ctx.resume(); return }
+      const C = window.AudioContext || window.webkitAudioContext
+      if (!C) return
+      ctx = new C(); if (navigator.audioSession) navigator.audioSession.type = 'playback'
+      master = ctx.createGain(); master.gain.value = on ? 1 : 0; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 8; master.connect(lim).connect(ctx.destination)
+      room = ctx.createGain(); room.gain.value = 0; low = ctx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 6000; room.connect(low).connect(master)
+      voice = ctx.createGain(); voice.gain.value = 1.5; voice.connect(master); ctx.resume()
+      get('room', AUDIO.room).then((b) => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .06; s.loopEnd = b.duration - .06; s.connect(room); s.start(0, .1); room.gain.linearRampToValueAtTime(.55, ctx.currentTime + 3) }).catch(() => {})
+      get(uz() ? 'uz' : 'ru', AUDIO[uz() ? 'uz' : 'ru']).catch(() => {})
+    },
+    mute(v) { on = v; if (ctx) master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, .05) },
+    sleep(v) { if (ctx) v ? ctx.suspend() : ctx.resume() },
+    near(v) { if (ctx) { low.frequency.setTargetAtTime(v ? 380 : 6000, ctx.currentTime, .25); room.gain.setTargetAtTime(v ? .34 : .55, ctx.currentTime, .25) } },
+    blip(f, at = 0, d = .11, g = .10) { if (!ctx) return; const T = ctx.currentTime + at, o = ctx.createOscillator(), h = ctx.createOscillator(), a = ctx.createGain(), b = ctx.createGain(); o.frequency.value = f; h.frequency.value = f * 2; b.gain.value = .18; o.connect(a); h.connect(b).connect(a); a.gain.setValueAtTime(0, T); a.gain.linearRampToValueAtTime(g, T + .018); a.gain.setValueAtTime(g, T + d - .05); a.gain.linearRampToValueAtTime(0, T + d); a.connect(voice); o.start(T); h.start(T); o.stop(T + d + .02); h.stop(T + d + .02) },
+    signal(kitchen) { const [a, b] = kitchen ? [392, 392] : [440, 587]; api.blip(a); api.blip(b, .13) },
+    tap() { if (!ctx) return; const T = ctx.currentTime, n = ctx.sampleRate * .05 | 0, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 9); const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 950; f.Q.value = 1.2; g.gain.value = .5; s.connect(f).connect(g).connect(voice); s.start(T) },
+    /** Слова по кускам; возвращает длину в секундах даже без звука */
+    say(parts) {
+      const k = uz() ? 'uz' : 'ru', ix = VOICE[k]
+      let d = .34
+      const at = parts.map((p) => { const o = [d, ...ix[p]]; d += ix[p][1] + .13; return o })
+      if (ctx && ctx.state === 'running') get(k, AUDIO[k]).then((b) => { if (src) src.forEach((s) => { try { s.stop() } catch {} }); const T = ctx.currentTime; src = at.map(([w, o, l]) => { const s = ctx.createBufferSource(); s.buffer = b; s.connect(voice); s.start(T + Math.max(0, w - .34), Math.max(0, o - .02 + SHIFT), l + .06); return s }) }).catch(() => {})
+      return d
+    },
+  }
+  return api
+})()
+const SHIFT = 0
+
+/* ------------------------------------------------ камера: план задан в метрах, а место на экране берётся из вёрстки */
+const FOV = 19 * Math.PI / 180, RAD = Math.PI / 180
+const cam = { at: [0, .2, .5], az: 52, el: 40, d: 70, ox: .2, oy: 0 }, orbit = { az: 0, el: 0, z: 1, vaz: 0, vel: 0 }
+let flight = null, area = { x0: 0, x1: 1, y0: 0, y1: 1 }
+const portrait = () => innerWidth / innerHeight <= 1.05
+const low = () => innerHeight < 520 && !portrait()
+/** Где на экране свободно для зала: считаем по вёрстке без сдвигов появления */
+function measure() {
+  const w = innerWidth, h = innerHeight, d = $('.dev.is-on'), right = $('.txt').offsetLeft + $('.txt').offsetWidth, dev = d && d.offsetWidth ? { x: d.offsetLeft, y: d.offsetTop - (low() ? 0 : d.offsetHeight / 2) } : null
+  if (portrait()) area = { x0: .01, x1: .99, y0: 52 / h, y1: Math.max(.26, ($('.dock').offsetTop + 10) / h) }
+  else if (low()) area = { x0: step % 6 ? (right + 10) / w : .335, x1: .99, y0: .06, y1: dev ? Math.max(.5, (dev.y - 4) / h) : .9 }
+  else area = { x0: [.285, 0, 0, 0, 0, 0, clamp((w / h - 1.7) * .22, .03, .1), .5][step] || clamp((right + 24) / w, .2, .5), x1: dev ? (dev.x - 6) / w : 1, y0: step ? .05 : 0, y1: step ? .93 : .89 }
+}
+function aim(shot) {
+  const s = typeof shot === 'function' ? shot() : shot, k = 2 * Math.tan(FOV / 2), asp = innerWidth / innerHeight, aw = area.x1 - area.x0, ah = area.y1 - area.y0
+  return { at: s.at, az: s.az, el: s.el, d: Math.max(s.w / (k * asp * aw), (s.h ?? s.w * .5) / (k * ah)), ox: area.x0 + area.x1 - 1, oy: 1 - area.y0 - area.y1 }
+}
+function fly(shot, sec = 1.9) { flight = { shot, from: { ...cam, at: [...cam.at] }, t: 0, sec: calm ? .01 : sec }; orbit.back = true }
+function moveCam(dt) {
+  if (flight) {
+    flight.t = Math.min(1, flight.t + dt / flight.sec)
+    const a = aim(flight.shot), f = flight.from, u = flight.t, e = u < 1 ? (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2) : 1
+    if (u < 1) { cam.at = V3.mix(f.at, a.at, e); for (const k of ['az', 'el', 'ox', 'oy']) cam[k] = mix(f[k], a[k], e); cam.d = Math.exp(mix(Math.log(f.d), Math.log(a.d), e)) } else {
+      const q = 1 - Math.exp(-dt * 7)
+      cam.at = V3.mix(cam.at, a.at, q); for (const k of ['az', 'el', 'ox', 'oy', 'd']) cam[k] += (a[k] - cam[k]) * q
+    }
+  }
+  if (orbit.back) { const q = Math.exp(-dt * 3.2); orbit.az *= q; orbit.el *= q; orbit.z = 1 + (orbit.z - 1) * q; if (Math.abs(orbit.az) + Math.abs(orbit.el) + Math.abs(orbit.z - 1) < .01) orbit.back = false } else if (!orbit.held) { orbit.az += orbit.vaz * dt; orbit.el += orbit.vel * dt; const q = Math.exp(-dt * 4.5); orbit.vaz *= q; orbit.vel *= q }
+  const az = clamp(cam.az + orbit.az + (flight?.sway && !calm ? 5 * Math.sin(tick * .11) : 0), -80, 112), el = clamp(cam.el + orbit.el, 5, 78), d = cam.d * orbit.z, a = az * RAD, b = el * RAD
+  orbit.az = clamp(orbit.az, -80 - cam.az, 112 - cam.az); orbit.el = clamp(orbit.el, 5 - cam.el, 78 - cam.el)
+  return S.camera({ eye: V3.add(cam.at, [Math.sin(a) * Math.cos(b), -Math.cos(a) * Math.cos(b), Math.sin(b)], d), at: cam.at, fov: FOV, ox: cam.ox, oy: cam.oy, near: Math.max(.12, d - 15), far: d + 34 })
+}
+const HALL = { at: [0, .25, .55], az: 34, el: 33, w: 18.6, h: 12.6 }
+
+/* ------------------------------------------------ кто кого зовёт */
+const D = { q: [0, 1, 2, 3], wait: [], live: {}, log: [], seq: 0, rush: false, nextCall: 0, fx: [] }
+const hooks = new Set(), emit = (k, c) => hooks.forEach((f) => f(k, c))
+const words = (c) => c.kind === 'kitchen' ? ['kitchenm', `t${c.n}m`, 'readym'] : [`t${c.n}f`, c.kind + 'f'], line = (c) => html('v' + c.kind, { n: c.n })
+function request(n, kind = 'call', o = {}) {
+  if (D.live[n]) return null
+  const c = D.live[n] = { id: ++D.seq, n, kind, t: 0, state: 'wait', w: null, silent: o.silent ?? [], who: o.who, tries: 0, ...o }
+  if (kind !== 'kitchen') W.ring(n)
+  emit('call', c); assign(c)
+  return c
+}
+const isFree = (w) => w.state === 'free' && !w.held
+function assign(c) {
+  const w = c.who !== undefined && !c.tries ? W.waiters[c.who] : D.q.map((i) => W.waiters[i]).find(isFree)
+  if (!w) { if (!D.wait.includes(c)) D.wait.push(c); emit('queue', c); return }
+  c.w = w; c.state = 'ring'; c.tries++; w.state = 'hear'; w.call = c; w.silent = c.silent.includes(c.tries)
+  W.stop(w); w.armL = w.armR = null; w.bow = 0; w.face = undefined
+  emit('hear', c)
+  const quiet = c.mute || (busyVoice > W.t + .2 && step === 6)
+  if (!quiet) Snd.signal(kind(c)); const len = quiet ? 1.9 : Snd.say(words(c))
+  if (!quiet) busyVoice = W.t + len
+  c.say = W.t + .30; c.end = W.t + len
+  if (w.silent) { W.after(len + 2.6, () => { w.state = 'free'; w.call = null; w.silent = false; D.q = [...D.q.filter((i) => i !== w.i), w.i]; c.state = 'wait'; emit('miss', c); W.after(.5, () => assign(c)) }); return }
+  W.after(len - .28, () => W.hear(w))
+  W.after(len + .32, () => { Snd.tap(); c.state = 'go'; c.took = c.t; D.q = [...D.q.filter((i) => i !== w.i), w.i]; w.jobs++; D.log.push(c); emit('go', c) })
+  W.after(len + .72, () => { W.hear(w, false); w.line = true; w.state = 'go'; c.kind === 'kitchen' ? carry(c) : W.toTable(w, c.n, () => here(c), { speed: c.speed ?? 1.6 }) })
+}
+const kind = (c) => c.kind === 'kitchen'
+let busyVoice = 0
+function carry(c) {
+  const w = c.w, near = [0, 1, 2].reduce((a, b) => Math.abs(PICK[b][0] - w.at[0]) < Math.abs(PICK[a][0] - w.at[0]) ? b : a, 0)
+  W.toPass(w, c.pass ?? near, () => { w.bow = .16; w.armL = 'give'; W.after(.55, () => { w.armL = null; w.bow = 0; if (c.onPass) { W.drop(c.onPass); c.onPass = null } W.carry(w, 'tray'); emit('took', c) }); W.after(1.0, () => W.toTable(w, c.n, () => here(c), { speed: c.speed ?? 1.45 })) }, { speed: 1.4 })
+}
+function here(c) {
+  const w = c.w
+  w.line = false; c.state = 'here'; W.ring(c.n, false); emit('here', c)
+  if (kind(c)) {
+    w.bow = .20; w.look = [-.1, .25, 0]
+    W.after(.7, () => { W.carry(w, null); w.armL = 'give'; serve(c.n, c.dishes ?? ['dish', 'dish', 'salad']) })
+    W.after(1.7, () => { w.armL = null; w.bow = 0 })
+  } else { w.armL = w.armR = 'front'; w.bow = .12; w.look = [0, .28, 0] }
+  W.after(c.stay ?? (kind(c) ? 2.3 : 3.2), () => done(c))
+}
+function done(c) {
+  const w = c.w
+  w.armL = w.armR = w.look = null; w.bow = 0; w.state = 'free'; w.call = null; c.state = 'done'; delete D.live[c.n]; emit('done', c)
+  const n = D.wait.shift()
+  if (n) assign(n); else if (!w.held) W.toHome(w, null)
+}
+/** Еда появляется на столе перед гостями */
+function serve(n, list) {
+  const [x, y] = TABLES[n], seats = (W.seats[n] ?? []).map((g, i) => g && i).filter((i) => i !== undefined && i !== null)
+  list.forEach((k, i) => { const o = W.take(k), s = SEATS[seats[i % seats.length] ?? i], p = k === 'salad' ? [x + .04, y + .06] : [x + s[0], y + Math.sign(s[1]) * .205]; D.fx.push({ o, t: -.10 * i, p: [...p, TOP + .002], n }) })
+}
+function clearFood(n) { D.fx = D.fx.filter((f) => { if (n === undefined || f.n === n) { W.drop(f.o); return false } return true }) }
+function reset() {
+  W.cancel(); D.wait = []; D.live = {}; D.rush = false; D.nextCall = 0; busyVoice = 0; W.unring(); clearFood()
+  for (const w of W.waiters) { const was = w.state !== 'free' || w.cargo; W.carry(w, null); W.hear(w, false); Object.assign(w, { state: 'free', call: null, held: false, line: false, armL: null, armR: null, look: null, bow: 0, silent: false, life: 2 + Math.random() * 6 }); w.then = null; if (!w.trail && (was || Math.hypot(w.at[0] - w.home[0], w.at[1] - w.home[1]) > .4)) W.toHome(w, null) }
+  W.guests.forEach((g) => { if (g.phone) W.phone(g.table, g.seat, false) }); drop.forEach((o) => W.drop(o)); drop.length = 0
+}
+const drop = []
+/** Остальные на местах: перед крупным планом никто не проходит */
+const settle = (but) => W.waiters.forEach((w) => { if (w !== but && w.state === 'free') { W.stop(w); W.place(w, w.home, 0); w.armL = w.armR = w.look = null; w.bow = 0 } })
+/** Мелкие дела свободных, чтобы зал жил */
+function life(dt) {
+  if (step > 1 && step < 5) return
+  for (const w of W.waiters) {
+    if (!isFree(w) || w.trail || calm) continue
+    if ((w.life = (w.life ?? 4) - dt) > 0) continue
+    w.life = 7 + Math.random() * 9
+    if (Math.hypot(w.at[0] - w.home[0], w.at[1] - w.home[1]) > .4) { W.toHome(w, null); continue }
+    if (W.waiters.filter((v) => v.trail || v.state !== 'free').length > 1) continue
+    const free = Object.keys(W.seats).map(Number).filter((n) => !D.live[n] && ![14, 16].includes(n) && !W.waiters.some((v) => v.dest === n)), n = free[Math.random() * free.length | 0]
+    w.dest = n
+    W.toTable(w, n, () => { w.armL = w.armR = 'front'; w.bow = .1; w.look = [0, .25, 0]; W.after(2.2 + Math.random() * 2, () => { if (!isFree(w)) return; w.armL = w.armR = w.look = null; w.bow = 0; w.dest = null; W.toHome(w, null) }) }, { speed: 1.15 })
+  }
+}
+
+/* ------------------------------------------------ подписи над залом */
+const pins = {}, tags = [], says = []
+function overlay(c) {
+  const box = $('#pins'), at = (el, p, dx = 0, dy = 0) => { const q = S.project(c, p); el.style.transform = `translate3d(${(q[0] + dx).toFixed(1)}px,${(q[1] + dy).toFixed(1)}px,0)`; return q }
+  // стол зовёт
+  for (const n in D.live) { const k = D.live[n]; if (!kind(k) && !pins[n] && ['wait', 'ring'].includes(k.state)) { const e = document.createElement('div'); e.className = 'pin'; e.innerHTML = `<b>${n}</b><i></i>`; box.append(e); pins[n] = { e, k } } }
+  for (const n in pins) { const { e, k } = pins[n], off = !['wait', 'ring'].includes(k.state) || D.live[n] !== k; { const p = [TABLES[n][0], TABLES[n][1], 1.62]; at(e, p, portrait() ? clamp(S.project(c, p)[0], 46, S.w - 46) - S.project(c, p)[0] : 0) } const s = Math.floor(k.t); if (e.dataset.s !== String(s)) { e.dataset.s = s; $('i', e).textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` } if (off && !e.dataset.off) { e.dataset.off = 1; e.classList.add('is-off'); setTimeout(() => e.remove(), 300); delete pins[n] } }
+  // имена
+  W.waiters.forEach((w, i) => {
+    const el = tags[i] ??= Object.assign(document.createElement('div'), { className: 'tag' }), mute = w.silent && w.state === 'hear' && W.t > w.call.end
+    let want = showTags === i || (showTags === true && (step !== 6 || w.state !== 'free'))
+    if (!el.parentNode) box.append(el)
+    if (want) { const q = at(el, V3.add(w.top(), [0, 0, .07]), 0, step === 6 && i % 2 && Math.hypot(w.at[0] - w.home[0], w.at[1] - w.home[1]) < 1.4 ? -24 : 0); if (q[0] > area.x1 * S.w - 20 && !portrait()) want = false }
+    const txt = mute ? `${name(i)} ${t('silent')}` : name(i), key = want + txt + (w.state !== 'free')
+    if (el.dataset.k !== key) { el.dataset.k = key; el.textContent = txt; el.classList.toggle('is-on', !!want); el.classList.toggle('is-busy', w.state !== 'free') }
+  })
+  // слова у уха
+  for (const n in D.live) { const k = D.live[n]; if (k.state === 'ring' && W.t > k.say - .25 && !says.some((s) => s.k === k && s.try === k.tries)) { const e = document.createElement('div'); e.className = 'say' + (kind(k) ? ' say--k' : ''); e.innerHTML = `<span class="wave"><i></i><i></i><i></i><i></i></span><span>${line(k)}</span>`; box.append(e); let p = null; if (near) { p = document.createElement('div'); p.className = 'ping'; p.innerHTML = '<i></i><i></i><i></i>'; box.append(p) } says.push({ e, k, try: k.tries, w: k.w, p }) } }
+  for (let i = says.length - 1; i >= 0; i--) { const s = says[i], off = s.k.state !== 'ring' || s.k.tries !== s.try || D.live[s.k.n] !== s.k; { const p = V3.add(s.w.top(), [0, 0, .07]), q = S.project(c, p), a = Math.max(area.x0, .004) * S.w + (s.z ??= s.e.offsetWidth / 2) + 6, b = area.x1 * S.w - s.z - 10; at(s.e, p, clamp(q[0], Math.min(a, b), b) - q[0], near ? 0 : showTags === true ? -38 : -2) } if (s.p) at(s.p, s.w.ear()); s.e.classList.toggle('say--near', near); s.e.classList.toggle('is-quiet', W.t > s.k.end); s.p?.classList.toggle('is-quiet', W.t > s.k.end); if (off) { s.e.classList.add('is-off'); const e = s.e; s.p?.remove(); setTimeout(() => e.remove(), 300); says.splice(i, 1) } }
+  const c14 = D.live[14]
+  if (step === 1) { const s = c14 ? Math.floor(c14.state === 'here' ? c14.end_ ??= c14.t : c14.t) : 0, x = `0:${String(s).padStart(2, '0')}`; if ($('#w14').textContent !== x) $('#w14').textContent = x; $('#wait').classList.toggle('is-quiet', c14?.state === 'here') }
+  // телефон в кармане
+  if (buzz) { const w = buzz.w; p = buzz.hand ? w.place([0, -.34, .34]) : [w.at[0], w.at[1], .74], q = S.project(c, p), z = (buzz.z ??= buzz.e.offsetWidth) + 10; at(buzz.e, p, q[0] + 30 + z > S.w ? Math.max(8 - q[0], -20 - z) : 30, q[0] + 30 + z > S.w ? 30 : 0) }
+}
+let showTags = false, near = false, buzz = null
+const pocket = (w, hand) => { buzz?.e.remove(); buzz = null; if (w) { const e = document.createElement('div'); e.className = 'buzz'; e.innerHTML = `<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3.5 9v6M20.5 9v6"/></svg><span>${t('phone')}</span>`; e.classList.toggle('is-quiet', !!hand); $('#pins').append(e); buzz = { e, w, hand } } }
+
+/* ------------------------------------------------ экран на стене кухни */
+const wall = Object.assign(document.createElement('canvas'), { width: 1024, height: 626 })
+const ORDERS = [[16, [['choy', 2], ['achi', 1]], 6], [9, [['sam', 3], ['choyq', 1]], 4], [5, [['somsa', 4]], 2]]
+function drawWall(state) {
+  const x = wall.getContext('2d'); x.fillStyle = '#0c0e10'; x.fillRect(0, 0, 1024, 626); x.fillStyle = '#fff'; x.font = '700 44px Onest, sans-serif'; x.fillText(t('orders'), 40, 74)
+  ORDERS.forEach(([n, l, m], i) => { const X = 40 + i * 322, hot = !i && state; x.fillStyle = hot ? '#00ddb1' : '#1d2125'; x.beginPath(); x.roundRect ? x.roundRect(X, 112, 300, 470, 26) : x.rect(X, 112, 300, 470); x.fill(); x.fillStyle = hot ? '#000' : '#fff'; x.font = '700 54px Onest, sans-serif'; x.fillText(t('tabN', { n }), X + 26, 186); x.font = '500 27px Onest, sans-serif'; l.forEach(([k, q], j) => { x.fillText(`${q}`, X + 26, 256 + j * 78); const w = t(k).split(' '); w.forEach((s, z) => x.fillText(s, X + 62, 256 + j * 78 + z * 31)) }) })
+  S.updateScreen(wall)
+}
+
+/* ------------------------------------------------ шаги */
+const dev = (id) => { $$('.dev').forEach((e) => e.classList.toggle('is-on', e.id === id)); root.dataset.dev = id || '' }
+const phone = (s, v = {}) => { const e = $('#phone'); e.dataset.s = s; if (v.w !== undefined) { e.dataset.w = v.w; $('#pw').textContent = t(s === 'here' ? 'here' : 'goes', { w: name(v.w) }) } }
+const kitchen = (s, w) => { const e = $('#kit'); e.dataset.s = s; if (w !== undefined) { e.dataset.w = w; $('#kw').textContent = t('took', { w: name(w) }) } drawWall(s !== 'idle' && s !== 'done') }
+let autoT = 0, autoF = null
+const auto = (sec, f) => { autoT = sec; autoF = f }
+const P14 = { at: [0, -4.75, .85], az: 24, el: 20, w: 3.5, h: 2.6 }, clearStep = []
+const STEPS = [
+  { shot: () => ({ ...HALL, w: portrait() ? 17 : 19.1 }), sway: true, enter() { dev(''); auto(2.5, () => { const n = [5, 10, 3, 8][D.seq % 4]; request(n, ['call', 'water', 'call', 'bill'][D.seq % 4], { mute: true }); auto(8, autoF) }) } },
+  { enter() {
+    dev('')
+    const w = W.waiters[0], g = W.phone(14, 0)
+    w.held = true; w.state = 'busy'; W.place(w, [-1.9, 2.42], Math.PI / 2); W.carry(w, 'stack'); g.tapping = 2
+    fly(() => { const k = smooth((1.2 - w.at[1]) / 5) * .55; return { at: [mix(w.at[0], .75, k), mix(w.at[1], -4.85, k), .92], az: 21, el: 15, w: 4.9, h: 3.2 } }, 2.2)
+    W.after(.9, () => { D.live[14] = { id: ++D.seq, n: 14, kind: 'call', t: 0, state: 'wait', tries: 9 }; W.ring(14); pocket(w) })
+    W.toTable(w, 15, () => {
+      w.armL = w.armR = 'give'; w.bow = .14; w.look = [0, .3, 0]
+      W.after(.5, () => { W.carry(w, null); const o = W.take('stack'); W.put(o, [2.36, -4.85, TOP + .003], .4); drop.push(o) })
+      W.after(1.5, () => { pocket(null); w.face = .1; w.armL = 'phone'; w.armR = 'tap'; w.bow = .05; w.look = [0, .42, 0]; w.phone = W.take('phone'); pocket(w, true) })
+      W.after(4.4, () => { pocket(null); w.armL = w.armR = w.look = null; w.bow = 0; if (w.phone) W.drop(w.phone); w.phone = null; W.toTable(w, 14, () => { const c = D.live[14]; if (c) { c.state = 'here'; W.ring(14, false); W.phone(14, 0, false); w.armL = w.armR = 'front'; w.look = [0, .28, 0]; w.bow = .12 } }, { speed: 1.5 }) })
+    }, { speed: 1.35 })
+  } },
+  { enter() {
+    dev('phone'); phone('menu')
+    const w = W.waiters[0]
+    w.held = true; if (Math.hypot(w.at[0] + 1.36, w.at[1] + .6) > .6) W.place(w, [-1.36, -.6], .74); else w.face = .74
+    const g = W.phone(14, 0); g.tapping = 0; showTags = false
+    fly(P14, 2)
+    const press = () => {
+      if (step !== 2) return
+      const old = D.live[14]; if (old) { if (old.state !== 'here') return; w.armL = w.armR = w.look = null; w.bow = 0; w.state = 'free'; w.call = null; delete D.live[14] }
+      auto(0); root.classList.add('is-done'); flag(false); clearFood(14); W.phone(14, 0); g.tapping = .7; phone('calling'); W.stop(w); W.place(w, [-1.36, -.6], .74); w.held = true
+      settle(w); fly(() => { const e = w.ear(); return { at: [e[0] + .07, e[1], e[2] + .07], az: -3, el: 9, w: 1.5, h: 1.25 } }, 1.9); near = true; Snd.near(true)
+      W.after(1.75, () => { w.held = false; request(14, 'call', { who: 0, stay: 1e9, speed: 1.35 }) })
+    }
+    this.press = press; auto(7, press)
+    const f = (k, c) => {
+      if (c.n !== 14) return
+      if (k === 'go') { phone('goes', { w: c.w.i }); W.after(.75, () => { near = false; Snd.near(false); showTags = 0; fly(() => ({ at: [w.at[0] * .6, mix(w.at[1], -4.75, .45), .8], az: 22, el: 24, w: 6.4, h: 4.6 }), 2.2) }) }
+      if (k === 'here') { phone('here', { w: c.w.i }); W.phone(14, 0, false); flag(true) }
+    }
+    hooks.add(f); clearStep.push(() => hooks.delete(f))
+  } },
+  { enter() {
+    dev('kit'); kitchen('idle')
+    let again_ = false
+    const w = W.waiters[1], spot = [-4.20, 2.28], ready_ = () => Math.hypot(w.at[0] - spot[0], w.at[1] - spot[1]) < .5
+    w.held = true; if (!ready_()) W.place(w, spot, .5); else { W.stop(w); w.face = .5 }
+    fly({ at: [-3.9, 3.2, 1.12], az: 14, el: 13, w: 4.7, h: 3.1 }, 2.1)
+    const press = () => {
+      if (step !== 3) return
+      // ещё стоит у стола: даём договорить и сразу начинаем заново
+      if (D.live[16]) { if (D.live[16].state === 'here' && !again_) { again_ = true; flag(false); const f = () => D.live[16] ? W.after(.15, f) : press(); f() } return }
+      again_ = false
+      auto(0); root.classList.add('is-done'); flag(false); clearFood(16); showTags = false; kitchen('calling'); w.held = true
+      const o = W.take('tray'); W.put(o, [-4.15, 3.42, .985], .3)
+      if (!ready_()) W.place(w, spot, .74); else { W.stop(w); w.face = .74 }
+      settle(w); fly(() => { const e = w.ear(); return { at: [e[0] + .07, e[1], e[2] + .07], az: -4, el: 8, w: 1.75, h: 1.3 } }, 1.7); near = true; Snd.near(true)
+      W.after(1.5, () => { w.held = false; request(16, 'kitchen', { who: 1, onPass: o, pass: 1, stay: 2.4, speed: 1.7 }) })
+    }
+    this.press = press; auto(7, press)
+    const f = (k, c) => {
+      if (c.n !== 16) return
+      if (k === 'go') { kitchen('took', c.w.i); W.after(.7, () => { near = false; Snd.near(false); showTags = 1; fly({ at: [-4.0, 3.0, 1.02], az: 3, el: 13, w: 3.3, h: 2.5 }, 1.5) }) }
+      if (k === 'took') fly(() => ({ at: [mix(w.at[0], 4.9, .2), mix(w.at[1], -4.6, .2), .85], az: 27, el: 21, w: 5.8, h: 4.4 }), 2.4)
+      if (k === 'here') { kitchen('done'); flag(true); fly({ at: [5.0, -4.75, .8], az: 18, el: 24, w: 3.7, h: 2.8 }, 1.8) }
+    }
+    hooks.add(f); clearStep.push(() => hooks.delete(f))
+  } },
+  { shot: () => ({ at: [-4.05, 1.75, .78], az: 9, el: 19, w: portrait() ? 5.4 : 5.0, h: 3.5 }), enter() {
+    dev('queue'); showTags = true; settle(); queue(true)
+    const list = [[8, 'call'], [5, 'call', { silent: [1] }], [3, 'water'], [7, 'call'], [9, 'bill'], [13, 'call']]
+    let i = 0
+    const more = () => { if (step !== 4) return; for (let k = 0; k < list.length; k++) { const [n, kd, o] = list[i++ % list.length]; if (!D.live[n]) { request(n, kd, { ...o, stay: 2.4, speed: 1.9 }); break } } }
+    this.press = more; auto(2.4, () => { more(); auto(i === 1 ? 5.2 : i < 4 ? 8.6 : 11, autoF) })
+    const f = () => queue(); hooks.add(f); clearStep.push(() => hooks.delete(f))
+  } },
+  { shot: () => ({ ...P14, w: 3.3, az: 20 }), enter() {
+    dev('phone'); rev('cooking')
+    const g = W.phone(14, 0); g.tapping = 1.2
+    auto(5.5, () => { if (!root.classList.contains('is-done')) rev('ate') })
+  } },
+  { shot: () => ({ ...HALL, at: [0, .2, .4], w: portrait() ? 16.6 : 18.2, h: portrait() ? 9 : 12 }), enter() {
+    dev('owner'); showTags = true; D.log = []; W.waiters.forEach((w) => { w.jobs = 0 }); owner()
+    const f = () => owner(); hooks.add(f); clearStep.push(() => hooks.delete(f))
+  } },
+  { shot: () => portrait() ? { at: [2.75, 5.9, 2.35], az: 6, el: 4, w: 6.2, h: 3.4 } : { at: [2.75, 5.6, 2.05], az: 9, el: 5, w: 6.4, h: 4.6 }, enter() { dev('') } },
+]
+const flag = (v) => root.classList.toggle('is-after', v)
+function rev(s, hand) { phone(s); $$('#phone [data-rev]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rev === s)); if (hand) root.classList.add('is-done'); clearFood(14); if (s === 'ate') serve(14, ['dish', 'dish', 'salad']) }
+function go(n, first) {
+  n = clamp(n, 0, LAST)
+  if (n === step || !ready) return
+  clearStep.splice(0).forEach((f) => f()); auto(0); pocket(null); near = false; Snd.near(false); showTags = false
+  W.waiters.forEach((w) => { if (w.phone) { W.drop(w.phone); w.phone = null } }); reset()
+  step = n; root.dataset.step = n; root.classList.remove('is-done', 'is-after')
+  $$('.txt > section').forEach((e) => { const on = +e.dataset.s === n; e.hidden = !on }); $('.txt').scrollTop = 0
+  $$('.seg button').forEach((b, i) => b.setAttribute('aria-current', i === n ? 'step' : 'false'))
+  const s = STEPS[n]
+  s.enter(); measure()
+  if (s.shot) fly(s.shot, first ? 2.6 : 2.1)
+  if (s.sway) flight.sway = true
+  try { history.replaceState(null, '', n ? '#' + n : location.pathname + location.search) } catch {}
+}
+
+/* ------------------------------------------------ очередь и экран владельца */
+function queue(first) {
+  const box = $('#q'), old = {}
+  $$('li', box).forEach((e) => { old[e.dataset.i] = e.getBoundingClientRect() })
+  const row = (i, k) => { const w = W.waiters[i], c = w.call, st = w.state === 'free' ? (D.q.find((j) => isFree(W.waiters[j])) === i ? 'first' : '') : w.silent && c && W.t > c.end ? 'silent' : 'busy'; return [i, st, st === 'busy' && c ? html('busy', { n: c.n }) : st ? t(st) : ''] }
+  if (!box.children.length) D.q.forEach((i) => { const e = document.createElement('li'); e.dataset.i = i; e.innerHTML = '<b></b><span></span>'; box.append(e) })
+  D.q.forEach((i) => { const e = $(`li[data-i="${i}"]`, box), [, st, tx] = row(i); e.dataset.st = st; $('b', e).textContent = name(i); $('span', e).innerHTML = tx; box.append(e) })
+  if (!first && !calm) $$('li', box).forEach((e) => { const a = old[e.dataset.i], b = e.getBoundingClientRect(); if (a && (Math.abs(a.top - b.top) > 1 || Math.abs(a.left - b.left) > 1)) e.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,.9,.3,1)' }) })
+}
+function owner() {
+  const l = D.log, m = l.length ? l.reduce((a, c) => a + c.took, 0) / l.length : 0
+  $('#on').textContent = l.length; $('#oa').textContent = l.length ? m.toFixed(1).replace('.', ',') + ' ' + t('sec') : '–'
+  $('#ol').innerHTML = W.waiters.map((w, i) => `<li data-st="${w.state === 'free' ? '' : 'busy'}"><b>${name(i)}</b><span>${w.call ? html('busy', { n: w.call.n }) : ''}</span><i>${w.jobs}</i></li>`).join('')
+  $('#ow').textContent = D.wait.length ? D.wait.map((c) => t('tabN', { n: c.n })).join(', ') + ' ' + t('wait') : l.length ? '' : t('empty')
+  $('#rush').setAttribute('aria-pressed', D.rush)
+}
+function rushTick(dt) {
+  if (step !== 6 || !D.rush) return
+  if ((D.nextCall -= dt) > 0) return
+  D.nextCall = 1.3 + Math.random() * 2.4
+  const free = Object.keys(W.seats).map(Number).filter((n) => !D.live[n]), n = free[Math.random() * free.length | 0], r = Math.random()
+  if (n && Object.keys(D.live).length < 8) request(n, r < .45 ? 'call' : r < .6 ? 'bill' : r < .75 ? 'water' : 'kitchen', { stay: 2, speed: 2.1 })
+}
+
+/* ------------------------------------------------ мышь, пальцы, клавиши */
+function pick(x, y) {
+  // ближайший стол или человек под курсором: сравниваем с проекцией
+  let best = null, m = 1e9
+  const c = S.cam
+  for (const n in TABLES) { const [X, Y] = TABLES[n], p = S.project(c, [X, Y, .72]), e = S.project(c, [X + .62, Y, .72]), r = Math.max(26, Math.hypot(e[0] - p[0], e[1] - p[1]) * 1.35), d = Math.hypot(x - p[0], (y - p[1]) * 1.15) / r; if (d < 1 && d < m) { m = d; best = +n } }
+  return best
+}
+function inputs() {
+  const cv = $('#c'), P = new Map()
+  let moved = 0, pinch = 0, last = 0
+  cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; orbit.held = true; orbit.back = false; orbit.vaz = orbit.vel = 0; last = e.timeStamp })
+  cv.addEventListener('pointermove', (e) => {
+    const p = P.get(e.pointerId)
+    if (!p) { if (!touch && step === 6) { const n = pick(e.clientX, e.clientY); cv.style.cursor = n && !D.live[n] ? 'pointer' : 'grab'; hover = n && !D.live[n] ? n : null } return }
+    const dx = e.clientX - p[0], dy = e.clientY - p[1]
+    if (P.size === 2) { const o = [...P.entries()].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); orbit.z = clamp(orbit.z * a / (b || 1), .28, 1.35); moved += 9 } else {
+      const k = .22, dt = Math.max(8, e.timeStamp - last) / 1000
+      orbit.az -= dx * k; orbit.el += dy * k * .8; orbit.vaz = mix(orbit.vaz, -dx * k / dt, .35); orbit.vel = mix(orbit.vel, dy * k * .8 / dt, .35); moved += Math.abs(dx) + Math.abs(dy); last = e.timeStamp
+    }
+    p[0] = e.clientX; p[1] = e.clientY
+  })
+  const up = (e) => { if (!P.delete(e.pointerId)) return; if (!P.size) { orbit.held = false; if (e.timeStamp - last > 90) orbit.vaz = orbit.vel = 0 } if (moved < 8 && e.type === 'pointerup') click(e.clientX, e.clientY) }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up)
+  addEventListener('wheel', (e) => { if (e.target !== cv) return; e.preventDefault(); orbit.back = false; orbit.z = clamp(orbit.z * Math.exp(clamp(e.deltaY, -60, 60) * .0022), .28, 1.35) }, { passive: false })
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    const b = e.target.closest?.('button,a')
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !b)) { e.preventDefault(); Snd.unlock(); go(step + 1) } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(step - 1) } else if (e.code === 'KeyF') full(); else if (e.code === 'KeyM') sound()
+  })
+  addEventListener('resize', () => { size(); measure() })
+  document.addEventListener('visibilitychange', () => Snd.sleep(document.hidden))
+  // видеопамять отобрали: один раз открываем страницу заново
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); try { if (sessionStorage.hall) return; sessionStorage.hall = 1 } catch { return } location.reload() })
+}
+let hover = null
+function click(x, y) { Snd.unlock(); if (step !== 6) return; const n = pick(x, y); if (n) { request(n, ['call', 'call', 'water', 'bill'][D.seq % 4], { stay: 2.2, speed: 2 }); root.classList.add('is-done') } }
+const full = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.().catch(() => {})
+const sound = () => { Snd.unlock(); Snd.mute(!Snd.on); $('#snd').setAttribute('aria-pressed', Snd.on) }
+function lang(l) {
+  root.lang = l; $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l))
+  document.title = t('title')
+  if (!ready) return
+  const p = $('#phone'), k = $('#kit')
+  if (p.dataset.w) phone(p.dataset.s, { w: +p.dataset.w }); if (k.dataset.w) $('#kw').textContent = t('took', { w: name(+k.dataset.w) })
+  drawWall(!['idle', 'done'].includes(k.dataset.s)); $('#q').innerHTML = ''; queue(true); owner(); measure()
+}
+
+/* ------------------------------------------------ качество под компьютер */
+const LEVELS = [{ dpr: 2, reflect: true, taps: 12, sh: 2048 }, { dpr: 1.5, reflect: true, taps: 8, sh: 2048 }, { dpr: 1.25, reflect: false, taps: 6, sh: 1024 }, { dpr: 1, reflect: false, taps: 4, sh: 1024 }, { dpr: .8, reflect: false, taps: 4, sh: 1024 }]
+let level = touch ? 1 : 0, slow = 0, seen = 0
+function size() { const q = LEVELS[level]; S.reflect = q.reflect; S.shadow = q.sh; S.quality(q.taps); S.size(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, q.dpr)) }
+
+async function start() {
+  const bar = $('#load i'), stepBar = (v) => { bar.style.transform = `scaleX(${v})` }
+  S = createStage($('#c'))
+  if (!S) { root.classList.add('no-gl', 'is-ready'); return }
+  const pics = { marble: 'marble', wood: 'wood', granite: 'granite', paper: 'paper', atlas: 'atlas', floorSky: 'floorSky', floorSun: 'floorSun' }
+  let done = 0
+  const imgs = Object.keys(pics).map((k) => loadImage(FILES[k]).then((i) => { done += .05; stepBar(done + part); return [k, i] }))
+  let part = 0
+  const raw = await unzip(await fetchBytes(FILES.hall, (n) => { part = Math.min(1, n / FILES.size) * .6; stepBar(done + part) }))
+  const pack = unpack(raw)
+  for (const [k, i] of await Promise.all(imgs)) S.tex[k] = S.picture(i, { wrap: !/floor|atlas/.test(k), mips: !/floor/.test(k), flip: k === 'atlas' })
+  hang(pack); S.load(pack); await document.fonts?.load('700 44px Onest').catch(() => {}); drawWall(false)
+  W = createWorld(S, pack); size(); inputs(); ready = true; lang(root.lang)
+  for (let i = 0; i < 40; i++) W.update(1 / 30)
+  stepBar(1)
+  let l = performance.now()
+  const frame = (now) => {
+    const ms = now - l, dt = Math.min(.05, ms / 1000)
+    l = now; tick += dt
+    if (autoT > 0 && !orbit.held && (autoT -= dt) <= 0) { const f = autoF; f?.() }
+    life(dt); rushTick(dt)
+    for (const n in D.live) D.live[n].t += dt * W.slow
+    W.update(dt)
+    for (const f of D.fx) { f.t += dt; const u = clamp(f.t / .28), k = u < 1 ? 1 - Math.pow(1 - u, 3) * (1 - 1.6 * u) : 1; W.put(f.o, [f.p[0], f.p[1], f.p[2] + .05 * (1 - smooth(u))], 0, Math.max(.001, k)) }
+    const w = W.waiters[0]
+    if (w.phone) { const z = V3.norm([0, .62, .78]), y = V3.norm([0, -.78, .62]); under(S.bone, w.j + TORSO * 12, w.phone.j, V3.cross(y, z), y, z, [.035, -.335, .300], 1) }
+    if (hover && step === 6 && !D.live[hover]) S.calls.push([TABLES[hover][0], TABLES[hover][1], .999, .55])
+    const c = S.cam = moveCam(dt)
+    S.render(c); overlay(c)
+    // не успевает: снижаем чёткость
+    if (!document.hidden && ms < 400) { seen++; slow = slow * .96 + ms * .04; if (seen > 70 && slow > 25 && level < LEVELS.length - 1) { level++; seen = 0; slow = 16; size() } }
+    requestAnimationFrame(frame)
+  }
+  const s = clamp(+(q0.get('s') ?? location.hash.slice(1)) || 0, 0, LAST)
+  go(s, true); requestAnimationFrame(frame); requestAnimationFrame(() => root.classList.add('is-ready'))
+  document.fonts?.ready.then(measure)
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button,a')
+  if (!b) return
+  Snd.unlock()
+  if (b.dataset.go) go(b.dataset.go === '+' ? step + 1 : b.dataset.go === '-' ? step - 1 : +b.dataset.go)
+  else if (b.dataset.lang) { lang(b.dataset.lang); try { const u = new URL(location.href); u.search = b.dataset.lang === 'uz' ? '?uz' : ''; history.replaceState(null, '', u) } catch {} }
+  else if (b.id === 'full') full(); else if (b.id === 'snd') sound()
+  else if (b.dataset.do === 'press') STEPS[step].press?.()
+  else if (b.dataset.rev) rev(b.dataset.rev, true)
+  else if (b.id === 'rush') { D.rush = !D.rush; D.nextCall = .1; root.classList.add('is-done'); owner() }
+})
+start().catch((e) => { console.error(e); root.classList.add('no-gl', 'is-ready') })
+</script></body></html>

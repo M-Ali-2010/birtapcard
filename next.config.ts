@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const OUR_DOMAIN = { type: "host" as const, value: "(?:www\\.)?birtapcard\\.uz" };
 
 /** Каталог услуг: готовые страницы в public/site, их собирает site/build.mjs */
-const CATALOGUE = ["uz", "en", "ali", "alim", "otkritka", "tabrik"];
+const CATALOGUE = ["uz", "en", "ali", "alim", "otkritka", "tabrik", "plov"];
 /** Живые открытки: /otkritka/ng#…, имя и пожелание лежат в самой ссылке */
 const GREETINGS = "ng|dr|love|rahmat";
 
